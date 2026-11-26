@@ -41,6 +41,7 @@ namespace IBM.Application
     public sealed class ResetPreparationData
     {
         public string RunId {get;}
+        public string SeasonId {get;}
         public string ContextId {get;}
         public GameNumber Balance {get;}
         public GameNumber Reward {get;}
@@ -55,7 +56,7 @@ namespace IBM.Application
         public IReadOnlyList<EquippedItemData> Equipment {get;}
         internal ResetPreparationData(GameState state,IReadOnlyList<PowerDescriptionData> powers,IReadOnlyList<EquippedItemData> equipment)
         {
-            RunId=state.Run.RunId;Balance=state.Account.ResetPoints;Reward=ResetRules.Reward(state);Capacity=ResetRules.Level(state.Account,"powers");
+            RunId=state.Run.RunId;SeasonId=state.Run.SeasonId;Balance=state.Account.ResetPoints;Reward=ResetRules.Reward(state);Capacity=ResetRules.Level(state.Account,"powers");
             Retention=ResetRules.Retention(state.Account);PendingDiscarded=state.Run.PendingEquipment.Count;
             CanPrepare=state.Account.ResetUnlocked&&!state.Offline.Suspended;CanReset=CanPrepare&&!state.Account.Advertisements.Pending&&state.Account.Advertisements.Offer==null;
             CarryCapacity=CarryoverRules.Capacity(state);TemporaryCarry=state.Run.TemporaryCarry;var carry=new List<ulong>(state.Run.CarrySelection);carry.Sort();CarrySelected=carry.AsReadOnly();
@@ -145,6 +146,8 @@ namespace IBM.Application
             DateTime startedAtUtc=command.StartedAtUtc;
             if(destination.SeasonId!=null)
             {
+                if(!_seasonRewards.TryGetValue(destination.SeasonId,out var destinationRewards)||
+                    destinationRewards.MechanicalHash!=destination.RewardHash)return "SeasonRewardsUnavailable";
                 if(draft.Account.CompletedRunCount==0)return "EventRequiresFirstReset";
                 var confirmed=_confirmedUtc?.Invoke();
                 if(!confirmed.HasValue || confirmed.Value.Kind!=DateTimeKind.Utc)return "EventTimeUnavailable";
@@ -190,7 +193,8 @@ namespace IBM.Application
                 draft.Account.HighestResetDepth=Math.Max(draft.Account.HighestResetDepth,draft.Run.HighestResetDepth);
             draft.Account.LastReset=new ResetReceipt(command.OperationId,command.RunId,command.NewRunId,reward,draft.Account.ResetPoints,chance,
                 command.SelectedPowers,outcomes,draft.Run.PendingEquipment.Count,unlocked);
-            draft.Account.DiscoveredStages.Add(destination.StartingStageId);
+            if(destination.ProgressScopeId==RunRulesetDefinition.StandardScope)
+                draft.Account.DiscoveredStages.Add(destination.StartingStageId);
             draft.Run=next;draft.Combat=new CombatState();draft.Random=SessionRandomState.Create(command.NewSeed);
             next.StageEncounterRequirements[destination.StartingStageId]=StageTraversal.Required(next,_catalog.Stages[destination.StartingStageId],draft.Account);
             draft.Account.Advertisements.Offer=null;

@@ -16,14 +16,16 @@ namespace IBM.Application
         public string ProgressScopeId { get; }
         public string SeasonId { get; }
         public string MechanicalHash { get; }
+        public string RewardHash { get; }
         public IReadOnlyList<ContentId> RouteStageIds { get; }
+        public bool UseLocationMilestones { get; }
         public ContentId StartingStageId { get; }
         public DateTime? EntryOpensUtc { get; }
         public DateTime? EntryClosesUtc { get; }
 
         public RunRulesetDefinition(string id, string revision, string scope, ContentId startingStage,
             string seasonId = null, DateTime? opensUtc = null, DateTime? closesUtc = null,
-            IEnumerable<ContentId> routeStageIds = null)
+            IEnumerable<ContentId> routeStageIds = null,bool useLocationMilestones=false,string rewardHash=null)
         {
             if (string.IsNullOrWhiteSpace(id) || string.IsNullOrWhiteSpace(revision) ||
                 string.IsNullOrWhiteSpace(scope) || string.IsNullOrWhiteSpace(startingStage.Value) ||
@@ -36,6 +38,8 @@ namespace IBM.Application
                 throw new ArgumentException("Seasonal entry requires an explicit UTC window and season ID.");
             Id = id; Revision = revision; ProgressScopeId = scope; StartingStageId = startingStage;
             SeasonId = seasonId; EntryOpensUtc = opensUtc; EntryClosesUtc = closesUtc;
+            UseLocationMilestones=useLocationMilestones;
+            RewardHash=rewardHash;
             var route=new List<ContentId>(routeStageIds??new[]{startingStage});
             if(route.Count==0||route[0]!=startingStage)throw new ArgumentException("Run route must start at its starting stage.");
             var unique=new HashSet<ContentId>();
@@ -44,7 +48,8 @@ namespace IBM.Application
                     throw new ArgumentException("Run route contains a missing or duplicate stage.");
             RouteStageIds=route.AsReadOnly();
             var canonical=new StringBuilder(id).Append('\n').Append(revision).Append('\n').Append(scope).Append('\n')
-                .Append(seasonId??"").Append('\n');
+                .Append(seasonId??"").Append('\n').Append(useLocationMilestones?'1':'0').Append('\n')
+                .Append(rewardHash??"").Append('\n');
             foreach(var stage in route)canonical.Append(stage.Value).Append('\n');
             using(var sha=SHA256.Create())MechanicalHash=BitConverter.ToString(sha.ComputeHash(
                 Encoding.UTF8.GetBytes(canonical.ToString()))).Replace("-","").ToLowerInvariant();
@@ -52,6 +57,47 @@ namespace IBM.Application
 
         public bool EntryOpenAt(DateTime confirmedUtc) => SeasonId == null ||
             confirmedUtc.Kind == DateTimeKind.Utc && confirmedUtc >= EntryOpensUtc.Value && confirmedUtc < EntryClosesUtc.Value;
+
+        public int IndexOf(ContentId stageId)
+        {
+            for(int i=0;i<RouteStageIds.Count;i++)if(RouteStageIds[i]==stageId)return i;
+            return -1;
+        }
+
+        public ContentId NextStage(ContentId stageId)
+        {
+            int index=IndexOf(stageId);
+            return index>=0&&index+1<RouteStageIds.Count?RouteStageIds[index+1]:default;
+        }
+
+        // Same 70-point location format as the ordinary run. A custom route chooses
+        // the order and stage set; authored source slots retain their original meaning.
+        public int DepthAt(ContentCatalog content,StageDefinition stage,int required,long cleared)
+        {
+            if(content==null||stage==null||required<1||cleared<1||cleared>required)
+                throw new ArgumentOutOfRangeException(nameof(cleared));
+            int target=IndexOf(stage.Id);
+            if(target<0)throw new InvalidOperationException("Stage is not in the active run route.");
+            int locationIndex=0,stageIndex=0,stageCount=0;
+            ContentId previousLocation=default;
+            for(int i=0;i<RouteStageIds.Count;i++)
+            {
+                var location=content.Stages[RouteStageIds[i]].LocationId;
+                if(location!=previousLocation){locationIndex++;previousLocation=location;stageIndex=0;}
+                if(i==target)
+                {
+                    for(int j=i;j<RouteStageIds.Count&&content.Stages[RouteStageIds[j]].LocationId==location;j++)stageCount++;
+                    for(int j=i-1;j>=0&&content.Stages[RouteStageIds[j]].LocationId==location;j--)stageCount++;
+                    break;
+                }
+                stageIndex++;
+            }
+            double fraction=(double)cleared/required;
+            if(!stage.IsBossStage&&stage.EncounterIds.Count==stage.BaseRequiredEncounters)
+                fraction=(StageTraversal.SourceIndex(stage,required,cleared-1)+1d)/stage.EncounterIds.Count;
+            double progress=100d*(stageIndex+fraction)/stageCount;
+            return checked(70*(locationIndex-1)+(int)Math.Floor(1+69*Math.Min(100,progress)/100));
+        }
     }
 
     // A resolved, immutable registry. Seasonal versions stay addressable while their runs are supported.
@@ -86,6 +132,22 @@ namespace IBM.Application
                     throw new ArgumentException("Invalid or duplicate run ruleset.", nameof(additional));
                 foreach(var stage in definition.RouteStageIds)
                     if(!content.Stages.ContainsKey(stage))throw new ArgumentException("Run route references an unknown stage.",nameof(additional));
+                if(definition.SeasonId!=null)
+                {
+                    if(definition.RouteStageIds.Count<2 ||
+                        content.Stages[definition.RouteStageIds[definition.RouteStageIds.Count-1]].IsBossStage)
+                        throw new ArgumentException("Season route needs a repeatable final stage.",nameof(additional));
+                    var visitedLocations=new HashSet<ContentId>();
+                    ContentId priorLocation=default;
+                    foreach(var stageId in definition.RouteStageIds)
+                    {
+                        if(EndlessContent.IsStage(stageId))throw new ArgumentException("Dynamic endless stages require a separate route rule.",nameof(additional));
+                        var location=content.Stages[stageId].LocationId;
+                        if(location==priorLocation)continue;
+                        if(!visitedLocations.Add(location))throw new ArgumentException("Season route revisits a location.",nameof(additional));
+                        priorLocation=location;
+                    }
+                }
                 definitions.Add(Key(definition.Id, definition.Revision), definition);
                 if (definition.SeasonId != null && !seasons.Add(definition.SeasonId))
                     throw new ArgumentException("A season must resolve to one immutable ruleset revision.", nameof(additional));

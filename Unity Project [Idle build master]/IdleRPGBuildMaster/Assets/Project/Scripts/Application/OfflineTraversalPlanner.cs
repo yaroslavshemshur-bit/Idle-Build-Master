@@ -11,13 +11,15 @@ namespace IBM.Application
         public bool IsMandatoryBoss { get; }
         public bool IsWithinOnlineFrontier { get; }
         public bool CompletesStage { get; }
+        public int EndlessLevel { get; }
         public OfflineEncounterCandidate(ContentId stageId,IReadOnlyList<ContentId> enemyIds,
-            bool isMandatoryBoss,bool isWithinOnlineFrontier,bool completesStage)
+            bool isMandatoryBoss,bool isWithinOnlineFrontier,bool completesStage,int endlessLevel=0)
         {
             if(string.IsNullOrWhiteSpace(stageId.Value)||enemyIds==null||enemyIds.Count<1||enemyIds.Count>3)
                 throw new ArgumentException("Offline candidate needs a stage and one to three enemies.");
             StageId=stageId;EnemyIds=new List<ContentId>(enemyIds).AsReadOnly();
             IsMandatoryBoss=isMandatoryBoss;IsWithinOnlineFrontier=isWithinOnlineFrontier;CompletesStage=completesStage;
+            EndlessLevel=endlessLevel;
         }
     }
 
@@ -27,10 +29,13 @@ namespace IBM.Application
         public int ConsumedEnemySeconds { get; }
         public ContentId LastCompletedNormalStageId { get; }
         public IReadOnlyList<ContentId> CompletedEncounterStages { get; }
-        internal OfflineTraversalPlan(List<ContentId> stages,int enemySeconds,ContentId lastStage)
+        public IReadOnlyList<OfflineEncounterCandidate> CompletedCandidates { get; }
+        internal OfflineTraversalPlan(List<OfflineEncounterCandidate> candidates,int enemySeconds,ContentId lastStage)
         {
-            CompletedEncounters=stages.Count;ConsumedEnemySeconds=enemySeconds;
-            LastCompletedNormalStageId=lastStage;CompletedEncounterStages=stages.AsReadOnly();
+            CompletedEncounters=candidates.Count;ConsumedEnemySeconds=enemySeconds;
+            LastCompletedNormalStageId=lastStage;CompletedCandidates=candidates.AsReadOnly();
+            var stages=new List<ContentId>();foreach(var candidate in candidates)stages.Add(candidate.StageId);
+            CompletedEncounterStages=stages.AsReadOnly();
         }
     }
 
@@ -41,9 +46,16 @@ namespace IBM.Application
         public static OfflineTraversalPlan Plan(decimal eligibleSeconds,bool autoPush,
             IEnumerable<OfflineEncounterCandidate> route,Func<ContentId,bool> canDefeatWithinTwoSeconds)
         {
+            if(canDefeatWithinTwoSeconds==null)throw new ArgumentNullException(nameof(canDefeatWithinTwoSeconds));
+            return Plan(eligibleSeconds,autoPush,route,(candidate,id)=>canDefeatWithinTwoSeconds(id));
+        }
+
+        public static OfflineTraversalPlan Plan(decimal eligibleSeconds,bool autoPush,
+            IEnumerable<OfflineEncounterCandidate> route,Func<OfflineEncounterCandidate,ContentId,bool> canDefeatWithinTwoSeconds)
+        {
             if(eligibleSeconds<0)throw new ArgumentOutOfRangeException(nameof(eligibleSeconds));
             if(route==null||canDefeatWithinTwoSeconds==null)throw new ArgumentNullException();
-            var completed=new List<ContentId>();
+            var completed=new List<OfflineEncounterCandidate>();
             ContentId lastStage=default;
             int remaining=checked((int)Math.Min(int.MaxValue,decimal.Floor(eligibleSeconds/2m)));
             int spent=0;
@@ -54,9 +66,9 @@ namespace IBM.Application
                     if(encounter.IsMandatoryBoss||!encounter.IsWithinOnlineFrontier||encounter.EnemyIds.Count>remaining)break;
                     bool pass=true;
                     foreach(var enemy in encounter.EnemyIds)
-                        if(!canDefeatWithinTwoSeconds(enemy)){pass=false;break;}
+                        if(!canDefeatWithinTwoSeconds(encounter,enemy)){pass=false;break;}
                     if(!pass)break;
-                    completed.Add(encounter.StageId);
+                    completed.Add(encounter);
                     remaining-=encounter.EnemyIds.Count;
                     spent=checked(spent+2*encounter.EnemyIds.Count);
                     if(encounter.CompletesStage)lastStage=encounter.StageId;

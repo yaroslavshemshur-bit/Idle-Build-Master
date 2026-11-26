@@ -59,7 +59,9 @@ namespace IBM.Presentation
             collectionTuning.Apply();
             var resetTuning=Resources.Load<BalanceTuningAsset>("ResetBalanceTuning");
             if(resetTuning==null)throw new InvalidOperationException("Authored ResetBalanceTuning is required.");
-            var binding = new ProductionCatalogBinding(contentAsset, balanceAsset, ResetTuning.Compile(resetTuning.Compile()));
+            var skins=Resources.Load<SkinCatalogAsset>("SkinCatalog");
+            var seasons=Resources.Load<SeasonCatalogAsset>("SeasonCatalog");
+            var binding = new ProductionCatalogBinding(contentAsset, balanceAsset, ResetTuning.Compile(resetTuning.Compile()),skins,seasons);
             Balance = binding.Balance;
             Content = binding.Content;
             var versions = binding.Versions;
@@ -78,11 +80,21 @@ namespace IBM.Presentation
             }
             var shopAsset=Resources.Load<ShopCatalogAsset>("ShopCatalog");
             if(shopAsset==null)throw new InvalidOperationException("Authored ShopCatalog is required.");
-            Session = binding.CreateSession(state,shopAsset.Compile());
+            Session = binding.CreateSession(state,shopAsset.Compile(),()=>Rewards?.ConfirmedUtcNow);
             InitializeAnalytics(restoring);
             nextAutosave = Time.realtimeSinceStartupAsDouble + AutosaveSeconds;
             ConfigureGameplay(new WeightedPowerOfferPolicy(Content, Balance));
             if (restoring) ResumeOffline();
+            if(Session.LegacySkinMigrationPending)
+            {
+                try{Session.MigrateLegacySkinsPersisted(SaveImmediately);}
+                catch(Exception error) when(error is IOException||error is UnauthorizedAccessException||error is SaveRecoveryRequiredException)
+                {
+                    Debug.LogWarning("[IBM.Save] Skin migration was not published; saved generations retained. "+error.Message);
+                    Session=null;
+                    return;
+                }
+            }
             ExpireCombatBoostIfNeeded();
             Rewards=GetComponent<RewardsRuntime>()??gameObject.AddComponent<RewardsRuntime>();Rewards.Initialize(this);InitializeAdvertisements();InitializeGooglePlayBilling();
             DontDestroyOnLoad(gameObject);
@@ -190,14 +202,16 @@ namespace IBM.Presentation
             return new CommandResult(CommandStatus.Rejected,Session.ReadView().Revision,"ResetPreparationRequired");
         }
 
-        public CommandResult ConfirmReset(string runId,string summaryContext,IEnumerable<ContentId> powers)
+        public CommandResult ConfirmReset(string runId,string summaryContext,IEnumerable<ContentId> powers,
+            string nextRulesetId=RunRulesetDefinition.StandardId,string nextRulesetRevision="1")
         {
             EnsurePersistenceReady();
             if(Session==null||_saves==null)throw new InvalidOperationException("Reset requires an initialized session and durable save coordinator.");
             if(_away)return new CommandResult(CommandStatus.Rejected,Session.ReadView().Revision,"OfflineSettlementRequired");
             var bytes=new byte[8];using(var random=RandomNumberGenerator.Create())random.GetBytes(bytes);
             var command=new ConfirmResetCommand(Guid.NewGuid().ToString("N"),Session.ReadView().Revision,runId,summaryContext,powers,
-                Guid.NewGuid().ToString("N"),BitConverter.ToUInt64(bytes,0),DateTime.UtcNow);
+                Guid.NewGuid().ToString("N"),BitConverter.ToUInt64(bytes,0),DateTime.UtcNow,
+                nextRulesetId,nextRulesetRevision);
             var result=Session.ExecutePersisted(command,SaveImmediately,Balance);
             if(result.Status==CommandStatus.Applied)
             {
@@ -443,7 +457,7 @@ namespace IBM.Presentation
         {
             if (Session == null || PersistenceRecoveryRequired) return;
             LastOfflineSettlement = Session.SettleOfflineReturn(DateTime.UtcNow, Balance,
-                new CatalogEncounterRewardPolicy(Content, new ProceduralGearGenerator(Content, Balance)));
+                new CatalogEncounterRewardPolicy(Content, new ProceduralGearGenerator(Content, Balance)),1m,SaveImmediately);
             nextAutosave = Time.realtimeSinceStartupAsDouble + AutosaveSeconds;
             _away = false;
             departureSaved = false;

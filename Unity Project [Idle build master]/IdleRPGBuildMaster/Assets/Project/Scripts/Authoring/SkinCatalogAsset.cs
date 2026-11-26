@@ -24,12 +24,12 @@ namespace IBM.Authoring
     public sealed class SkinCatalogAsset : ScriptableObject
     {
         public SkinEntry[] skins;
+        public string bossFourSkinId, campaignFinalSkinId, endless500SkinId;
 
         public SkinBonusCatalog Compile()
         {
             var compiled=new List<SkinBonusDefinition>();
-            if(skins==null)return new SkinBonusCatalog(compiled);
-            foreach(var entry in skins)
+            if(skins!=null)foreach(var entry in skins)
             {
                 if(entry==null||entry.bonuses==null)throw new InvalidOperationException("Skin authoring entry is incomplete.");
                 var bonuses=new Dictionary<CombatStat,GameNumber>();
@@ -41,7 +41,9 @@ namespace IBM.Authoring
                 }
                 compiled.Add(new SkinBonusDefinition(new ContentId(entry.id),bonuses));
             }
-            return new SkinBonusCatalog(compiled);
+            ContentId Optional(string id)=>string.IsNullOrEmpty(id)?default:new ContentId(id);
+            return new SkinBonusCatalog(compiled,Optional(bossFourSkinId),
+                Optional(campaignFinalSkinId),Optional(endless500SkinId));
         }
     }
 }

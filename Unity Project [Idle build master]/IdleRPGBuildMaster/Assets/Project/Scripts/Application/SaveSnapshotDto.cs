@@ -33,6 +33,7 @@ namespace IBM.Application
     {
         public string seasonId, rulesetRevision;
         public int highestOnlineDepth;
+        public CountDto[] onlineSourceFrontier;
         public SeasonRewardReceiptDto[] processedRewards;
     }
     [Serializable] public sealed class SeasonRewardReceiptDto { public string key; public int outcome; }
@@ -225,7 +226,8 @@ namespace IBM.Application
                 unseenSkinIds=Ids(state.Account.Skins.Unseen),equippedSkinId=state.Account.Skins.Equipped.Value,
                 seasons=state.Account.Seasons.Values.OrderBy(x=>x.SeasonId,StringComparer.Ordinal).Select(x=>
                     new SeasonProgressDto{seasonId=x.SeasonId,rulesetRevision=x.RulesetRevision,
-                        highestOnlineDepth=x.HighestOnlineDepth,processedRewards=x.ProcessedRewards.OrderBy(y=>y.Key,StringComparer.Ordinal)
+                        highestOnlineDepth=x.HighestOnlineDepth,onlineSourceFrontier=Counts(x.OnlineSourceFrontier),
+                        processedRewards=x.ProcessedRewards.OrderBy(y=>y.Key,StringComparer.Ordinal)
                             .Select(y=>new SeasonRewardReceiptDto{key=y.Key,outcome=(int)y.Value}).ToArray()}).ToArray(),
                 completedRunCount = S(state.Account.CompletedRunCount),
                 tutorialProgress = (int)state.Account.Tutorial,
@@ -368,6 +370,11 @@ bloodBarrier = N(state.Combat.BloodBarrier), healBarrier = N(state.Combat.HealBa
                 if(entry==null)throw new IncompatibleSaveException("Missing season progress entry.");
                 var season=new SeasonProgressState(entry.seasonId,entry.rulesetRevision);
                 season.RestoreOnlineDepth(entry.highestOnlineDepth);
+                if(entry.onlineSourceFrontier!=null)
+                {
+                    var sources=new Dictionary<ContentId,long>();Add(sources,entry.onlineSourceFrontier);
+                    foreach(var source in sources)season.RecordOnlineSource(source.Key,source.Value);
+                }
                 if(entry.processedRewards!=null)foreach(var reward in entry.processedRewards)
                 {
                     if(reward==null)throw new IncompatibleSaveException("Invalid season reward receipt.");

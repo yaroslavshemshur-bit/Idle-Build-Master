@@ -18,9 +18,11 @@ namespace IBM.Presentation
         public ResetTuning ResetTuning { get; }
         public StatAchievementUnlockPolicy Achievements { get; }
         public SkinBonusCatalog Skins { get; }
+        public RunRulesetCatalog RunRulesets { get; }
+        public IReadOnlyList<SeasonRewardCatalog> SeasonRewards { get; }
 
         public ProductionCatalogBinding(GameContentAsset content, BalanceTuningAsset balance, ResetTuning resetTuning = null,
-            SkinCatalogAsset skins = null)
+            SkinCatalogAsset skins = null,SeasonCatalogAsset seasons=null)
         {
             if (content == null || balance == null) throw new ArgumentNullException();
             if (content.contentVersion != ContentVersion)
@@ -32,13 +34,17 @@ namespace IBM.Presentation
                 GameNumber.NumericVersion, Pcg32.AlgorithmVersion, content.contentVersion);
             ResetTuning = resetTuning ?? ResetTuning.Baseline;
             Skins=skins==null?SkinBonusCatalog.Empty:skins.Compile();
+            var compiledSeasons=seasons==null?new CompiledSeasonContent(
+                new List<RunRulesetDefinition>(),new List<SeasonRewardCatalog>()):seasons.Compile(Content,Skins);
+            RunRulesets=new RunRulesetCatalog(Content,compiledSeasons.Rulesets);
+            SeasonRewards=compiledSeasons.Rewards;
             Codec = new UnityJsonSaveCodec(expectedResetTuningHash: ResetTuning.Hash);
             Achievements = new StatAchievementUnlockPolicy(Content,Balance,true);
         }
 
-        public GameSession CreateSession(GameState state,ShopCatalog shop=null) =>
+        public GameSession CreateSession(GameState state,ShopCatalog shop=null,Func<DateTime?> confirmedUtc=null) =>
             new GameSession(state,Content,ResetTuning,shop,Achievements,progressExpAwards:true,expandedStarterPool:true,
-                skinBonuses:Skins);
+                skinBonuses:Skins,confirmedUtc:confirmedUtc,runRulesets:RunRulesets,seasonRewards:SeasonRewards);
 
         public SaveCoordinator CreateSaves(ISaveStore store) =>
             new SaveCoordinator(Codec, store, Content, Versions);

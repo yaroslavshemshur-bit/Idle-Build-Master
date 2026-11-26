@@ -16,8 +16,10 @@ namespace IBM.Presentation.UI
     public interface IStatBatchPurchasePort{CommandResult BuyBatch(PrimaryStatKind stat,int batch);PrimaryStatKind? PendingStatPurchase{get;}}
     public interface IContextualPowerChoicePort{CommandResult Choose(string contextId,string id);}
     public interface IPowersBrowserScreenPort{PowersBrowserScreenData ReadPowersBrowser();}
+    public interface ISkinContentPort{System.Collections.Generic.IReadOnlyList<SkinContentView> ReadSkinContent();SkinOwnershipView ReadSkins();}
+    public interface ISeasonContentPort{System.Collections.Generic.IReadOnlyList<SeasonContentView> ReadSeasonContent();}
     internal interface IHeroHudPort { HeroScreenData ReadHud(int mode); }
-    internal sealed class HeroScreenPort : IBundleStorePort,IHardResetPort,IDeveloperGiftPort,IEquipmentInspectionPort,IUiAnalyticsPort, IResetAnalyticsPort, IAutoSellSettingsPort, IHeroHudPort, INoAdsStorePort,ICarryScreenPort,IRewardsScreenPort,IRewardsProgressPort,IDailyRewardCountdownPort,IHeroScreenPort,IHeroRevivePort,ICombatBoostPort, IEquipmentScreenPort,IEquipmentPreviewPort,ICollectionsScreenPort,ICombatFeedbackPort,IEquipmentDecisionPort,IContextualPowerChoicePort,IPowersBrowserScreenPort,IResetScreenPort,IResetUpgradeRefundPort,IResetPreparationScreenPort,IWorldScreenPort,IDeferredPurchasePort,IStatBatchPurchasePort,IAdPrivacyOptionsPort
+    internal sealed class HeroScreenPort : IBundleStorePort,IHardResetPort,IDeveloperGiftPort,IEquipmentInspectionPort,IUiAnalyticsPort, IResetAnalyticsPort, IAutoSellSettingsPort, IHeroHudPort, INoAdsStorePort,ICarryScreenPort,IRewardsScreenPort,IRewardsProgressPort,IDailyRewardCountdownPort,IHeroScreenPort,IHeroRevivePort,ICombatBoostPort, IEquipmentScreenPort,IEquipmentPreviewPort,ICollectionsScreenPort,ICombatFeedbackPort,IEquipmentDecisionPort,IContextualPowerChoicePort,IPowersBrowserScreenPort,ISkinContentPort,ISeasonContentPort,IResetScreenPort,IResetUpgradeRefundPort,IResetPreparationScreenPort,IResetRunOptionsPort,IWorldScreenPort,IDeferredPurchasePort,IStatBatchPurchasePort,IAdPrivacyOptionsPort
     {
         private readonly GameRoot root;
         public void ViewShown(string current,string previous)=>root.Analytics?.ObserveView(current,previous,"navigation");
@@ -85,11 +87,17 @@ namespace IBM.Presentation.UI
         public HeroScreenData ReadHud(int mode) => root.Session.ReadHeroHud(root.Balance, mode);
         public HeroScreenData Read(int mode)=>root.Session.ReadHeroScreen(root.Balance,mode);
         public PowersBrowserScreenData ReadPowersBrowser()=>root.Session.ReadPowersBrowser();
+        public System.Collections.Generic.IReadOnlyList<SkinContentView> ReadSkinContent()=>root.Session.ReadSkinContent();
+        public SkinOwnershipView ReadSkins()=>root.Session.ReadSkins();
+        public System.Collections.Generic.IReadOnlyList<SeasonContentView> ReadSeasonContent()=>root.Session.ReadSeasonContent();
         public ResetScreenSnapshot ReadResetScreen()=>root.Session.ReadResetScreen();
         public ResetPreparationData ReadResetPreparation()=>root.Session.ReadResetPreparation(root.Balance);
+        public System.Collections.Generic.IReadOnlyList<RunOptionView> ReadRunOptions()=>root.Session.ReadRunOptions();
         public ResetResultData ReadResetResult()=>root.Session.ReadResetResult(root.Balance);
         public CommandResult ConfirmReset(string run,string context,System.Collections.Generic.IReadOnlyList<string> powers)
         {var ids=new System.Collections.Generic.List<ContentId>();foreach(var id in powers)ids.Add(new ContentId(id));return root.ConfirmReset(run,context,ids);}
+        public CommandResult ConfirmReset(string run,string context,System.Collections.Generic.IReadOnlyList<string> powers,string rulesetId,string revision)
+        {var ids=new System.Collections.Generic.List<ContentId>();foreach(var id in powers)ids.Add(new ContentId(id));return root.ConfirmReset(run,context,ids,rulesetId,revision);}
         public CommandResult CloseResetResult(string receipt)=>root.AcknowledgeResetResult(receipt);
         public void SetResetConfirmationPaused(bool paused)=>root.SetResetConfirmationPaused(paused);
         public CommandResult PurchaseResetUpgrade(string runId,string id,int batch,int expectedLevel)=>

@@ -652,7 +652,9 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
         private GameState _state;
         private readonly ContentCatalog _catalog;
         private readonly RunRulesetCatalog _runRulesets;
+        private readonly Dictionary<string,SeasonRewardCatalog> _seasonRewards=new Dictionary<string,SeasonRewardCatalog>(StringComparer.Ordinal);
         private readonly Func<DateTime?> _confirmedUtc;
+        private bool _skinMigrationPending;
         private readonly StatAchievementUnlockPolicy _achievements;
         private readonly bool _progressExpAwards;
         private readonly bool _expandedStarterPool;
@@ -660,20 +662,32 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
 
         public GameSession(GameState state, ContentCatalog catalog,ResetTuning resetTuning=null,ShopCatalog shopCatalog=null,
              StatAchievementUnlockPolicy achievements=null,bool progressExpAwards=false,bool expandedStarterPool=false,
-             RunRulesetCatalog runRulesets=null,Func<DateTime?> confirmedUtc=null,SkinBonusCatalog skinBonuses=null)
+             RunRulesetCatalog runRulesets=null,Func<DateTime?> confirmedUtc=null,SkinBonusCatalog skinBonuses=null,
+             IEnumerable<SeasonRewardCatalog> seasonRewards=null)
         {
             _state = state?.Copy() ?? throw new ArgumentNullException(nameof(state));
             _catalog = catalog ?? throw new ArgumentNullException(nameof(catalog));
             _runRulesets=runRulesets??new RunRulesetCatalog(catalog);
+            if(seasonRewards!=null)foreach(var rewards in seasonRewards)
+            {
+                if(rewards==null||_seasonRewards.ContainsKey(rewards.SeasonId))
+                    throw new ArgumentException("Duplicate or missing seasonal reward catalog.",nameof(seasonRewards));
+                _seasonRewards.Add(rewards.SeasonId,rewards);
+            }
+            foreach(var definition in _runRulesets.All)
+                if(definition.SeasonId!=null &&
+                    (!_seasonRewards.TryGetValue(definition.SeasonId,out var authoredRewards)||
+                     authoredRewards.RulesetRevision!=definition.Revision||
+                     authoredRewards.MechanicalHash!=definition.RewardHash))
+                    throw new ArgumentException("Season route and reward revisions must resolve together.",nameof(seasonRewards));
             _confirmedUtc=confirmedUtc;
             _state.Account.SkinBonuses=skinBonuses??SkinBonusCatalog.Empty;
             if(!string.IsNullOrEmpty(_state.Account.SkinCatalogHash) &&
                 _state.Account.SkinCatalogHash!=_state.Account.SkinBonuses.MechanicalHash)
                 throw new IncompatibleSaveException("Skin bonus catalog changed; explicit compatibility handling is required.");
-            if(_state.Account.RestoredFromSave && string.IsNullOrEmpty(_state.Account.SkinCatalogHash) &&
-                _state.Account.SkinBonuses.MechanicalHash!=SkinBonusCatalog.Empty.MechanicalHash)
-                throw new IncompatibleSaveException("Legacy save requires skin catalog migration before activation.");
-            _state.Account.SkinCatalogHash=_state.Account.SkinBonuses.MechanicalHash;
+            _skinMigrationPending=_state.Account.RestoredFromSave && string.IsNullOrEmpty(_state.Account.SkinCatalogHash) &&
+                _state.Account.SkinBonuses.MechanicalHash!=SkinBonusCatalog.Empty.MechanicalHash;
+            if(!_skinMigrationPending)_state.Account.SkinCatalogHash=_state.Account.SkinBonuses.MechanicalHash;
             foreach(var id in _state.Account.Skins.Gameplay)
                 if(!_state.Account.SkinBonuses.Contains(id))throw new IncompatibleSaveException("Owned skin definition is unavailable: "+id);
             foreach(var id in _state.Account.Skins.Paid)
@@ -682,6 +696,10 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                 activeRuleset.ProgressScopeId!=_state.Run.ProgressScopeId || activeRuleset.SeasonId!=_state.Run.SeasonId ||
                 !string.IsNullOrEmpty(_state.Run.RulesetHash) && _state.Run.RulesetHash!=activeRuleset.MechanicalHash)
                 throw new IncompatibleSaveException("Active run ruleset revision is unavailable.");
+            if(activeRuleset.SeasonId!=null &&
+                (!_seasonRewards.TryGetValue(activeRuleset.SeasonId,out var activeRewards)||
+                 activeRewards.RulesetRevision!=activeRuleset.Revision))
+                throw new IncompatibleSaveException("Active season reward revision is unavailable.");
             _state.Run.RulesetHash=activeRuleset.MechanicalHash;
             if(achievements!=null && (!ReferenceEquals(achievements.Catalog,catalog) || state.Versions.Schema<7))
                 throw new InvalidOperationException("Production achievements require their catalog and expansion schema.");
@@ -771,7 +789,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
         // All virtual clears use the build frozen at departure. The separate Offline RNG and
         // accounting timestamp advance in the same draft as EXP and item grants.
         public OfflineSettlementResult SettleOfflineReturn(DateTime utcNow, BalanceCatalog balance,
-            IEncounterRewardPolicy rewardPolicy, decimal efficiencyModifier = 1m)
+            IEncounterRewardPolicy rewardPolicy, decimal efficiencyModifier = 1m,Action<GameState> persist=null)
         {
             if (balance == null) throw new ArgumentNullException(nameof(balance));
             if (rewardPolicy == null) throw new ArgumentNullException(nameof(rewardPolicy));
@@ -785,6 +803,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                 empty.Offline.AccountedThroughUtc = now.ToString("O", CultureInfo.InvariantCulture);
                 empty.Offline.Suspended = false;
                 empty.Revision = checked(empty.Revision + 1);
+                persist?.Invoke(empty);
                 _state = empty;
                 return new OfflineSettlementResult(true, _state.Revision, default, 0, GameNumber.Zero, 0, false);
             }
@@ -798,6 +817,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                 // Keep the paid-through boundary when the wall clock moves backwards.
                 empty.Offline.Suspended = false;
                 empty.Revision = checked(empty.Revision + 1);
+                persist?.Invoke(empty);
                 _state = empty;
                 return new OfflineSettlementResult(true, empty.Revision, default, 0, GameNumber.Zero, 0, false);
             }
@@ -808,20 +828,27 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                 shortAbsence.Offline.AccountedThroughUtc = now.ToString("O", CultureInfo.InvariantCulture);
                 shortAbsence.Offline.Suspended = false;
                 shortAbsence.Revision = checked(shortAbsence.Revision + 1);
+                persist?.Invoke(shortAbsence);
                 _state = shortAbsence;
                 return new OfflineSettlementResult(true, shortAbsence.Revision, default, 0, GameNumber.Zero, 0, false);
             }
             var draft = _state.Copy();
             var frozen = draft.Copy();
-            var stageId = OfflineCalculator.ChooseTarget(frozen.Run, _catalog);
+            var pendingOffer=draft.Account.Advertisements.Offer;
+            decimal pendingSeconds=pendingOffer?.EligibleSeconds??0m;
+            decimal remainingCap=Math.Max(0m,draft.Offline.FrozenCapSeconds-pendingSeconds);
+            decimal eligibleSeconds=Math.Min(remainingCap,Math.Max(0m,(now-through).Ticks/(decimal)TimeSpan.TicksPerSecond));
+            var traversal=PlanOfflineTraversal(frozen,balance,eligibleSeconds);
+            ApplyOfflineTraversal(draft,traversal);
+            var stageId=string.IsNullOrEmpty(traversal.LastCompletedNormalStageId.Value)
+                ?EndlessContent.IsStage(frozen.Run.SelectedStageId)&&frozen.Run.EndlessCleared>0
+                    ?EndlessContent.StageId:OfflineCalculator.ChooseTarget(frozen.Run,_catalog)
+                :traversal.LastCompletedNormalStageId;
             long clears = 0;
             bool capped = false;
             GameNumber exp = GameNumber.Zero;
             int itemCount = 0;
             var batch=new OfflineRewardBatch{StageId=stageId};
-            var pendingOffer=draft.Account.Advertisements.Offer;
-            decimal pendingSeconds=pendingOffer?.EligibleSeconds??0m;
-            decimal remainingCap=Math.Max(0m,draft.Offline.FrozenCapSeconds-pendingSeconds);
             if (!string.IsNullOrEmpty(stageId.Value))
             {
                 decimal residual = decimal.Parse(draft.Offline.Residual, NumberStyles.Float,
@@ -830,11 +857,23 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                 clears = calculation.VirtualClears;
                 capped = calculation.CapReached;
                 var stage = _catalog.Stages[stageId];
-                var encounter = _catalog.Encounters[stage.EncounterIds[stage.EncounterIds.Count - 1]];
+                var rewardSnapshot=frozen;
+                ContentId rewardEncounterId=stage.EncounterIds[stage.EncounterIds.Count-1];
+                if(EndlessContent.IsStage(stageId))
+                {
+                    rewardSnapshot=frozen.Copy();
+                    rewardSnapshot.Combat=new CombatState();
+                    rewardSnapshot.Run.EndlessLevel=draft.Run.EndlessCleared;
+                    int maximum=rewardSnapshot.Run.EndlessLevel<=10||EndlessProgression.IsBossFloor(rewardSnapshot.Run.EndlessLevel)
+                        ?1:rewardSnapshot.Run.EndlessLevel<=30?2:3;
+                    foreach(var candidate in stage.EncounterIds)
+                        if(_catalog.Encounters[candidate].EnemyIds.Count==maximum){rewardEncounterId=candidate;break;}
+                }
+                var encounter = _catalog.Encounters[rewardEncounterId];
                 var random = Pcg32.Restore(draft.Random.Offline.State, draft.Random.Offline.Increment);
                 for (long i = 0; i < clears; i++)
                 {
-                    var reward = rewardPolicy.Resolve(encounter, frozen, random);
+                    var reward = rewardPolicy.Resolve(encounter, rewardSnapshot, random);
                     if (reward == null) throw new InvalidOperationException("Offline reward policy returned no plan.");
                     exp = exp.Add(reward.ExpGranted);
                     foreach (var item in reward.Items)
@@ -869,6 +908,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
             draft.Offline.Suspended = false;
             draft.Revision = checked(draft.Revision + 1);
             var telemetryBefore = _state;
+            persist?.Invoke(draft);
             _state = draft;
             PublishTelemetry(telemetryBefore,draft,IBM.Application.Telemetry.GameFactKind.OfflineOffer);
             return new OfflineSettlementResult(true, draft.Revision, stageId, clears, exp, itemCount, capped);
@@ -1261,6 +1301,8 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                     milestones.Add(choice);
                 }
                 EndlessProgression.Credit(draft);
+                var beforeEndlessSkin=draft.Copy();
+                if(GrantEndlessBaseSkin(draft))ReconcileSkinBuild(beforeEndlessSkin,draft);
                 stageCompleted = true;
             }
             else if (stage.IsBossStage)
@@ -1292,11 +1334,13 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
 
                 draft.Account.Rewards.Boss(draft.Run.RunId);
                 draft.Account.DefeatedBosses.Add(stage.Id);
+                var beforeBossSkin=draft.Copy();
+                if(GrantBossBaseSkin(draft,stage))ReconcileSkinBuild(beforeBossSkin,draft);
                 if (stage.Id == EndlessContent.GateId) ReviewPowers.UnlockAfterEndless(draft.Account, _catalog);
                 }
                 draft.Run.CompletedStages.Add(stage.Id);
                 draft.Run.CompletedStageOrder.Add(stage.Id);
-                ResetProgress.Credit(draft,_catalog,stage,1,1);
+                CreditScopedProgress(draft,stage,1,1);
                 if(_progressExpAwards&&draft.Run.ProgressScopeId==RunRulesetDefinition.StandardScope)ProgressExpRules.Credit(draft.Account,draft.Run.HighestResetDepth);
                 stageCompleted = true;
             }
@@ -1326,6 +1370,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                         previous == 0 ? 0 : StageTraversal.SourceIndex(stage, required, previous - 1) + 1,
                         StageTraversal.SourceIndex(stage, required, previous) + 1, firstRun)
                     : LocationProgression.Crossed(location, index, required, checked((int)next), firstRun);
+                if(draft.Run.ProgressScopeId==RunRulesetDefinition.StandardScope||ActiveRuleset(draft.Run).UseLocationMilestones)
                 foreach (var milestone in crossed)
                 {
                     if (!draft.Run.TriggeredMilestones.Add(milestone.Id)) continue;
@@ -1335,7 +1380,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                     else if (milestone.Kind == ProgressMilestoneKind.PowerChoice)
                         draft.Run.PendingPowerChoiceMilestones.Add(milestone.Id);
                 }
-                ResetProgress.Credit(draft,_catalog,stage,required,next);
+                CreditScopedProgress(draft,stage,required,next);
                 // Payout above used the old factor. Award all crossed tiers with this clear.
                 if(_progressExpAwards&&draft.Run.ProgressScopeId==RunRulesetDefinition.StandardScope)ProgressExpRules.Credit(draft.Account,draft.Run.HighestResetDepth);
                 if (next == required)
@@ -1346,7 +1391,26 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                     stageCompleted = true;
                 }
             }
-            if (stageCompleted && stage.Id == EndlessContent.GateId && _catalog.Stages.ContainsKey(EndlessContent.StageId))
+            if(draft.Run.SeasonId!=null)
+            {
+                var route=ActiveRuleset(draft.Run);
+                if(stageCompleted && stage.IsBossStage && !draft.Run.AutoPush)
+                {
+                    for(int i=route.IndexOf(stage.Id)-1;i>=0;i--)
+                        if(!_catalog.Stages[route.RouteStageIds[i]].IsBossStage)
+                        {draft.Run.SelectedStageId=route.RouteStageIds[i];break;}
+                }
+                else if(draft.Run.AutoPush && (stageCompleted||wasCompleted&&!stage.IsBossStage))
+                {
+                    ContentId next=stageCompleted?route.NextStage(stage.Id):default;
+                    if(string.IsNullOrEmpty(next.Value))
+                        foreach(var candidate in route.RouteStageIds)
+                            if(!draft.Run.CompletedStages.Contains(candidate)&&IsAccessible(draft.Run,candidate))
+                            {next=candidate;break;}
+                    if(!string.IsNullOrEmpty(next.Value))draft.Run.SelectedStageId=next;
+                }
+            }
+            else if (stageCompleted && stage.Id == EndlessContent.GateId && _catalog.Stages.ContainsKey(EndlessContent.StageId))
             {
                 draft.Run.SelectedStageId = EndlessContent.StageId;
                 draft.Account.DiscoveredStages.Add(EndlessContent.StageId);
@@ -1406,22 +1470,22 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
             }
             if (_catalog.Powers.ContainsKey(new ContentId("N48")) && draft.Combat.SurvivedBelowHalf)
                 draft.Account.UnlockedPowers.Add(new ContentId("N48"));
-            if (stage.IsBossStage && draft.Combat.Revived && _catalog.Powers.ContainsKey(new ContentId("N13")))
+            if (draft.Run.ProgressScopeId==RunRulesetDefinition.StandardScope && stage.IsBossStage && draft.Combat.Revived && _catalog.Powers.ContainsKey(new ContentId("N13")))
                 draft.Account.UnlockedPowers.Add(new ContentId("N13"));
-            if (stage.IsBossStage && draft.Combat.LowHealthWindow && _catalog.Powers.ContainsKey(new ContentId("N21")))
+            if (draft.Run.ProgressScopeId==RunRulesetDefinition.StandardScope && stage.IsBossStage && draft.Combat.LowHealthWindow && _catalog.Powers.ContainsKey(new ContentId("N21")))
                 draft.Account.UnlockedPowers.Add(new ContentId("N21"));
-            if (stage.IsBossStage && draft.Combat.Revived && draft.Combat.Time.Microseconds - draft.Combat.LastRevive.Microseconds <= 10000000 &&
+            if (draft.Run.ProgressScopeId==RunRulesetDefinition.StandardScope && stage.IsBossStage && draft.Combat.Revived && draft.Combat.Time.Microseconds - draft.Combat.LastRevive.Microseconds <= 10000000 &&
                 _catalog.Powers.ContainsKey(new ContentId("N61"))) draft.Account.UnlockedPowers.Add(new ContentId("N61"));
-            if (stage.IsBossStage && draft.Combat.Actors.Exists(actor => actor.ConnectedHits >= 10) && _catalog.Powers.ContainsKey(new ContentId("N63")))
+            if (draft.Run.ProgressScopeId==RunRulesetDefinition.StandardScope && stage.IsBossStage && draft.Combat.Actors.Exists(actor => actor.ConnectedHits >= 10) && _catalog.Powers.ContainsKey(new ContentId("N63")))
                 draft.Account.UnlockedPowers.Add(new ContentId("N63"));
-            if (stage.IsBossStage && draft.Combat.Actors.Exists(actor => actor.HitThree) && _catalog.Powers.ContainsKey(new ContentId("N57")))
+            if (draft.Run.ProgressScopeId==RunRulesetDefinition.StandardScope && stage.IsBossStage && draft.Combat.Actors.Exists(actor => actor.HitThree) && _catalog.Powers.ContainsKey(new ContentId("N57")))
                 draft.Account.UnlockedPowers.Add(new ContentId("N57"));
             if (_catalog.Powers.ContainsKey(new ContentId("N30")) && draft.Combat.Actors.Exists(actor => !actor.IsHero && actor.DebuffedHero))
             {
                 draft.Account.DebuffVictories = Math.Min(10, draft.Account.DebuffVictories + 1);
                 if (draft.Account.DebuffVictories == 10) draft.Account.UnlockedPowers.Add(new ContentId("N30"));
             }
-            if (_catalog.Powers.ContainsKey(new ContentId("N42")) && draft.Combat.Effects.Exists(effect =>
+            if (draft.Run.ProgressScopeId==RunRulesetDefinition.StandardScope && _catalog.Powers.ContainsKey(new ContentId("N42")) && draft.Combat.Effects.Exists(effect =>
                 effect.DefinitionId.Value == "enemy.cast.slow" && effect.ExpiresAt.CompareTo(draft.Combat.Time) > 0))
                 draft.Account.UnlockedPowers.Add(new ContentId("N42"));
             draft.Combat.EncounterRewardClaimed = true;
@@ -1776,6 +1840,13 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
 
         private bool IsAccessible(RunState run, ContentId stageId)
         {
+            if(run.SeasonId!=null)
+            {
+                var route=ActiveRuleset(run);
+                int position=route.IndexOf(stageId);
+                return position>=0 && (position==0 || run.CompletedStages.Contains(stageId) ||
+                    run.SelectedStageId==stageId || run.CompletedStages.Contains(route.RouteStageIds[position-1]));
+            }
             if (EndlessContent.IsStage(stageId)) return EndlessProgression.Accessible(run);
             var stage = _catalog.Stages[stageId];
             var location = _catalog.Locations[stage.LocationId];

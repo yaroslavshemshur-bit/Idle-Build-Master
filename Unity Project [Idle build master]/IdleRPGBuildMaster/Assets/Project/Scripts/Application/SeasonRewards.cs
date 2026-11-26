@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Security.Cryptography;
+using System.Text;
 using IBM.Domain;
 
 namespace IBM.Application
@@ -34,6 +36,7 @@ namespace IBM.Application
     {
         public string SeasonId { get; }
         public string RulesetRevision { get; }
+        public string MechanicalHash { get; }
         public IReadOnlyList<SeasonRewardDefinition> Rewards { get; }
         public SeasonRewardCatalog(string seasonId,string revision,IEnumerable<SeasonRewardDefinition> rewards,
             ContentCatalog content,SkinBonusCatalog skins)
@@ -59,6 +62,14 @@ namespace IBM.Application
                     SeasonProgressState.RewardKey(b.MilestoneId,b.RewardId));
             });
             Rewards=sorted.AsReadOnly();
+            var canonical=new StringBuilder("season.rewards.v1\n").Append(seasonId).Append('\n').Append(revision).Append('\n');
+            foreach(var reward in sorted)
+                canonical.Append(reward.MilestoneId).Append('|').Append(reward.RewardId).Append('|')
+                    .Append(reward.RequiredDepth).Append('|').Append((int)reward.Kind).Append('|')
+                    .Append(reward.TargetId.Value).Append('|').Append(reward.Amount).Append('|')
+                    .Append(reward.DuplicateSkinCrystals).Append('\n');
+            using(var sha=SHA256.Create())MechanicalHash=BitConverter.ToString(sha.ComputeHash(
+                Encoding.UTF8.GetBytes(canonical.ToString()))).Replace("-","").ToLowerInvariant();
         }
     }
 
@@ -66,12 +77,13 @@ namespace IBM.Application
     // Receipts are recorded alongside the entitlement, unlock or crystal credit.
     internal static class SeasonRewardProcessor
     {
-        internal static void ApplyOnlineDepth(GameState draft,SeasonRewardCatalog catalog,int depth)
+        internal static bool ApplyOnlineDepth(GameState draft,SeasonRewardCatalog catalog,int depth)
         {
             if(draft==null||catalog==null)throw new ArgumentNullException();
             if(depth<0||draft.Run.SeasonId!=catalog.SeasonId||draft.Run.RulesetRevision!=catalog.RulesetRevision||
                 !draft.Account.Seasons.TryGetValue(catalog.SeasonId,out var ledger)||ledger.RulesetRevision!=catalog.RulesetRevision)
                 throw new InvalidOperationException("Season progress does not match the active run revision.");
+            bool skinGranted=false;
             foreach(var reward in catalog.Rewards)
             {
                 if(reward.RequiredDepth>depth)break;
@@ -89,6 +101,7 @@ namespace IBM.Application
                         else
                         {
                             draft.Account.Skins.GrantGameplay(reward.TargetId);
+                            skinGranted=true;
                             outcome=SeasonRewardOutcome.SkinGranted;
                         }
                         break;
@@ -105,6 +118,7 @@ namespace IBM.Application
                 ledger.RecordReward(reward.MilestoneId,reward.RewardId,outcome);
             }
             ledger.RecordOnlineDepth(depth);
+            return skinGranted;
         }
     }
 }

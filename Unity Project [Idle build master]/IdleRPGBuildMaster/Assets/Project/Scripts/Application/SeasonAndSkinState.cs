@@ -98,6 +98,7 @@ namespace IBM.Application
         public string SeasonId { get; }
         public string RulesetRevision { get; }
         public int HighestOnlineDepth { get; private set; }
+        public readonly Dictionary<ContentId,long> OnlineSourceFrontier = new Dictionary<ContentId,long>();
         public readonly Dictionary<string,SeasonRewardOutcome> ProcessedRewards =
             new Dictionary<string,SeasonRewardOutcome>(StringComparer.Ordinal);
         public SeasonProgressState(string seasonId, string revision)
@@ -110,6 +111,12 @@ namespace IBM.Application
         {
             if (depth < 0) throw new ArgumentOutOfRangeException(nameof(depth));
             HighestOnlineDepth = Math.Max(HighestOnlineDepth, depth);
+        }
+        public void RecordOnlineSource(ContentId stage,long sourceSlot)
+        {
+            if(string.IsNullOrWhiteSpace(stage.Value)||sourceSlot<1)throw new ArgumentOutOfRangeException(nameof(sourceSlot));
+            if(!OnlineSourceFrontier.TryGetValue(stage,out var prior)||sourceSlot>prior)
+                OnlineSourceFrontier[stage]=sourceSlot;
         }
         public static string RewardKey(string milestoneId,string rewardId)
         {
@@ -129,6 +136,7 @@ namespace IBM.Application
         {
             var copy = new SeasonProgressState(SeasonId, RulesetRevision) { HighestOnlineDepth = HighestOnlineDepth };
             foreach(var receipt in ProcessedRewards)copy.ProcessedRewards.Add(receipt.Key,receipt.Value);
+            foreach(var source in OnlineSourceFrontier)copy.OnlineSourceFrontier.Add(source.Key,source.Value);
             return copy;
         }
         internal void RestoreOnlineDepth(int depth) => RecordOnlineDepth(depth);

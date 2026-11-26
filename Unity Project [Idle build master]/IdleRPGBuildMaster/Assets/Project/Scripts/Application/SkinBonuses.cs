@@ -36,14 +36,27 @@ namespace IBM.Application
         private readonly Dictionary<ContentId,SkinBonusDefinition> definitions=new Dictionary<ContentId,SkinBonusDefinition>();
         public static SkinBonusCatalog Empty { get; } = new SkinBonusCatalog();
         public string MechanicalHash { get; }
-        public SkinBonusCatalog(IEnumerable<SkinBonusDefinition> skins=null)
+        public ContentId BossFourSkinId { get; }
+        public ContentId CampaignFinalSkinId { get; }
+        public ContentId Endless500SkinId { get; }
+        public SkinBonusCatalog(IEnumerable<SkinBonusDefinition> skins=null,ContentId bossFourSkinId=default,
+            ContentId campaignFinalSkinId=default,ContentId endless500SkinId=default)
         {
             if(skins!=null)foreach(var skin in skins)
             {
                 if(skin==null||definitions.ContainsKey(skin.Id))throw new ArgumentException("Duplicate or missing skin definition.",nameof(skins));
                 definitions.Add(skin.Id,skin);
             }
+            bool hasMilestones=!string.IsNullOrEmpty(bossFourSkinId.Value)||!string.IsNullOrEmpty(campaignFinalSkinId.Value)||
+                !string.IsNullOrEmpty(endless500SkinId.Value);
+            if(hasMilestones && (string.IsNullOrEmpty(bossFourSkinId.Value)||string.IsNullOrEmpty(campaignFinalSkinId.Value)||
+                string.IsNullOrEmpty(endless500SkinId.Value)||!definitions.ContainsKey(bossFourSkinId)||
+                !definitions.ContainsKey(campaignFinalSkinId)||!definitions.ContainsKey(endless500SkinId)))
+                throw new ArgumentException("All three base skin milestones must reference authored skins.");
+            BossFourSkinId=bossFourSkinId;CampaignFinalSkinId=campaignFinalSkinId;Endless500SkinId=endless500SkinId;
             var text=new StringBuilder("skins.percent.v1\n");
+            text.Append(bossFourSkinId.Value).Append('|').Append(campaignFinalSkinId.Value).Append('|')
+                .Append(endless500SkinId.Value).Append('\n');
             var ids=new List<ContentId>(definitions.Keys);ids.Sort();
             foreach(var id in ids)
             {
@@ -59,6 +72,15 @@ namespace IBM.Application
                 Encoding.UTF8.GetBytes(text.ToString()))).Replace("-","").ToLowerInvariant();
         }
         public bool Contains(ContentId id)=>definitions.ContainsKey(id);
+        public IReadOnlyList<SkinBonusDefinition> All
+        {
+            get
+            {
+                var ids=new List<ContentId>(definitions.Keys);ids.Sort();
+                var result=new List<SkinBonusDefinition>();foreach(var id in ids)result.Add(definitions[id]);
+                return result.AsReadOnly();
+            }
+        }
         public GameNumber Factor(SkinOwnershipState ownership,CombatStat stat)
         {
             if(ownership==null)return GameNumber.One;

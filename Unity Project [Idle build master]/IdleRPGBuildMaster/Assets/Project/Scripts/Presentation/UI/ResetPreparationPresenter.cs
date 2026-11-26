@@ -20,10 +20,15 @@ namespace IBM.Presentation.UI
         CommandResult CloseResetResult(string receipt);
         void SetResetConfirmationPaused(bool paused);
     }
+    public interface IResetRunOptionsPort
+    {
+        IReadOnlyList<RunOptionView> ReadRunOptions();
+        CommandResult ConfirmReset(string run,string context,IReadOnlyList<string> powers,string rulesetId,string revision);
+    }
     public enum ResetFlowPhase{Closed,Preparation,Confirmation,Result}
     [Serializable] public sealed class ResetFlowViewState
     {
-        public string runId,infoId;
+        public string runId,infoId,nextRulesetId,nextRulesetRevision;
         public string[] selected=Array.Empty<string>();
         public int phase;
         public float position=1;
@@ -53,6 +58,9 @@ namespace IBM.Presentation.UI
         public bool Active=>Phase!=ResetFlowPhase.Closed;
         public bool BlocksInput=>busy;
         public IReadOnlyCollection<string> Selected=>selected;
+        public IReadOnlyList<RunOptionView> RunOptions{get;private set;}=Array.Empty<RunOptionView>();
+        public string NextRulesetId{get;private set;}=RunRulesetDefinition.StandardId;
+        public string NextRulesetRevision{get;private set;}="1";
         public IReadOnlyList<ResetPortablePowerRow> Rows=>rows;
         public bool EquipmentReturn {get;private set;}
         public string InfoId {get;private set;}
@@ -96,6 +104,7 @@ namespace IBM.Presentation.UI
         {
             if(port==null)return;
             var fresh=port.ReadResetPreparation();var receipt=port.ReadResetResult();
+            bool firstRead=Data==null;
             bool newRun=Data!=null&&Data.RunId!=fresh.RunId;
             if(newRun){selected.Clear();InfoId=null;EquipmentReturn=false;port.SetResetConfirmationPaused(false);Phase=ResetFlowPhase.Closed;}
             if(receipt!=null&&(Result==null||Result.Receipt.OperationId!=receipt.Receipt.OperationId))
@@ -105,6 +114,14 @@ namespace IBM.Presentation.UI
             if(Phase==ResetFlowPhase.Confirmation)
             {port.SetResetConfirmationPaused(false);Phase=ResetFlowPhase.Preparation;signature=null;}
             Data=fresh;selected.RemoveWhere(id=>!fresh.Powers.Any(p=>p.Id==id));
+            RunOptions=(port as IResetRunOptionsPort)?.ReadRunOptions()??Array.Empty<RunOptionView>();
+            if(newRun||firstRead||string.IsNullOrEmpty(NextRulesetId))
+            {
+                var preferred=RunOptions.FirstOrDefault(x=>x.SeasonId!=null&&x.Available&&x.SeasonId==fresh.SeasonId);
+                var fallback=preferred??RunOptions.FirstOrDefault(x=>x.RulesetId==RunRulesetDefinition.StandardId&&x.Available);
+                NextRulesetId=fallback?.RulesetId??RunRulesetDefinition.StandardId;
+                NextRulesetRevision=fallback?.Revision??"1";
+            }
             if(selected.Count>fresh.Capacity){selected.Clear();problem="reset.flow.stale";}
             Render();
         }
@@ -120,6 +137,13 @@ namespace IBM.Presentation.UI
             if(Data==null||!Data.Powers.Any(p=>p.Id==id))return;
             if(!selected.Remove(id)&&selected.Count<Data.Capacity)selected.Add(id);
             problem=null;signature=null;Render();
+        }
+        public bool SelectNextRuleset(string id,string revision)
+        {
+            if(Phase!=ResetFlowPhase.Preparation||busy)return false;
+            RefreshFromPort();
+            if(!RunOptions.Any(x=>x.RulesetId==id&&x.Revision==revision&&x.Available))return false;
+            NextRulesetId=id;NextRulesetRevision=revision;signature=null;Render();Changed?.Invoke();return true;
         }
         void ShowPowerInfo(string id)
         {
@@ -137,7 +161,12 @@ namespace IBM.Presentation.UI
             busy=true;InfoId=null;problem=null;signature=null;Render();
             try
             {
-                var result=port.ConfirmReset(Data.RunId,Data.ContextId,selected.OrderBy(x=>x,StringComparer.Ordinal).ToArray());
+                var chosen=RunOptions.FirstOrDefault(x=>x.RulesetId==NextRulesetId&&x.Revision==NextRulesetRevision&&x.Available);
+                if(port is IResetRunOptionsPort&&chosen==null){problem="reset.flow.stale";RefreshFromPort();return;}
+                var powers=selected.OrderBy(x=>x,StringComparer.Ordinal).ToArray();
+                var result=port is IResetRunOptionsPort options
+                    ?options.ConfirmReset(Data.RunId,Data.ContextId,powers,NextRulesetId,NextRulesetRevision)
+                    :port.ConfirmReset(Data.RunId,Data.ContextId,powers);
                 if(result.Status==CommandStatus.Applied||result.Status==CommandStatus.AlreadyApplied)
                 {port.SetResetConfirmationPaused(false);selected.Clear();InfoId=null;RefreshFromPort();Committed?.Invoke();}
                 else{problem="reset.flow.stale";RefreshFromPort();}
@@ -239,11 +268,14 @@ namespace IBM.Presentation.UI
                 .Add(T("r06.pending"),Data.PendingDiscarded.ToString());
         }
         public ResetFlowViewState CaptureView()=>Data==null?null:new ResetFlowViewState{runId=Data.RunId,phase=(int)Phase,selected=selected.OrderBy(x=>x).ToArray(),
-            position=scroll.verticalNormalizedPosition,equipmentReturn=EquipmentReturn,details=details,infoId=InfoId};
+            position=scroll.verticalNormalizedPosition,equipmentReturn=EquipmentReturn,details=details,infoId=InfoId,
+            nextRulesetId=NextRulesetId,nextRulesetRevision=NextRulesetRevision};
         public void RestoreView(ResetFlowViewState state)
         {
             if(state==null||Data==null||state.runId!=Data.RunId)return;
             selected.Clear();foreach(string id in state.selected??Array.Empty<string>())if(Data.Powers.Any(p=>p.Id==id)&&selected.Count<Data.Capacity)selected.Add(id);
+            if(RunOptions.Any(x=>x.RulesetId==state.nextRulesetId&&x.Revision==state.nextRulesetRevision&&x.Available))
+            {NextRulesetId=state.nextRulesetId;NextRulesetRevision=state.nextRulesetRevision;}
             if(Phase!=ResetFlowPhase.Result)Phase=state.phase==(int)ResetFlowPhase.Preparation||state.phase==(int)ResetFlowPhase.Confirmation?ResetFlowPhase.Preparation:ResetFlowPhase.Closed;
             port?.SetResetConfirmationPaused(false);EquipmentReturn=state.equipmentReturn;details=state.details;signature=null;Render();Reflow();
             scroll.verticalNormalizedPosition=float.IsNaN(state.position)||float.IsInfinity(state.position)?1:Mathf.Clamp01(state.position);

@@ -59,6 +59,7 @@ namespace IBM.Application
         }
         internal static void Credit(GameState s,ContentCatalog catalog,StageDefinition stage,int required,long cleared)
         {
+            if(s.Run.ProgressScopeId!=RunRulesetDefinition.StandardScope)return;
             var location=catalog.Locations[stage.LocationId];
             int locationIndex=0;
             // World content uses explicit stable location-01..08 IDs; absence is not a free unlock.

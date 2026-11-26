@@ -27,8 +27,9 @@ namespace IBM.Application
 
         public void Apply(GameState before, GameState after, PrimaryStatKind changedStat) => Apply(before, after);
         public void Apply(GameState before, GameState after, string changedSlot) => Apply(before, after);
+        public void ApplySkin(GameState before,GameState after)=>Apply(before,after,true);
 
-        private void Apply(GameState before, GameState after)
+        private void Apply(GameState before, GameState after,bool preserveAbsoluteHp=false)
         {
             if (before == null || after == null ||
                 before.Combat.Time.CompareTo(after.Combat.Time) != 0)
@@ -45,7 +46,8 @@ namespace IBM.Application
             var current = _stats.Resolve(after);
             if (hero.MaxHp.CompareTo(previous.MaxHp) != 0 || current.MaxHp.CompareTo(GameNumber.Zero) <= 0)
                 throw new InvalidOperationException("Build stat provider disagrees with retained hero MaxHP.");
-            hero.Hp = CombatMath.RebaseCurrentHp(hero.Hp,hero.MaxHp,current.MaxHp);
+            hero.Hp = preserveAbsoluteHp?GameNumber.Min(hero.Hp,current.MaxHp):
+                CombatMath.RebaseCurrentHp(hero.Hp,hero.MaxHp,current.MaxHp);
             hero.MaxHp = current.MaxHp;
             if (previous.MaxHp != current.MaxHp) HeroBarrierPool.Clamp(after.Combat, hero, after.Combat.Time);
             hero.RegenAnchorAt = after.Combat.Time;

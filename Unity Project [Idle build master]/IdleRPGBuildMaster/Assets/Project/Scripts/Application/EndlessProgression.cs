@@ -82,11 +82,12 @@ namespace IBM.Application
         public static long RepeatEarned(int best) => Math.Max(0, (best - 300) / 100);
         public static GameNumber Reward(GameState state)
         {
-            if (Accessible(state.Run)) return ResetRules.RoundInteger(GameNumber.FromInt64(1200000000)
+            if (state.Run.ProgressScopeId==RunRulesetDefinition.StandardScope && Accessible(state.Run)) return ResetRules.RoundInteger(GameNumber.FromInt64(1200000000)
                 .Multiply(EndlessContent.Power(EndlessContent.Tune(state.Account.ResetTuning.BalanceSource, "reward.step", 135, -2), state.Run.EndlessCleared / 10)), false);
             int depth = state.Run.HighestResetDepth;
             if (depth < 50)
-                return ResetRules.RoundInteger(GameNumber.FromInt64(ResetProgress.EarlyRewardPoints(state.Run))
+                return ResetRules.RoundInteger(GameNumber.FromInt64(state.Run.ProgressScopeId==RunRulesetDefinition.StandardScope?
+                    ResetProgress.EarlyRewardPoints(state.Run):Math.Max(1,1+9*(Math.Max(1,depth)-1)/48))
                     .Multiply(CollectionRules.FactorNumber(state.Account, CollectionBonus.Reset)), false);
             if (depth <= 280) return ResetRules.RoundInteger(GameNumber.FromInt64(10).Multiply(ResetRules.FromDouble(Math.Pow(10, (depth - 50) % 50 / 50d))).Multiply(GameNumber.Create(1, (depth - 50) / 50)).Multiply(CollectionRules.FactorNumber(state.Account, CollectionBonus.Reset)), false);
             int[] boundaries = {280,350,420,490,560};
