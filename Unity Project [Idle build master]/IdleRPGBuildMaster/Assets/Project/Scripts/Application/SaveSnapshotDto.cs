@@ -85,6 +85,7 @@ namespace IBM.Application
         public string runRulesetId, runRulesetRevision, progressScopeId, seasonId;
         public string runRulesetHash;
         public string[] gameplaySkinIds, paidSkinIds, unseenSkinIds;
+        public string skinCatalogHash;
         public CountDto[] onlineStageSourceFrontier;
         public string equippedSkinId;
         public SeasonProgressDto[] seasons;
@@ -219,6 +220,7 @@ namespace IBM.Application
                 runRulesetHash=state.Run.RulesetHash,
                 progressScopeId=state.Run.ProgressScopeId,seasonId=state.Run.SeasonId,
                 gameplaySkinIds=Ids(state.Account.Skins.Gameplay),paidSkinIds=Ids(state.Account.Skins.Paid),
+                skinCatalogHash=state.Account.SkinCatalogHash,
                 onlineStageSourceFrontier=Counts(state.Account.OnlineStageSourceFrontier),
                 unseenSkinIds=Ids(state.Account.Skins.Unseen),equippedSkinId=state.Account.Skins.Equipped.Value,
                 seasons=state.Account.Seasons.Values.OrderBy(x=>x.SeasonId,StringComparer.Ordinal).Select(x=>
@@ -349,6 +351,7 @@ bloodBarrier = N(state.Combat.BloodBarrier), healBarrier = N(state.Combat.HealBa
                 rngVersion != expected.Rng || contentVersion != expected.Content || mechanicalHash != catalog.MechanicalHash)
                 throw new InvalidOperationException("Save requires explicit schema/content/rules compatibility handling.");
             var account = new AccountState(profileId);
+            account.SkinCatalogHash=skinCatalogHash;
             if(gameplaySkinIds!=null)Add(account.Skins.Gameplay,gameplaySkinIds);
             if(paidSkinIds!=null)Add(account.Skins.Paid,paidSkinIds);
             if(unseenSkinIds!=null)Add(account.Skins.Unseen,unseenSkinIds);

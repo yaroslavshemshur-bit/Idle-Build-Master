@@ -82,6 +82,7 @@ namespace IBM.Application
             account.ShopCatalog=previous.ShopCatalog;
             account.Shop=previous.Shop.KeepRealMoneyPurchases();
             account.SkinBonuses=previous.SkinBonuses;
+            account.SkinCatalogHash=previous.SkinCatalogHash;
             account.Skins.Paid.UnionWith(previous.Skins.Paid);
             account.Skins.Unseen.UnionWith(previous.Skins.Unseen);
             account.Skins.Unseen.RemoveWhere(id=>!account.Skins.Paid.Contains(id));

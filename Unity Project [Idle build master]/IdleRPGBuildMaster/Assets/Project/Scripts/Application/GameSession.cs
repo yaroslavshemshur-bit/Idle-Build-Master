@@ -15,6 +15,7 @@ namespace IBM.Application
         public ShopState Shop {get;internal set;}=new ShopState();
         public SkinOwnershipState Skins { get; internal set; } = new SkinOwnershipState();
         public SkinBonusCatalog SkinBonuses { get; internal set; } = SkinBonusCatalog.Empty;
+        public string SkinCatalogHash { get; internal set; }
         public Dictionary<string, SeasonProgressState> Seasons { get; } = new Dictionary<string, SeasonProgressState>(StringComparer.Ordinal);
         public ShopCatalog ShopCatalog {get;internal set;}=ShopCatalog.Baseline;
         public AdvertisementRewards Advertisements {get;internal set;}=new AdvertisementRewards();
@@ -61,7 +62,7 @@ namespace IBM.Application
         {
             CollectionHistory=other.CollectionHistory.Copy();
             ProfileId = other.ProfileId; Rewards=other.Rewards.Copy(); Shop=other.Shop.Copy();ShopCatalog=other.ShopCatalog;Advertisements=other.Advertisements.Copy();
-            Skins=other.Skins.Copy();SkinBonuses=other.SkinBonuses;
+            Skins=other.Skins.Copy();SkinBonuses=other.SkinBonuses;SkinCatalogHash=other.SkinCatalogHash;
             foreach(var season in other.Seasons)Seasons.Add(season.Key,season.Value.Copy());
             CompletedRunCount = other.CompletedRunCount;
             Tutorial = other.Tutorial;
@@ -664,6 +665,13 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
             _runRulesets=runRulesets??new RunRulesetCatalog(catalog);
             _confirmedUtc=confirmedUtc;
             _state.Account.SkinBonuses=skinBonuses??SkinBonusCatalog.Empty;
+            if(!string.IsNullOrEmpty(_state.Account.SkinCatalogHash) &&
+                _state.Account.SkinCatalogHash!=_state.Account.SkinBonuses.MechanicalHash)
+                throw new IncompatibleSaveException("Skin bonus catalog changed; explicit compatibility handling is required.");
+            if(string.IsNullOrEmpty(_state.Account.SkinCatalogHash) &&
+                _state.Account.SkinBonuses.MechanicalHash!=SkinBonusCatalog.Empty.MechanicalHash)
+                throw new IncompatibleSaveException("Legacy save requires skin catalog migration before activation.");
+            _state.Account.SkinCatalogHash=_state.Account.SkinBonuses.MechanicalHash;
             foreach(var id in _state.Account.Skins.Gameplay)
                 if(!_state.Account.SkinBonuses.Contains(id))throw new IncompatibleSaveException("Owned skin definition is unavailable: "+id);
             foreach(var id in _state.Account.Skins.Paid)

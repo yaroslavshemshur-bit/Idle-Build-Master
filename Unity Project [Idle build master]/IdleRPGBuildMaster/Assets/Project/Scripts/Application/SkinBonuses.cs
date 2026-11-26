@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Security.Cryptography;
+using System.Text;
 using IBM.Domain;
 
 namespace IBM.Application
@@ -33,14 +35,28 @@ namespace IBM.Application
     {
         private readonly Dictionary<ContentId,SkinBonusDefinition> definitions=new Dictionary<ContentId,SkinBonusDefinition>();
         public static SkinBonusCatalog Empty { get; } = new SkinBonusCatalog();
+        public string MechanicalHash { get; }
         public SkinBonusCatalog(IEnumerable<SkinBonusDefinition> skins=null)
         {
-            if(skins==null)return;
-            foreach(var skin in skins)
+            if(skins!=null)foreach(var skin in skins)
             {
                 if(skin==null||definitions.ContainsKey(skin.Id))throw new ArgumentException("Duplicate or missing skin definition.",nameof(skins));
                 definitions.Add(skin.Id,skin);
             }
+            var text=new StringBuilder("skins.percent.v1\n");
+            var ids=new List<ContentId>(definitions.Keys);ids.Sort();
+            foreach(var id in ids)
+            {
+                text.Append(id.Value).Append('\n');
+                var targets=new List<CombatStat>(definitions[id].PercentByStat.Keys);targets.Sort();
+                foreach(var target in targets)
+                {
+                    var amount=definitions[id].PercentByStat[target];
+                    text.Append((int)target).Append(':').Append(amount.Coefficient).Append(':').Append(amount.Exponent).Append('\n');
+                }
+            }
+            using(var sha=SHA256.Create())MechanicalHash=BitConverter.ToString(sha.ComputeHash(
+                Encoding.UTF8.GetBytes(text.ToString()))).Replace("-","").ToLowerInvariant();
         }
         public bool Contains(ContentId id)=>definitions.ContainsKey(id);
         public GameNumber Factor(SkinOwnershipState ownership,CombatStat stat)

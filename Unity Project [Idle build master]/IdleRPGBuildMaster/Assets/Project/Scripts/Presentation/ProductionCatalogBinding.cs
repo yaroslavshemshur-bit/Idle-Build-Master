@@ -17,8 +17,10 @@ namespace IBM.Presentation
         public ISaveCodec Codec { get; }
         public ResetTuning ResetTuning { get; }
         public StatAchievementUnlockPolicy Achievements { get; }
+        public SkinBonusCatalog Skins { get; }
 
-        public ProductionCatalogBinding(GameContentAsset content, BalanceTuningAsset balance, ResetTuning resetTuning = null)
+        public ProductionCatalogBinding(GameContentAsset content, BalanceTuningAsset balance, ResetTuning resetTuning = null,
+            SkinCatalogAsset skins = null)
         {
             if (content == null || balance == null) throw new ArgumentNullException();
             if (content.contentVersion != ContentVersion)
@@ -29,12 +31,14 @@ namespace IBM.Presentation
             Versions = new VersionStamp(GameSnapshotDto.CurrentSchemaVersion, ResetRules.RulesVersion,
                 GameNumber.NumericVersion, Pcg32.AlgorithmVersion, content.contentVersion);
             ResetTuning = resetTuning ?? ResetTuning.Baseline;
+            Skins=skins==null?SkinBonusCatalog.Empty:skins.Compile();
             Codec = new UnityJsonSaveCodec(expectedResetTuningHash: ResetTuning.Hash);
             Achievements = new StatAchievementUnlockPolicy(Content,Balance,true);
         }
 
         public GameSession CreateSession(GameState state,ShopCatalog shop=null) =>
-            new GameSession(state,Content,ResetTuning,shop,Achievements,progressExpAwards:true,expandedStarterPool:true);
+            new GameSession(state,Content,ResetTuning,shop,Achievements,progressExpAwards:true,expandedStarterPool:true,
+                skinBonuses:Skins);
 
         public SaveCoordinator CreateSaves(ISaveStore store) =>
             new SaveCoordinator(Codec, store, Content, Versions);
