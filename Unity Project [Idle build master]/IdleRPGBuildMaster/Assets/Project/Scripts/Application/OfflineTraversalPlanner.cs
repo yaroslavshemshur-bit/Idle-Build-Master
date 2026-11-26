@@ -64,4 +64,21 @@ namespace IBM.Application
             return new OfflineTraversalPlan(completed,spent,lastStage);
         }
     }
+
+    public static class OfflineOnlineFrontier
+    {
+        // Historical aggregate depth is deliberately not used here: it cannot prove
+        // which source encounter was cleared in an earlier run.
+        public static bool AllowsNextOrdinaryEncounter(AccountState account,RunState run,
+            StageDefinition stage,long alreadyClearedInThisRun)
+        {
+            if(account==null||run==null||stage==null)throw new ArgumentNullException();
+            if(run.ProgressScopeId!=RunRulesetDefinition.StandardScope||stage.IsBossStage||alreadyClearedInThisRun<0)
+                return false;
+            int required=StageTraversal.Required(run,stage,account);
+            if(alreadyClearedInThisRun>=required)return false;
+            long sourceSlot=StageTraversal.SourceIndex(stage,required,alreadyClearedInThisRun)+1L;
+            return account.OnlineStageSourceFrontier.TryGetValue(stage.Id,out var frontier) && sourceSlot<=frontier;
+        }
+    }
 }
