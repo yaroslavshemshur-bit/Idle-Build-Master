@@ -71,7 +71,7 @@ namespace IBM.Presentation.UI
         readonly HashSet<string> selected=new HashSet<string>(StringComparer.Ordinal);
         readonly List<ResetPortablePowerRow> rows=new List<ResetPortablePowerRow>();
         readonly HashSet<Button> wired=new HashSet<Button>();
-        bool busy,details,openResultAtTop,dirty=true;string signature,problem;Vector2 lastSize;
+        bool busy,details,openResultAtTop,dirty=true,destinationTouched;string signature,problem;Vector2 lastSize;
         int lastCancelFrame=-1;
         void Awake()=>Wire();
         void Wire()
@@ -87,7 +87,7 @@ namespace IBM.Presentation.UI
         }
         public void BindPort(IResetPreparationScreenPort value)
         {
-            port?.SetResetConfirmationPaused(false);port=value;if(value is ICarryScreenPort)BindCarryControls();selected.Clear();Data=null;Result=null;Phase=ResetFlowPhase.Closed;
+            port?.SetResetConfirmationPaused(false);port=value;if(value is ICarryScreenPort)BindCarryControls();selected.Clear();Data=null;Result=null;Phase=ResetFlowPhase.Closed;destinationTouched=false;
             InfoId=null;signature=null;problem=null;EquipmentReturn=false;busy=false;
             gameObject.SetActive(false);
             RefreshFromPort();
@@ -106,7 +106,7 @@ namespace IBM.Presentation.UI
             var fresh=port.ReadResetPreparation();var receipt=port.ReadResetResult();
             bool firstRead=Data==null;
             bool newRun=Data!=null&&Data.RunId!=fresh.RunId;
-            if(newRun){selected.Clear();InfoId=null;EquipmentReturn=false;port.SetResetConfirmationPaused(false);Phase=ResetFlowPhase.Closed;}
+            if(newRun){selected.Clear();InfoId=null;EquipmentReturn=false;port.SetResetConfirmationPaused(false);Phase=ResetFlowPhase.Closed;destinationTouched=false;}
             if(receipt!=null&&(Result==null||Result.Receipt.OperationId!=receipt.Receipt.OperationId))
             {Result=receipt;Phase=ResetFlowPhase.Result;details=false;signature=null;scroll.StopMovement();openResultAtTop=true;}
             else if(receipt==null&&Phase==ResetFlowPhase.Result){Result=null;Phase=ResetFlowPhase.Closed;signature=null;}
@@ -115,7 +115,7 @@ namespace IBM.Presentation.UI
             {port.SetResetConfirmationPaused(false);Phase=ResetFlowPhase.Preparation;signature=null;}
             Data=fresh;selected.RemoveWhere(id=>!fresh.Powers.Any(p=>p.Id==id));
             RunOptions=(port as IResetRunOptionsPort)?.ReadRunOptions()??Array.Empty<RunOptionView>();
-            if(newRun||firstRead||string.IsNullOrEmpty(NextRulesetId))
+            if(newRun||firstRead||!destinationTouched||string.IsNullOrEmpty(NextRulesetId))
             {
                 var preferred=RunOptions.FirstOrDefault(x=>x.SeasonId!=null&&x.Available&&x.SeasonId==fresh.SeasonId);
                 var fallback=preferred??RunOptions.FirstOrDefault(x=>x.RulesetId==RunRulesetDefinition.StandardId&&x.Available);
@@ -143,7 +143,7 @@ namespace IBM.Presentation.UI
             if(Phase!=ResetFlowPhase.Preparation||busy)return false;
             RefreshFromPort();
             if(!RunOptions.Any(x=>x.RulesetId==id&&x.Revision==revision&&x.Available))return false;
-            NextRulesetId=id;NextRulesetRevision=revision;signature=null;Render();Changed?.Invoke();return true;
+            NextRulesetId=id;NextRulesetRevision=revision;destinationTouched=true;signature=null;Render();Changed?.Invoke();return true;
         }
         void ShowPowerInfo(string id)
         {
@@ -275,7 +275,7 @@ namespace IBM.Presentation.UI
             if(state==null||Data==null||state.runId!=Data.RunId)return;
             selected.Clear();foreach(string id in state.selected??Array.Empty<string>())if(Data.Powers.Any(p=>p.Id==id)&&selected.Count<Data.Capacity)selected.Add(id);
             if(RunOptions.Any(x=>x.RulesetId==state.nextRulesetId&&x.Revision==state.nextRulesetRevision&&x.Available))
-            {NextRulesetId=state.nextRulesetId;NextRulesetRevision=state.nextRulesetRevision;}
+            {NextRulesetId=state.nextRulesetId;NextRulesetRevision=state.nextRulesetRevision;destinationTouched=true;}
             if(Phase!=ResetFlowPhase.Result)Phase=state.phase==(int)ResetFlowPhase.Preparation||state.phase==(int)ResetFlowPhase.Confirmation?ResetFlowPhase.Preparation:ResetFlowPhase.Closed;
             port?.SetResetConfirmationPaused(false);EquipmentReturn=state.equipmentReturn;details=state.details;signature=null;Render();Reflow();
             scroll.verticalNormalizedPosition=float.IsNaN(state.position)||float.IsInfinity(state.position)?1:Mathf.Clamp01(state.position);

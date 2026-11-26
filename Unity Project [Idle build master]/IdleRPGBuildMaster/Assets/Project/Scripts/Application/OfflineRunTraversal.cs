@@ -154,6 +154,7 @@ namespace IBM.Application
                 {
                     draft.Run.CompletedStages.Add(stage.Id);
                     draft.Run.CompletedStageOrder.Add(stage.Id);
+                    if(draft.Run.SeasonId==null)draft.Account.DiscoveredStages.Add(stage.Id);
                 }
             }
             var last=plan.CompletedCandidates[plan.CompletedCandidates.Count-1];
