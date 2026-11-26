@@ -83,6 +83,7 @@ namespace IBM.Application
         public string[] pendingEquipment;
         public string profileId, runId, stateRevision, contentVersion, mechanicalHash;
         public string runRulesetId, runRulesetRevision, progressScopeId, seasonId;
+        public string runRulesetHash;
         public string[] gameplaySkinIds, paidSkinIds, unseenSkinIds;
         public CountDto[] onlineStageSourceFrontier;
         public string equippedSkinId;
@@ -215,6 +216,7 @@ namespace IBM.Application
                 shop=ShopSaveDto.From(state),carry=CarrySaveDto.From(state),
                 profileId = state.Account.ProfileId, runId = state.Run.RunId,
                 runRulesetId=state.Run.RulesetId,runRulesetRevision=state.Run.RulesetRevision,
+                runRulesetHash=state.Run.RulesetHash,
                 progressScopeId=state.Run.ProgressScopeId,seasonId=state.Run.SeasonId,
                 gameplaySkinIds=Ids(state.Account.Skins.Gameplay),paidSkinIds=Ids(state.Account.Skins.Paid),
                 onlineStageSourceFrontier=Counts(state.Account.OnlineStageSourceFrontier),
@@ -405,6 +407,7 @@ bloodBarrier = N(state.Combat.BloodBarrier), healBarrier = N(state.Combat.HealBa
                 AutoPush = autoPush, Exp = V(exp) };
             run.RulesetId=string.IsNullOrEmpty(runRulesetId)?RunRulesetDefinition.StandardId:runRulesetId;
             run.RulesetRevision=string.IsNullOrEmpty(runRulesetRevision)?"1":runRulesetRevision;
+            run.RulesetHash=runRulesetHash;
             run.ProgressScopeId=string.IsNullOrEmpty(progressScopeId)?RunRulesetDefinition.StandardScope:progressScopeId;
             run.SeasonId=string.IsNullOrEmpty(seasonId)?null:seasonId;
             run.HealedBars = healedBars == null ? GameNumber.Zero : V(healedBars); run.BlockedStrikes = blockedStrikes;

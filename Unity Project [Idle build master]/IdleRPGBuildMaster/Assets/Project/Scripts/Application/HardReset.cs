@@ -124,7 +124,8 @@ namespace IBM.Application
             if(firstOffer.HasValue)
                 foreach(var power in firstOffer.Value.FixedOfferOptions)
                     if(power.Value=="P001"||power.Value=="P002"||power.Value=="P003")account.UnlockedPowers.Add(power);
-            return new GameState(account,new RunState(Guid.NewGuid().ToString("N"),content.StartingStageId),
+            return new GameState(account,new RunState(Guid.NewGuid().ToString("N"),content.StartingStageId)
+                {RulesetHash=new RunRulesetCatalog(content).Standard.MechanicalHash},
                 new CombatState(),versions,SessionRandomState.Create(seed),
                 new OfflineAccountingState{AccountedThroughUtc=utcNow.ToUniversalTime().ToString("O")});
         }

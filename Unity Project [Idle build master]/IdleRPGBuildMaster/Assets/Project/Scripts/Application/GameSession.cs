@@ -86,6 +86,7 @@ namespace IBM.Application
     {
         public string RulesetId { get; internal set; } = RunRulesetDefinition.StandardId;
         public string RulesetRevision { get; internal set; } = "1";
+        public string RulesetHash { get; internal set; }
         public string ProgressScopeId { get; internal set; } = RunRulesetDefinition.StandardScope;
         public string SeasonId { get; internal set; }
         public int EndlessLevel { get; internal set; } = 1;
@@ -141,7 +142,7 @@ namespace IBM.Application
         }
         private RunState(RunState other)
         {
-            RulesetId=other.RulesetId;RulesetRevision=other.RulesetRevision;
+            RulesetId=other.RulesetId;RulesetRevision=other.RulesetRevision;RulesetHash=other.RulesetHash;
             ProgressScopeId=other.ProgressScopeId;SeasonId=other.SeasonId;
             CarrySelection.UnionWith(other.CarrySelection);TemporaryCarry=other.TemporaryCarry;RunId = other.RunId; SelectedStageId = other.SelectedStageId; OfflineTargetStageId = other.OfflineTargetStageId; AutoPush = other.AutoPush; Exp = other.Exp;
             PurchasedStats = new Dictionary<ContentId, long>(other.PurchasedStats);
@@ -668,8 +669,10 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
             foreach(var id in _state.Account.Skins.Paid)
                 if(!_state.Account.SkinBonuses.Contains(id))throw new IncompatibleSaveException("Paid skin definition is unavailable: "+id);
             if(!_runRulesets.TryResolve(_state.Run.RulesetId,_state.Run.RulesetRevision,out var activeRuleset) ||
-                activeRuleset.ProgressScopeId!=_state.Run.ProgressScopeId || activeRuleset.SeasonId!=_state.Run.SeasonId)
+                activeRuleset.ProgressScopeId!=_state.Run.ProgressScopeId || activeRuleset.SeasonId!=_state.Run.SeasonId ||
+                !string.IsNullOrEmpty(_state.Run.RulesetHash) && _state.Run.RulesetHash!=activeRuleset.MechanicalHash)
                 throw new IncompatibleSaveException("Active run ruleset revision is unavailable.");
+            _state.Run.RulesetHash=activeRuleset.MechanicalHash;
             if(achievements!=null && (!ReferenceEquals(achievements.Catalog,catalog) || state.Versions.Schema<7))
                 throw new InvalidOperationException("Production achievements require their catalog and expansion schema.");
             _achievements=achievements;
@@ -1580,7 +1583,8 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                 draft.Account.CompletedRunCount++;
                 draft.Account.LastReset=null;
                 draft.Account.DiscoveredStages.Add(_catalog.StartingStageId);
-                draft.Run = new RunState(reset.NewRunId, _catalog.StartingStageId);
+                draft.Run = new RunState(reset.NewRunId, _catalog.StartingStageId)
+                    {RulesetHash=_runRulesets.Standard.MechanicalHash};
                 draft.Combat = new CombatState();
                 draft.Random = SessionRandomState.Create(reset.RootSeed);
                 draft.Offline = new OfflineAccountingState

@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Security.Cryptography;
+using System.Text;
 using IBM.Domain;
 
 namespace IBM.Application
@@ -13,12 +15,15 @@ namespace IBM.Application
         public string Revision { get; }
         public string ProgressScopeId { get; }
         public string SeasonId { get; }
+        public string MechanicalHash { get; }
+        public IReadOnlyList<ContentId> RouteStageIds { get; }
         public ContentId StartingStageId { get; }
         public DateTime? EntryOpensUtc { get; }
         public DateTime? EntryClosesUtc { get; }
 
         public RunRulesetDefinition(string id, string revision, string scope, ContentId startingStage,
-            string seasonId = null, DateTime? opensUtc = null, DateTime? closesUtc = null)
+            string seasonId = null, DateTime? opensUtc = null, DateTime? closesUtc = null,
+            IEnumerable<ContentId> routeStageIds = null)
         {
             if (string.IsNullOrWhiteSpace(id) || string.IsNullOrWhiteSpace(revision) ||
                 string.IsNullOrWhiteSpace(scope) || string.IsNullOrWhiteSpace(startingStage.Value) ||
@@ -31,6 +36,18 @@ namespace IBM.Application
                 throw new ArgumentException("Seasonal entry requires an explicit UTC window and season ID.");
             Id = id; Revision = revision; ProgressScopeId = scope; StartingStageId = startingStage;
             SeasonId = seasonId; EntryOpensUtc = opensUtc; EntryClosesUtc = closesUtc;
+            var route=new List<ContentId>(routeStageIds??new[]{startingStage});
+            if(route.Count==0||route[0]!=startingStage)throw new ArgumentException("Run route must start at its starting stage.");
+            var unique=new HashSet<ContentId>();
+            foreach(var stage in route)
+                if(string.IsNullOrWhiteSpace(stage.Value)||!unique.Add(stage))
+                    throw new ArgumentException("Run route contains a missing or duplicate stage.");
+            RouteStageIds=route.AsReadOnly();
+            var canonical=new StringBuilder(id).Append('\n').Append(revision).Append('\n').Append(scope).Append('\n')
+                .Append(seasonId??"").Append('\n');
+            foreach(var stage in route)canonical.Append(stage.Value).Append('\n');
+            using(var sha=SHA256.Create())MechanicalHash=BitConverter.ToString(sha.ComputeHash(
+                Encoding.UTF8.GetBytes(canonical.ToString()))).Replace("-","").ToLowerInvariant();
         }
 
         public bool EntryOpenAt(DateTime confirmedUtc) => SeasonId == null ||
@@ -67,6 +84,8 @@ namespace IBM.Application
                 if (definition == null || definition.Id == Standard.Id || !content.Stages.ContainsKey(definition.StartingStageId) ||
                     definitions.ContainsKey(Key(definition.Id, definition.Revision)))
                     throw new ArgumentException("Invalid or duplicate run ruleset.", nameof(additional));
+                foreach(var stage in definition.RouteStageIds)
+                    if(!content.Stages.ContainsKey(stage))throw new ArgumentException("Run route references an unknown stage.",nameof(additional));
                 definitions.Add(Key(definition.Id, definition.Revision), definition);
                 if (definition.SeasonId != null && !seasons.Add(definition.SeasonId))
                     throw new ArgumentException("A season must resolve to one immutable ruleset revision.", nameof(additional));

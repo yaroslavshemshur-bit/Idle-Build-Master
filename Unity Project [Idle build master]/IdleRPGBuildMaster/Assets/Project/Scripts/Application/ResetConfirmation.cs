@@ -166,7 +166,7 @@ namespace IBM.Application
             var outcomes=new List<ResetEquipmentOutcome>();var slots=new List<string>(draft.Run.EquippedItems.Keys);slots.Sort(StringComparer.Ordinal);
             if(slots.Count>6)return "InvalidEquippedSet";
             var next=new RunState(command.NewRunId,destination.StartingStageId){NextItemSequence=draft.Run.NextItemSequence,
-                RulesetId=destination.Id,RulesetRevision=destination.Revision,
+                RulesetId=destination.Id,RulesetRevision=destination.Revision,RulesetHash=destination.MechanicalHash,
                 ProgressScopeId=destination.ProgressScopeId,SeasonId=destination.SeasonId};
             next.OwnedPowers.UnionWith(selected);
             foreach(var slot in slots)
