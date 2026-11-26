@@ -16,6 +16,7 @@ namespace IBM.Application
         public SkinOwnershipState Skins { get; internal set; } = new SkinOwnershipState();
         public SkinBonusCatalog SkinBonuses { get; internal set; } = SkinBonusCatalog.Empty;
         public string SkinCatalogHash { get; internal set; }
+        internal bool RestoredFromSave { get; set; }
         public Dictionary<string, SeasonProgressState> Seasons { get; } = new Dictionary<string, SeasonProgressState>(StringComparer.Ordinal);
         public ShopCatalog ShopCatalog {get;internal set;}=ShopCatalog.Baseline;
         public AdvertisementRewards Advertisements {get;internal set;}=new AdvertisementRewards();
@@ -63,6 +64,7 @@ namespace IBM.Application
             CollectionHistory=other.CollectionHistory.Copy();
             ProfileId = other.ProfileId; Rewards=other.Rewards.Copy(); Shop=other.Shop.Copy();ShopCatalog=other.ShopCatalog;Advertisements=other.Advertisements.Copy();
             Skins=other.Skins.Copy();SkinBonuses=other.SkinBonuses;SkinCatalogHash=other.SkinCatalogHash;
+            RestoredFromSave=other.RestoredFromSave;
             foreach(var season in other.Seasons)Seasons.Add(season.Key,season.Value.Copy());
             CompletedRunCount = other.CompletedRunCount;
             Tutorial = other.Tutorial;
@@ -668,7 +670,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
             if(!string.IsNullOrEmpty(_state.Account.SkinCatalogHash) &&
                 _state.Account.SkinCatalogHash!=_state.Account.SkinBonuses.MechanicalHash)
                 throw new IncompatibleSaveException("Skin bonus catalog changed; explicit compatibility handling is required.");
-            if(string.IsNullOrEmpty(_state.Account.SkinCatalogHash) &&
+            if(_state.Account.RestoredFromSave && string.IsNullOrEmpty(_state.Account.SkinCatalogHash) &&
                 _state.Account.SkinBonuses.MechanicalHash!=SkinBonusCatalog.Empty.MechanicalHash)
                 throw new IncompatibleSaveException("Legacy save requires skin catalog migration before activation.");
             _state.Account.SkinCatalogHash=_state.Account.SkinBonuses.MechanicalHash;
