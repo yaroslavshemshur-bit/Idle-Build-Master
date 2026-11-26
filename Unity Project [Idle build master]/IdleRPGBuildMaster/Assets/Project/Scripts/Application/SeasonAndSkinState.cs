@@ -1,0 +1,121 @@
+using System;
+using System.Collections.Generic;
+using IBM.Domain;
+
+namespace IBM.Application
+{
+    public sealed class EquipSkinCommand : GameCommand
+    {
+        public ContentId SkinId { get; }
+        public EquipSkinCommand(string operationId,long expectedRevision,ContentId skinId):base(operationId,expectedRevision)
+        { SkinId=skinId; }
+    }
+    public sealed class MarkSkinViewedCommand : GameCommand
+    {
+        public ContentId SkinId { get; }
+        public MarkSkinViewedCommand(string operationId,long expectedRevision,ContentId skinId):base(operationId,expectedRevision)
+        { SkinId=skinId; }
+    }
+    public sealed class SkinOwnershipView
+    {
+        public ContentId Equipped { get; }
+        public IReadOnlyList<ContentId> Owned { get; }
+        public IReadOnlyList<ContentId> Unseen { get; }
+        internal SkinOwnershipView(SkinOwnershipState state)
+        {
+            Equipped=state.Equipped;
+            var owned=new HashSet<ContentId>(state.Gameplay);owned.UnionWith(state.Paid);
+            var sorted=new List<ContentId>(owned);sorted.Sort();Owned=sorted.AsReadOnly();
+            sorted=new List<ContentId>(state.Unseen);sorted.Sort();Unseen=sorted.AsReadOnly();
+        }
+    }
+    public sealed partial class GameSession
+    {
+        public SkinOwnershipView ReadSkins() => new SkinOwnershipView(_state.Account.Skins);
+    }
+    // Ownership sources are separate so a full reset can retain confirmed paid rights.
+    public sealed class SkinOwnershipState
+    {
+        internal readonly HashSet<ContentId> Gameplay = new HashSet<ContentId>();
+        internal readonly HashSet<ContentId> Paid = new HashSet<ContentId>();
+        internal readonly HashSet<ContentId> Unseen = new HashSet<ContentId>();
+        internal SkinBonusCatalog CachedCatalog;
+        internal Dictionary<CombatStat, GameNumber> CachedFactors;
+        public ContentId Equipped { get; private set; }
+
+        public bool Owns(ContentId id) => Gameplay.Contains(id) || Paid.Contains(id);
+        public bool GrantGameplay(ContentId id)
+        {
+            if (string.IsNullOrWhiteSpace(id.Value)) throw new ArgumentException("Skin ID is required.", nameof(id));
+            bool newlyOwned = !Owns(id);
+            Gameplay.Add(id);
+            CachedCatalog=null;
+            if (newlyOwned) Unseen.Add(id);
+            return newlyOwned;
+        }
+        public bool GrantPaid(ContentId id)
+        {
+            if (string.IsNullOrWhiteSpace(id.Value)) throw new ArgumentException("Skin ID is required.", nameof(id));
+            bool newlyOwned = !Owns(id);
+            Paid.Add(id);
+            CachedCatalog=null;
+            if (newlyOwned) Unseen.Add(id);
+            return newlyOwned;
+        }
+        public bool Equip(ContentId id)
+        {
+            if (!string.IsNullOrEmpty(id.Value) && !Owns(id)) return false;
+            Equipped = id; return true;
+        }
+        public bool MarkViewed(ContentId id) => Unseen.Remove(id);
+        public void ClearGameplay()
+        {
+            Gameplay.Clear();
+            CachedCatalog=null;
+            Unseen.RemoveWhere(id => !Paid.Contains(id));
+            if (!string.IsNullOrEmpty(Equipped.Value) && !Paid.Contains(Equipped)) Equipped = default;
+        }
+        public SkinOwnershipState Copy()
+        {
+            var copy = new SkinOwnershipState { Equipped = Equipped };
+            copy.Gameplay.UnionWith(Gameplay); copy.Paid.UnionWith(Paid); copy.Unseen.UnionWith(Unseen);
+            return copy;
+        }
+        public void Validate()
+        {
+            if (!string.IsNullOrEmpty(Equipped.Value) && !Owns(Equipped)) throw new InvalidOperationException("Equipped skin is not owned.");
+            foreach (var id in Unseen) if (!Owns(id)) throw new InvalidOperationException("Unseen skin is not owned.");
+        }
+    }
+
+    public sealed class SeasonProgressState
+    {
+        public string SeasonId { get; }
+        public string RulesetRevision { get; }
+        public int HighestOnlineDepth { get; private set; }
+        public readonly HashSet<string> ProcessedRewards = new HashSet<string>(StringComparer.Ordinal);
+        public SeasonProgressState(string seasonId, string revision)
+        {
+            if (string.IsNullOrWhiteSpace(seasonId) || string.IsNullOrWhiteSpace(revision))
+                throw new ArgumentException("Season and ruleset revision are required.");
+            SeasonId = seasonId; RulesetRevision = revision;
+        }
+        public void RecordOnlineDepth(int depth)
+        {
+            if (depth < 0) throw new ArgumentOutOfRangeException(nameof(depth));
+            HighestOnlineDepth = Math.Max(HighestOnlineDepth, depth);
+        }
+        public bool RecordReward(string milestoneId, string rewardId)
+        {
+            if (string.IsNullOrWhiteSpace(milestoneId) || string.IsNullOrWhiteSpace(rewardId))
+                throw new ArgumentException("Milestone and reward IDs are required.");
+            return ProcessedRewards.Add(milestoneId + "\n" + rewardId);
+        }
+        public SeasonProgressState Copy()
+        {
+            var copy = new SeasonProgressState(SeasonId, RulesetRevision) { HighestOnlineDepth = HighestOnlineDepth };
+            copy.ProcessedRewards.UnionWith(ProcessedRewards); return copy;
+        }
+        internal void RestoreOnlineDepth(int depth) => RecordOnlineDepth(depth);
+    }
+}

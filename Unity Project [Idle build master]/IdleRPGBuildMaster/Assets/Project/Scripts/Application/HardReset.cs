@@ -81,6 +81,11 @@ namespace IBM.Application
             account.ResetTuningHash=previous.ResetTuningHash;
             account.ShopCatalog=previous.ShopCatalog;
             account.Shop=previous.Shop.KeepRealMoneyPurchases();
+            account.SkinBonuses=previous.SkinBonuses;
+            account.Skins.Paid.UnionWith(previous.Skins.Paid);
+            account.Skins.Unseen.UnionWith(previous.Skins.Unseen);
+            account.Skins.Unseen.RemoveWhere(id=>!account.Skins.Paid.Contains(id));
+            if(account.Skins.Paid.Contains(previous.Skins.Equipped))account.Skins.Equip(previous.Skins.Equipped);
             // Keep calendar and one-time claim receipts so resetting cannot reopen rewards.
             var rewards=previous.Rewards;
             account.Rewards=new AccountRewards

@@ -26,6 +26,7 @@ Source of truth for game design and production decisions.
 - [06 — World & First Complete Version](GameDesign/06_World_and_First_Version.md) — selected rules, four-Boss access chain, milestones and content boundary.
 - [07 — Collections](GameDesign/07_Collections.md)
 - [08 — Reset & Permanent Upgrades](GameDesign/08_Prestige.md)
+- [09 — Скины, параметризованные забеги и сезонные ивенты](GameDesign/09_Skins_and_Events.md) — новый утверждённый контракт; [технический план](Technical/Skins_and_Events_Implementation.md) и [текущий статус реализации](Technical/Skins_and_Events_Work_Status.md).
 
 ### Content
 

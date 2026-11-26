@@ -97,6 +97,7 @@ namespace IBM.Application
             exp=exp.Multiply(ProgressExpRules.Factor(snapshot.Account));
             exp=exp.Multiply(snapshot.Account.Shop.BundleMultiplier);
             exp=exp.Multiply(EquipmentAffixRules.ExpFactor(snapshot.Run,catalog,snapshot.Account));
+            exp=exp.Multiply(snapshot.Account.SkinBonuses.Factor(snapshot.Account.Skins,CombatStat.ExperienceMultiplier));
             var owned = new List<ContentId>(snapshot.Run.OwnedPowers);
             owned.Sort();
             foreach (var power in owned)

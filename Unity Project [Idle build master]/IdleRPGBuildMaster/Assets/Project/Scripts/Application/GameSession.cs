@@ -13,6 +13,9 @@ namespace IBM.Application
         public CollectionHistory CollectionHistory {get;internal set;}=new CollectionHistory();
         public AccountRewards Rewards { get; internal set; } = new AccountRewards();
         public ShopState Shop {get;internal set;}=new ShopState();
+        public SkinOwnershipState Skins { get; internal set; } = new SkinOwnershipState();
+        public SkinBonusCatalog SkinBonuses { get; internal set; } = SkinBonusCatalog.Empty;
+        public Dictionary<string, SeasonProgressState> Seasons { get; } = new Dictionary<string, SeasonProgressState>(StringComparer.Ordinal);
         public ShopCatalog ShopCatalog {get;internal set;}=ShopCatalog.Baseline;
         public AdvertisementRewards Advertisements {get;internal set;}=new AdvertisementRewards();
         public HashSet<ContentId> DiscoveredStages { get; }
@@ -37,6 +40,8 @@ namespace IBM.Application
         public GameNumber ResetPoints { get; internal set; }
         public Dictionary<ContentId,long> ResetUpgrades { get; } = new Dictionary<ContentId,long>();
         public HashSet<ContentId> DefeatedBosses { get; } = new HashSet<ContentId>();
+        // Highest original encounter slot proved online for each ordinary stage.
+        public Dictionary<ContentId, long> OnlineStageSourceFrontier { get; } = new Dictionary<ContentId, long>();
         public bool HeroWasDowned { get; internal set; }
         public bool ResetUnlocked { get; internal set; }
         public ResetTuning ResetTuning {get;internal set;}=ResetTuning.Baseline;
@@ -56,6 +61,8 @@ namespace IBM.Application
         {
             CollectionHistory=other.CollectionHistory.Copy();
             ProfileId = other.ProfileId; Rewards=other.Rewards.Copy(); Shop=other.Shop.Copy();ShopCatalog=other.ShopCatalog;Advertisements=other.Advertisements.Copy();
+            Skins=other.Skins.Copy();SkinBonuses=other.SkinBonuses;
+            foreach(var season in other.Seasons)Seasons.Add(season.Key,season.Value.Copy());
             CompletedRunCount = other.CompletedRunCount;
             Tutorial = other.Tutorial;
             CumulativeDamageTaken=other.CumulativeDamageTaken;
@@ -66,6 +73,7 @@ namespace IBM.Application
             HighestResetDepth=other.HighestResetDepth;LastReset=other.LastReset;
             foreach(var p in other.ResetUpgrades)ResetUpgrades.Add(p.Key,p.Value);
             foreach(var id in other.DefeatedBosses)DefeatedBosses.Add(id);
+            foreach(var entry in other.OnlineStageSourceFrontier)OnlineStageSourceFrontier.Add(entry.Key,entry.Value);
             DiscoveredStages = new HashSet<ContentId>(other.DiscoveredStages);
             UnlockedPowers = new HashSet<ContentId>(other.UnlockedPowers);
             CollectionCounters = new Dictionary<ContentId, long>(other.CollectionCounters);
@@ -76,6 +84,10 @@ namespace IBM.Application
 
     public sealed class RunState
     {
+        public string RulesetId { get; internal set; } = RunRulesetDefinition.StandardId;
+        public string RulesetRevision { get; internal set; } = "1";
+        public string ProgressScopeId { get; internal set; } = RunRulesetDefinition.StandardScope;
+        public string SeasonId { get; internal set; }
         public int EndlessLevel { get; internal set; } = 1;
         public int EndlessCleared { get; internal set; }
         public string RunId { get; }
@@ -129,6 +141,8 @@ namespace IBM.Application
         }
         private RunState(RunState other)
         {
+            RulesetId=other.RulesetId;RulesetRevision=other.RulesetRevision;
+            ProgressScopeId=other.ProgressScopeId;SeasonId=other.SeasonId;
             CarrySelection.UnionWith(other.CarrySelection);TemporaryCarry=other.TemporaryCarry;RunId = other.RunId; SelectedStageId = other.SelectedStageId; OfflineTargetStageId = other.OfflineTargetStageId; AutoPush = other.AutoPush; Exp = other.Exp;
             PurchasedStats = new Dictionary<ContentId, long>(other.PurchasedStats);
 HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;             FeastExpiries.AddRange(other.FeastExpiries); RecentKills.AddRange(other.RecentKills);
@@ -633,16 +647,29 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
     {
         private GameState _state;
         private readonly ContentCatalog _catalog;
+        private readonly RunRulesetCatalog _runRulesets;
+        private readonly Func<DateTime?> _confirmedUtc;
         private readonly StatAchievementUnlockPolicy _achievements;
         private readonly bool _progressExpAwards;
         private readonly bool _expandedStarterPool;
         private const int RecentOperationLimit = 1024;
 
         public GameSession(GameState state, ContentCatalog catalog,ResetTuning resetTuning=null,ShopCatalog shopCatalog=null,
-             StatAchievementUnlockPolicy achievements=null,bool progressExpAwards=false,bool expandedStarterPool=false)
+             StatAchievementUnlockPolicy achievements=null,bool progressExpAwards=false,bool expandedStarterPool=false,
+             RunRulesetCatalog runRulesets=null,Func<DateTime?> confirmedUtc=null,SkinBonusCatalog skinBonuses=null)
         {
             _state = state?.Copy() ?? throw new ArgumentNullException(nameof(state));
             _catalog = catalog ?? throw new ArgumentNullException(nameof(catalog));
+            _runRulesets=runRulesets??new RunRulesetCatalog(catalog);
+            _confirmedUtc=confirmedUtc;
+            _state.Account.SkinBonuses=skinBonuses??SkinBonusCatalog.Empty;
+            foreach(var id in _state.Account.Skins.Gameplay)
+                if(!_state.Account.SkinBonuses.Contains(id))throw new IncompatibleSaveException("Owned skin definition is unavailable: "+id);
+            foreach(var id in _state.Account.Skins.Paid)
+                if(!_state.Account.SkinBonuses.Contains(id))throw new IncompatibleSaveException("Paid skin definition is unavailable: "+id);
+            if(!_runRulesets.TryResolve(_state.Run.RulesetId,_state.Run.RulesetRevision,out var activeRuleset) ||
+                activeRuleset.ProgressScopeId!=_state.Run.ProgressScopeId || activeRuleset.SeasonId!=_state.Run.SeasonId)
+                throw new IncompatibleSaveException("Active run ruleset revision is unavailable.");
             if(achievements!=null && (!ReferenceEquals(achievements.Catalog,catalog) || state.Versions.Schema<7))
                 throw new InvalidOperationException("Production achievements require their catalog and expansion schema.");
             _achievements=achievements;
@@ -1225,6 +1252,8 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
             }
             else if (stage.IsBossStage)
             {
+                if(draft.Run.ProgressScopeId==RunRulesetDefinition.StandardScope)
+                {
                 if (_catalog.Powers.ContainsKey(new ContentId("N35")) && draft.Run.EquippedItems.TryGetValue("Weapon", out var weaponInstance))
                 {
                     if (draft.Run.BossWeaponInstance == weaponInstance && draft.Run.BossWeaponStage != stage.Id)
@@ -1251,10 +1280,11 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                 draft.Account.Rewards.Boss(draft.Run.RunId);
                 draft.Account.DefeatedBosses.Add(stage.Id);
                 if (stage.Id == EndlessContent.GateId) ReviewPowers.UnlockAfterEndless(draft.Account, _catalog);
+                }
                 draft.Run.CompletedStages.Add(stage.Id);
                 draft.Run.CompletedStageOrder.Add(stage.Id);
                 ResetProgress.Credit(draft,_catalog,stage,1,1);
-                if(_progressExpAwards)ProgressExpRules.Credit(draft.Account,draft.Run.HighestResetDepth);
+                if(_progressExpAwards&&draft.Run.ProgressScopeId==RunRulesetDefinition.StandardScope)ProgressExpRules.Credit(draft.Account,draft.Run.HighestResetDepth);
                 stageCompleted = true;
             }
             else if (!wasCompleted)
@@ -1265,6 +1295,12 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                 if (next > required)
                     throw new InvalidOperationException("Stage progress exceeds the authored requirement.");
                 draft.Run.StageRequiredClears[stage.Id] = next;
+                if(draft.Run.ProgressScopeId==RunRulesetDefinition.StandardScope)
+                {
+                    long sourceSlot=StageTraversal.SourceIndex(stage,required,next-1)+1L;
+                    if(!draft.Account.OnlineStageSourceFrontier.TryGetValue(stage.Id,out var priorSlot)||sourceSlot>priorSlot)
+                        draft.Account.OnlineStageSourceFrontier[stage.Id]=sourceSlot;
+                }
                 UnlockStrengthShopTutorial(draft, stage.Id, next);
                 var location = _catalog.Locations[stage.LocationId];
                 int index = IndexOf(location.StageIds, stage.Id);
@@ -1288,7 +1324,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                 }
                 ResetProgress.Credit(draft,_catalog,stage,required,next);
                 // Payout above used the old factor. Award all crossed tiers with this clear.
-                if(_progressExpAwards)ProgressExpRules.Credit(draft.Account,draft.Run.HighestResetDepth);
+                if(_progressExpAwards&&draft.Run.ProgressScopeId==RunRulesetDefinition.StandardScope)ProgressExpRules.Credit(draft.Account,draft.Run.HighestResetDepth);
                 if (next == required)
                 {
                     draft.Run.FirstRunStageDrops.Remove(stage.Id);
@@ -1501,6 +1537,12 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
         {
             confirmedTelemetryCost=GameNumber.Zero;
             if(command is AcknowledgeTutorialCommand tutorial)return AcknowledgeTutorial(draft,tutorial);
+            if(command is EquipSkinCommand skinEquip)return draft.Account.Skins.Equip(skinEquip.SkinId)?null:"SkinNotOwned";
+            if(command is MarkSkinViewedCommand skinViewed)
+            {
+                if(!draft.Account.Skins.Owns(skinViewed.SkinId))return "SkinNotOwned";
+                draft.Account.Skins.MarkViewed(skinViewed.SkinId);return null;
+            }
             if(command is ClaimDeveloperGiftCommand)return ClaimDeveloperGift(draft);
             if(command is SetAutoSellLevelCommand autoSell)return SetAutoSellLevel(draft,autoSell);
             if(command is CarrySelectionCommand carry)return SelectCarry(draft,carry);if(command is PurchaseShopCommand shop)return PurchaseShop(draft,shop,equipmentTransition);

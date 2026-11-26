@@ -62,7 +62,8 @@ namespace IBM.Application
         public static void Credit(GameState state)
         {
             state.Run.EndlessCleared = Math.Max(state.Run.EndlessCleared, state.Run.EndlessLevel);
-            state.Account.EndlessBest = Math.Max(state.Account.EndlessBest, state.Run.EndlessCleared);
+            if(state.Run.ProgressScopeId==RunRulesetDefinition.StandardScope)
+                state.Account.EndlessBest = Math.Max(state.Account.EndlessBest, state.Run.EndlessCleared);
             if (state.Run.AutoPush)
             {
                 if (state.Run.EndlessCleared == EndlessContent.MaxLevel) state.Run.AutoPush = false;

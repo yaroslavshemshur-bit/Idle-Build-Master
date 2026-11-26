@@ -152,9 +152,10 @@ namespace IBM.Application
         // Called inside the existing successful reward transaction, after payout calculation.
         internal static void Credit(GameState state,StageDefinition stage,IReadOnlyList<ItemInstanceState> items,long clears=1)
         {
-            if(int.TryParse(stage.LocationId.Value.Replace("location-",""),out int location)&&location>=1&&location<=8)
+            bool standard=state.Run.ProgressScopeId==RunRulesetDefinition.StandardScope;
+            if(standard&&int.TryParse(stage.LocationId.Value.Replace("location-",""),out int location)&&location>=1&&location<=8)
                 Add(state.Account,(stage.IsBossStage?"B":"W")+location,clears);
-            if(stage.Id.Value=="location-01.stage-08")Add(state.Account,"E1",clears);
+            if(standard&&stage.Id.Value=="location-01.stage-08")Add(state.Account,"E1",clears);
             Add(state.Account,"G1",items.Count);
             foreach(var item in items)if(IsNamedItem(item.DefinitionId))
             {
@@ -175,7 +176,7 @@ namespace IBM.Application
             var c=state.Combat;var r=c.Collections;var a=state.Account;
             var enemies=c.Actors.Where(x=>!x.IsHero).ToArray();
             if(enemies.Length==3&&!r.Died&&enemies.All(x=>x.ConnectedHits>0))Set(a,"M1",1);
-            if(!stage.IsBossStage)return;
+            if(!stage.IsBossStage||state.Run.ProgressScopeId!=RunRulesetDefinition.StandardScope)return;
             a.CollectionHistory.BossPowers.UnionWith(state.Run.OwnedPowers);
             if(stage.LocationId.Value=="location-01")a.CollectionHistory.ObserveFirstBoss(state.Run.OwnedPowers);
             if(r.LowHpFinisher)Set(a,"M2",1);
