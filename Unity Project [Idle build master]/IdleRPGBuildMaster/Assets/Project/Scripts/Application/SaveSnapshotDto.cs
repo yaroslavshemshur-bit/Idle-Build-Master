@@ -33,8 +33,9 @@ namespace IBM.Application
     {
         public string seasonId, rulesetRevision;
         public int highestOnlineDepth;
-        public string[] processedRewards;
+        public SeasonRewardReceiptDto[] processedRewards;
     }
+    [Serializable] public sealed class SeasonRewardReceiptDto { public string key; public int outcome; }
     [Serializable] public sealed class ActorDto
     {
         public string instanceId, definitionId, hpCoefficient, hpExponent, maxHpCoefficient, maxHpExponent;
@@ -220,7 +221,8 @@ namespace IBM.Application
                 unseenSkinIds=Ids(state.Account.Skins.Unseen),equippedSkinId=state.Account.Skins.Equipped.Value,
                 seasons=state.Account.Seasons.Values.OrderBy(x=>x.SeasonId,StringComparer.Ordinal).Select(x=>
                     new SeasonProgressDto{seasonId=x.SeasonId,rulesetRevision=x.RulesetRevision,
-                        highestOnlineDepth=x.HighestOnlineDepth,processedRewards=x.ProcessedRewards.OrderBy(y=>y,StringComparer.Ordinal).ToArray()}).ToArray(),
+                        highestOnlineDepth=x.HighestOnlineDepth,processedRewards=x.ProcessedRewards.OrderBy(y=>y.Key,StringComparer.Ordinal)
+                            .Select(y=>new SeasonRewardReceiptDto{key=y.Key,outcome=(int)y.Value}).ToArray()}).ToArray(),
                 completedRunCount = S(state.Account.CompletedRunCount),
                 tutorialProgress = (int)state.Account.Tutorial,
                 cumulativeDamageTaken=state.Versions.Schema>=7?N(state.Account.CumulativeDamageTaken):null,
@@ -362,8 +364,10 @@ bloodBarrier = N(state.Combat.BloodBarrier), healBarrier = N(state.Combat.HealBa
                 var season=new SeasonProgressState(entry.seasonId,entry.rulesetRevision);
                 season.RestoreOnlineDepth(entry.highestOnlineDepth);
                 if(entry.processedRewards!=null)foreach(var reward in entry.processedRewards)
-                    if(string.IsNullOrWhiteSpace(reward)||!season.ProcessedRewards.Add(reward))
-                        throw new IncompatibleSaveException("Invalid season reward ledger.");
+                {
+                    if(reward==null)throw new IncompatibleSaveException("Invalid season reward receipt.");
+                    season.RestoreReward(reward.key,(SeasonRewardOutcome)reward.outcome);
+                }
                 if(account.Seasons.ContainsKey(entry.seasonId))throw new IncompatibleSaveException("Duplicate season progress.");
                 account.Seasons.Add(entry.seasonId,season);
             }

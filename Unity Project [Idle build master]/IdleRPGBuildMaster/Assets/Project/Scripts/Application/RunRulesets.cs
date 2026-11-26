@@ -21,7 +21,8 @@ namespace IBM.Application
             string seasonId = null, DateTime? opensUtc = null, DateTime? closesUtc = null)
         {
             if (string.IsNullOrWhiteSpace(id) || string.IsNullOrWhiteSpace(revision) ||
-                string.IsNullOrWhiteSpace(scope) || string.IsNullOrWhiteSpace(startingStage.Value))
+                string.IsNullOrWhiteSpace(scope) || string.IsNullOrWhiteSpace(startingStage.Value) ||
+                id.Contains("\n") || revision.Contains("\n"))
                 throw new ArgumentException("Ruleset identity, revision, scope and starting stage are required.");
             if (seasonId == null && (opensUtc.HasValue || closesUtc.HasValue) ||
                 seasonId != null && (string.IsNullOrWhiteSpace(seasonId) || !opensUtc.HasValue || !closesUtc.HasValue ||

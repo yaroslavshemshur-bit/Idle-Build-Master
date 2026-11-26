@@ -4,6 +4,11 @@ using IBM.Domain;
 
 namespace IBM.Application
 {
+    public enum SeasonRewardOutcome
+    {
+        SkinGranted=1, SkinCompensated=2, PowerUnlocked=3,
+        PowerAlreadyUnlocked=4, CrystalsCredited=5
+    }
     public sealed class EquipSkinCommand : GameCommand
     {
         public ContentId SkinId { get; }
@@ -93,7 +98,8 @@ namespace IBM.Application
         public string SeasonId { get; }
         public string RulesetRevision { get; }
         public int HighestOnlineDepth { get; private set; }
-        public readonly HashSet<string> ProcessedRewards = new HashSet<string>(StringComparer.Ordinal);
+        public readonly Dictionary<string,SeasonRewardOutcome> ProcessedRewards =
+            new Dictionary<string,SeasonRewardOutcome>(StringComparer.Ordinal);
         public SeasonProgressState(string seasonId, string revision)
         {
             if (string.IsNullOrWhiteSpace(seasonId) || string.IsNullOrWhiteSpace(revision))
@@ -105,17 +111,32 @@ namespace IBM.Application
             if (depth < 0) throw new ArgumentOutOfRangeException(nameof(depth));
             HighestOnlineDepth = Math.Max(HighestOnlineDepth, depth);
         }
-        public bool RecordReward(string milestoneId, string rewardId)
+        public static string RewardKey(string milestoneId,string rewardId)
         {
-            if (string.IsNullOrWhiteSpace(milestoneId) || string.IsNullOrWhiteSpace(rewardId))
+            if (string.IsNullOrWhiteSpace(milestoneId) || string.IsNullOrWhiteSpace(rewardId) ||
+                milestoneId.Contains("\n") || rewardId.Contains("\n"))
                 throw new ArgumentException("Milestone and reward IDs are required.");
-            return ProcessedRewards.Add(milestoneId + "\n" + rewardId);
+            return milestoneId + "\n" + rewardId;
+        }
+        public bool RecordReward(string milestoneId, string rewardId,SeasonRewardOutcome outcome)
+        {
+            var key=RewardKey(milestoneId,rewardId);
+            if(ProcessedRewards.ContainsKey(key))return false;
+            if(!Enum.IsDefined(typeof(SeasonRewardOutcome),outcome))throw new ArgumentOutOfRangeException(nameof(outcome));
+            ProcessedRewards.Add(key,outcome);return true;
         }
         public SeasonProgressState Copy()
         {
             var copy = new SeasonProgressState(SeasonId, RulesetRevision) { HighestOnlineDepth = HighestOnlineDepth };
-            copy.ProcessedRewards.UnionWith(ProcessedRewards); return copy;
+            foreach(var receipt in ProcessedRewards)copy.ProcessedRewards.Add(receipt.Key,receipt.Value);
+            return copy;
         }
         internal void RestoreOnlineDepth(int depth) => RecordOnlineDepth(depth);
+        internal void RestoreReward(string key,SeasonRewardOutcome outcome)
+        {
+            if(string.IsNullOrWhiteSpace(key)||!key.Contains("\n")||!Enum.IsDefined(typeof(SeasonRewardOutcome),outcome)||
+                ProcessedRewards.ContainsKey(key))throw new InvalidOperationException("Invalid season reward receipt.");
+            ProcessedRewards.Add(key,outcome);
+        }
     }
 }
