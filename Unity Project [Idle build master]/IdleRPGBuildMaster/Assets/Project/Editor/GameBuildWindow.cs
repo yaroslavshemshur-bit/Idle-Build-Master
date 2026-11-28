@@ -15,6 +15,7 @@ namespace IBM.Editor
     {
         public const string Scene = "Assets/Scenes/HeroScreen.unity";
         public const string Catalog = "Assets/Project/Content/Authoring/Presentation/HeroScreenCatalog.asset";
+        private const string GooglePlayPackageId = "com.holysheep.rebornstronger";
         [SerializeField] private string outputRoot = "Builds";
         [SerializeField] private string androidId = "com.holysheep.rebornstronger";
         [SerializeField] private bool development;
@@ -26,7 +27,7 @@ namespace IBM.Editor
         private void OnGUI()
         {
             EditorGUILayout.LabelField("Idle Build Master", EditorStyles.boldLabel);
-            EditorGUILayout.HelpBox("HeroScreen • Русский / English (по умолчанию русский).\nWindows x64: портрет 9:19,5, окно под размер экрана.\nAndroid: APK, портрет, IL2CPP ARM64, debug-подпись Unity.", MessageType.Info);
+            EditorGUILayout.HelpBox("HeroScreen • Русский / English (по умолчанию русский).\nWindows x64: портрет 9:19,5, окно под размер экрана.\nAndroid APK: тестовая подпись Unity.\nGoogle Play AAB: release, IL2CPP ARM64, ваш ключ загрузки; версия и package ID берутся из Player Settings.", MessageType.Info);
             outputRoot = EditorGUILayout.TextField("Папка сборок", outputRoot);
             if (GUILayout.Button("Выбрать папку"))
             {
@@ -40,6 +41,7 @@ namespace IBM.Editor
                 if (GUILayout.Button("Проверить локализацию и шрифты")) Run(() => ValidateAndPrepare());
                 if (GUILayout.Button("Собрать Windows x64")) Run(() => Build(BuildTarget.StandaloneWindows64, outputRoot, androidId, development));
                 if (GUILayout.Button("Собрать Android APK")) Run(() => Build(BuildTarget.Android, outputRoot, androidId, development));
+                if (GUILayout.Button("Собрать Google Play AAB")) Run(() => BuildGooglePlayAab(outputRoot));
             }
             if (!string.IsNullOrEmpty(lastResult)) EditorGUILayout.HelpBox(lastResult, MessageType.None);
         }
@@ -75,6 +77,73 @@ namespace IBM.Editor
         // Also callable from Unity -executeMethod or the connected Editor CLI.
         public static void BuildWindows() => Debug.Log(Build(BuildTarget.StandaloneWindows64, "Builds", PlayerSettings.GetApplicationIdentifier(NamedBuildTarget.Android), false));
         public static void BuildAndroid() => Debug.Log(Build(BuildTarget.Android, "Builds", PlayerSettings.GetApplicationIdentifier(NamedBuildTarget.Android), false));
+
+        [MenuItem("Tools/Idle Build Master/Build Google Play AAB")]
+        public static void BuildGooglePlayAabMenu() => Debug.Log(BuildGooglePlayAab("Builds"));
+
+        public static string BuildGooglePlayAab(string output)
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling || BuildPipeline.isBuildingPlayer)
+                throw new BuildFailedException("Остановите Play Mode и дождитесь завершения компиляции/сборки.");
+            if (!BuildPipeline.IsBuildTargetSupported(BuildTargetGroup.Android, BuildTarget.Android))
+                throw new BuildFailedException("В Unity Hub установите Android Build Support (SDK, NDK, OpenJDK).");
+
+            var packageId = PlayerSettings.GetApplicationIdentifier(NamedBuildTarget.Android);
+            if (packageId != GooglePlayPackageId)
+                throw new BuildFailedException("Для обновления Google Play нужен package ID " + GooglePlayPackageId + ".");
+            var version = PlayerSettings.bundleVersion;
+            var versionCode = PlayerSettings.Android.bundleVersionCode;
+            if (string.IsNullOrWhiteSpace(version) || versionCode < 1)
+                throw new BuildFailedException("Укажите версию и Android Bundle Version Code в Player Settings.");
+            if (!PlayerSettings.Android.useCustomKeystore || string.IsNullOrWhiteSpace(PlayerSettings.Android.keystoreName) ||
+                string.IsNullOrWhiteSpace(PlayerSettings.Android.keyaliasName))
+                throw new BuildFailedException("В Player Settings → Android → Publishing Settings выберите Custom Keystore и alias ключа загрузки.");
+            if (string.IsNullOrEmpty(PlayerSettings.Android.keystorePass) || string.IsNullOrEmpty(PlayerSettings.Android.keyaliasPass))
+                throw new BuildFailedException("Введите Keystore Password и Key Password в Publishing Settings перед сборкой.");
+
+            var scenes = EditorBuildSettings.scenes.Where(scene => scene.enabled).Select(scene => scene.path).ToArray();
+            if (scenes.Length == 0 || scenes[0] != Scene)
+                throw new BuildFailedException("HeroScreen должен быть первой включённой сценой в Build Profiles.");
+            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
+                throw new BuildFailedException("Сборка отменена: сцены не сохранены.");
+
+            var directory = Path.Combine(Path.GetFullPath(output), "GooglePlay",
+                version + "-" + versionCode + "-" + DateTime.Now.ToString("yyyyMMdd-HHmmss"));
+            var path = Path.Combine(directory, "RebornStronger-" + version + "-" + versionCode + ".aab");
+            Directory.CreateDirectory(directory);
+
+            var oldBundle = EditorUserBuildSettings.buildAppBundle;
+            var oldExport = EditorUserBuildSettings.exportAsGoogleAndroidProject;
+            var oldBackend = PlayerSettings.GetScriptingBackend(NamedBuildTarget.Android);
+            var oldArchitecture = PlayerSettings.Android.targetArchitectures;
+            try
+            {
+                EditorUserBuildSettings.buildAppBundle = true;
+                EditorUserBuildSettings.exportAsGoogleAndroidProject = false;
+                PlayerSettings.SetScriptingBackend(NamedBuildTarget.Android, ScriptingImplementation.IL2CPP);
+                PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
+
+                var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
+                {
+                    scenes = scenes, locationPathName = path, target = BuildTarget.Android,
+                    targetGroup = BuildTargetGroup.Android, options = BuildOptions.None
+                });
+                var summary = report.summary;
+                File.WriteAllText(Path.Combine(directory, "BuildResult.txt"),
+                    "Android AAB " + version + " (" + versionCode + ")\n" + summary.result +
+                    "\nErrors: " + summary.totalErrors + "\nWarnings: " + summary.totalWarnings + "\n" + path);
+                if (summary.result != BuildResult.Succeeded)
+                    throw new BuildFailedException("AAB-сборка " + summary.result + ". Ошибок: " + summary.totalErrors + ". См. Console и " + directory);
+                return "Готово: " + path;
+            }
+            finally
+            {
+                EditorUserBuildSettings.buildAppBundle = oldBundle;
+                EditorUserBuildSettings.exportAsGoogleAndroidProject = oldExport;
+                PlayerSettings.SetScriptingBackend(NamedBuildTarget.Android, oldBackend);
+                PlayerSettings.Android.targetArchitectures = oldArchitecture;
+            }
+        }
 
         public static string Build(BuildTarget target, string output, string packageId, bool developmentBuild)
         {
