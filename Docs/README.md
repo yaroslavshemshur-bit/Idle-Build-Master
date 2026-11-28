@@ -55,6 +55,8 @@ Planned next:
 
 ### UI / UX
 
+- [16 — Арт-бэклог скинов и новогоднего ивента](UI/16_Skins_and_Events_Art_Backlog.md) — проверенный и дополненный бриф; объём и темы подтверждены 26.11.2026 как основа концептов, финальные изображения ещё не приняты.
+- [17 — Визуальный стиль по категориям ассетов](UI/17_Visual_Style_Guide.md) — сводка существующего направления, референсы персонажей, фонов, иконок, UI и VFX, критерии экспорта и приёмки.
 - [01 — Бриф экранов и генерации](UI/01_Screens_Elements_and_Layout.md) — required screen elements/actions, generation conditions and shared visual direction; composition, sizes and styling remain the designer's choice.
 - [00 — UI / UX Specification](UI/00_UI_UX_Specification.md)
 - [02 — Проверка макетов до вёрстки](UI/02_Mockup_Review_and_Acceptance.md) — functional completeness workflow and accepted Hero reference.
@@ -90,7 +92,7 @@ Planned next:
 
 Will be added after the MVP gameplay skeleton is stable:
 
-- Art Guidelines
+- Art Guidelines: [сводка существующего стиля](UI/17_Visual_Style_Guide.md); финальные сезонные концепты принимаются отдельно.
 - MVP Scope
 - Roadmap
 
