@@ -37,6 +37,7 @@ namespace IBM.Authoring
     public sealed class SeasonTemplateEntry
     {
         public string eventId,baseRevision;
+        public int maximumEntryDays = 7;
         public string[] baseRouteStageIds;
         public SeasonRewardEntry[] baseRewards;
         public bool baseUseLocationMilestones;
@@ -55,9 +56,10 @@ namespace IBM.Authoring
     [CreateAssetMenu(menuName="Reborn Stronger/Seasons/Catalog")]
     public sealed class SeasonCatalogAsset : ScriptableObject
     {
+        public bool includeWinterCampaign;
         public SeasonTemplateEntry[] events;
 
-        public CompiledSeasonContent Compile(ContentCatalog content,SkinBonusCatalog skins)
+        public CompiledSeasonContent Compile(ContentCatalog content,SkinBonusCatalog skins, IReadOnlyList<ContentId> winterRoute = null)
         {
             if(content==null||skins==null)throw new ArgumentNullException();
             var rulesets=new List<RunRulesetDefinition>();
@@ -82,7 +84,12 @@ namespace IBM.Authoring
                         string.IsNullOrWhiteSpace(change.revision))
                         throw new InvalidOperationException("Season override year or revision is invalid.");
                 string revision=template.baseRevision;
-                var route=template.baseRouteStageIds;
+                var route = template.baseRouteStageIds;
+                if (includeWinterCampaign && template.eventId == WinterCampaign.EventId)
+                {
+                    if (winterRoute == null) throw new InvalidOperationException("Winter campaign route was not compiled.");
+                    route = new List<ContentId>(winterRoute).ConvertAll(id => id.Value).ToArray();
+                }
                 var rewards=template.baseRewards;
                 bool useMilestones=template.baseUseLocationMilestones;
                 int changeIndex=0,priorYear=0;
@@ -103,8 +110,9 @@ namespace IBM.Authoring
                         throw new InvalidOperationException("Season route or reward list is missing.");
                     var opens=ParseUtc(window.opensUtc);
                     var closes=ParseUtc(window.closesUtc);
-                    if(opens.Year!=window.year||closes<=opens||closes-opens>TimeSpan.FromDays(7))
-                        throw new InvalidOperationException("Season entry window must be positive and at most seven days.");
+                    int days = template.maximumEntryDays == 0 ? 7 : template.maximumEntryDays;
+                    if (days < 1 || days > 366 || opens.Year != window.year || closes <= opens || closes - opens > TimeSpan.FromDays(days))
+                        throw new InvalidOperationException("Season UTC window exceeds its configured duration.");
                     string seasonId=template.eventId+"."+window.year.ToString(CultureInfo.InvariantCulture);
                     var compiledRewards=new List<SeasonRewardDefinition>();
                     foreach(var reward in rewards)

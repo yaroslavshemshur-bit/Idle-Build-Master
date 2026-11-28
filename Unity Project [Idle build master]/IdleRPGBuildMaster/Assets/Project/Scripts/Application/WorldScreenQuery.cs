@@ -111,7 +111,10 @@ namespace IBM.Application
             var discoveredItems = new HashSet<string>(_state.Run.Inventory.Select(item => item.DefinitionId.Value), StringComparer.Ordinal);
             foreach(var item in _state.Account.CollectionHistory.NamedItems)discoveredItems.Add(item.Value);
             var locations=new List<WorldLocationData>();int number=0;
-            foreach(var location in _catalog.Locations.Values.OrderBy(x=>x.Id))
+            var route = _state.Run.SeasonId == null ? null : ActiveRuleset(_state.Run);
+            var locationList = route == null ? _catalog.CampaignLocations :
+                route.RouteStageIds.Select(id => _catalog.Locations[_catalog.Stages[id].LocationId]).Distinct().ToArray();
+            foreach(var location in locationList)
             {
                 if(location.Id==EndlessContent.LocationId)
                 {
@@ -127,6 +130,7 @@ namespace IBM.Application
                 var stages=new List<WorldStageData>();int ordinary=0;
                 foreach(var id in location.StageIds)
                 {
+                    if (route != null && route.IndexOf(id) < 0) continue;
                     var stage=_catalog.Stages[id];if(!stage.IsBossStage)ordinary++;
                     var facts = StageFacts(stage);
                     var known = new List<string>();
@@ -234,6 +238,11 @@ namespace IBM.Application
 
         bool IsFurthestWorldStage(RunState run,ContentId targetId,int endlessLevel=0)
         {
+            if (run.SeasonId != null)
+            {
+                var next = ActiveRuleset(run).NextStage(targetId);
+                return string.IsNullOrEmpty(next.Value) || !IsAccessible(run, next);
+            }
             if(_catalog.Stages.ContainsKey(EndlessContent.StageId)&&EndlessProgression.Accessible(run))
                 return EndlessContent.IsStage(targetId)&&run.EndlessCleared<EndlessContent.MaxLevel&&endlessLevel==run.EndlessCleared+1;
             var location=_catalog.Locations[_catalog.Stages[targetId].LocationId];

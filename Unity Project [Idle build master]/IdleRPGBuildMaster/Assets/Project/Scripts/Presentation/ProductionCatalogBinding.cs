@@ -28,17 +28,21 @@ namespace IBM.Presentation
             if (content.contentVersion != ContentVersion)
                 throw new InvalidOperationException("Production requires the expansion catalog.");
             Balance = balance.Compile();
-            Content = content.Compile(new HashSet<EffectOperation>(
+            var campaign = content.Compile(new HashSet<EffectOperation>(
                 (EffectOperation[])Enum.GetValues(typeof(EffectOperation))), Balance);
+            IReadOnlyList<ContentId> winterRoute = null;
+            Content = seasons?.includeWinterCampaign == true ? WinterCampaign.Extend(campaign, out winterRoute) : campaign;
             Versions = new VersionStamp(GameSnapshotDto.CurrentSchemaVersion, ResetRules.RulesVersion,
                 GameNumber.NumericVersion, Pcg32.AlgorithmVersion, content.contentVersion);
             ResetTuning = resetTuning ?? ResetTuning.Baseline;
             Skins=skins==null?SkinBonusCatalog.Empty:skins.Compile();
             var compiledSeasons=seasons==null?new CompiledSeasonContent(
-                new List<RunRulesetDefinition>(),new List<SeasonRewardCatalog>()):seasons.Compile(Content,Skins);
+                new List<RunRulesetDefinition>(),new List<SeasonRewardCatalog>()):seasons.Compile(Content,Skins,winterRoute);
             RunRulesets=new RunRulesetCatalog(Content,compiledSeasons.Rulesets);
             SeasonRewards=compiledSeasons.Rewards;
-            Codec = new UnityJsonSaveCodec(expectedResetTuningHash: ResetTuning.Hash);
+            Codec = new UnityJsonSaveCodec(expectedResetTuningHash: ResetTuning.Hash,
+                additiveContentBase: winterRoute == null ? null : campaign,
+                additiveContentTarget: winterRoute == null ? null : Content.MechanicalHash);
             Achievements = new StatAchievementUnlockPolicy(Content,Balance,true);
         }
 

@@ -34,7 +34,7 @@ namespace IBM.Application
             }
             IReadOnlyList<ContentId> route=run.SeasonId!=null
                 ?ActiveRuleset(run).RouteStageIds
-                :_catalog.Locations.Values.OrderBy(x=>x.Id).SelectMany(x=>x.StageIds).ToArray();
+                :_catalog.CampaignLocations.SelectMany(x=>x.StageIds).ToArray();
             int index=-1;
             for(int i=0;i<route.Count;i++)if(route[i]==run.SelectedStageId){index=i;break;}
             if(index<0)yield break;
@@ -169,7 +169,7 @@ namespace IBM.Application
                 if(draft.Run.SeasonId!=null)draft.Run.SelectedStageId=ActiveRuleset(draft.Run).NextStage(completed.Id);
                 else
                 {
-                    var route=_catalog.Locations.Values.OrderBy(x=>x.Id).SelectMany(x=>x.StageIds).ToArray();
+                    var route=_catalog.CampaignLocations.SelectMany(x=>x.StageIds).ToArray();
                     int position=Array.IndexOf(route,completed.Id);
                     draft.Run.SelectedStageId=position>=0&&position+1<route.Length?route[position+1]:completed.Id;
                 }

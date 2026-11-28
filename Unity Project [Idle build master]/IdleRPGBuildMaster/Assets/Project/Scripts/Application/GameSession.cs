@@ -682,11 +682,14 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                     throw new ArgumentException("Season route and reward revisions must resolve together.",nameof(seasonRewards));
             _confirmedUtc=confirmedUtc;
             _state.Account.SkinBonuses=skinBonuses??SkinBonusCatalog.Empty;
-            if(!string.IsNullOrEmpty(_state.Account.SkinCatalogHash) &&
-                _state.Account.SkinCatalogHash!=_state.Account.SkinBonuses.MechanicalHash)
+            string savedSkinHash = _state.Account.SkinCatalogHash;
+            bool unissuedSkinCatalog = string.IsNullOrEmpty(savedSkinHash) ||
+                (savedSkinHash == SkinBonusCatalog.Empty.MechanicalHash && _state.Account.Skins.Gameplay.Count == 0 &&
+                 _state.Account.Skins.Paid.Count == 0);
+            if (!unissuedSkinCatalog && savedSkinHash != _state.Account.SkinBonuses.MechanicalHash)
                 throw new IncompatibleSaveException("Skin bonus catalog changed; explicit compatibility handling is required.");
-            _skinMigrationPending=_state.Account.RestoredFromSave && string.IsNullOrEmpty(_state.Account.SkinCatalogHash) &&
-                _state.Account.SkinBonuses.MechanicalHash!=SkinBonusCatalog.Empty.MechanicalHash;
+            _skinMigrationPending = _state.Account.RestoredFromSave && unissuedSkinCatalog &&
+                _state.Account.SkinBonuses.MechanicalHash != SkinBonusCatalog.Empty.MechanicalHash;
             if(!_skinMigrationPending)_state.Account.SkinCatalogHash=_state.Account.SkinBonuses.MechanicalHash;
             foreach(var id in _state.Account.Skins.Gameplay)
                 if(!_state.Account.SkinBonuses.Contains(id))throw new IncompatibleSaveException("Owned skin definition is unavailable: "+id);
@@ -761,7 +764,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
         public bool IsAuthoredWorldCompleted()
         {
             if (_catalog.Locations.Count == 0) return false;
-            foreach (var location in _catalog.Locations.Values)
+            foreach (var location in _catalog.CampaignLocations)
                 if (!IsLocationCompleted(location.Id)) return false;
             return true;
         }
@@ -1423,14 +1426,14 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                 int index = IndexOf(location.StageIds, stage.Id);
                 if (index > 0) draft.Run.SelectedStageId = location.StageIds[index - 1];
             }
-            if (!EndlessContent.IsStage(stage.Id) && (stageCompleted || wasCompleted && !stage.IsBossStage) && draft.Run.AutoPush)
+            if (draft.Run.SeasonId == null && !EndlessContent.IsStage(stage.Id) && (stageCompleted || wasCompleted && !stage.IsBossStage) && draft.Run.AutoPush)
             {
                 var location = _catalog.Locations[stage.LocationId];
                 int index = IndexOf(location.StageIds, stage.Id);
                 if (wasCompleted && !stage.IsBossStage)
                 {
                     // Re-enabling Auto Push from an older farm resumes the frontier.
-                    foreach (var candidate in _catalog.Locations.Values.OrderBy(x => x.Id))
+                    foreach (var candidate in _catalog.CampaignLocations)
                         foreach (var id in candidate.StageIds)
                             if (IsAccessible(draft.Run, id) && !draft.Run.CompletedStages.Contains(id))
                             {
@@ -1850,6 +1853,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
             if (EndlessContent.IsStage(stageId)) return EndlessProgression.Accessible(run);
             var stage = _catalog.Stages[stageId];
             var location = _catalog.Locations[stage.LocationId];
+            if (location.SeasonOnly) return false;
             var previous = AdjacentLocation(location.Id, false);
             if(previous != null)
             {
@@ -1868,7 +1872,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
         private LocationDefinition AdjacentLocation(ContentId locationId, bool next)
         {
             LocationDefinition result = null;
-            foreach(var candidate in _catalog.Locations.Values)
+            foreach(var candidate in _catalog.CampaignLocations)
             {
                 int order = candidate.Id.CompareTo(locationId);
                 if(next ? order <= 0 : order >= 0)continue;

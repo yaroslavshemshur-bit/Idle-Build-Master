@@ -27,10 +27,12 @@ namespace IBM.Application
         public IReadOnlyDictionary<string,SeasonRewardOutcome> ProcessedRewards { get; }
         public bool CurrentRun { get; }
         public int CurrentStage { get; }
+        public int LocationCount { get; }
+        public int GoalDepth { get; }
         public DateTime? OpensUtc { get; }
         public DateTime? ClosesUtc { get; }
         internal SeasonContentView(RunRulesetDefinition rules,RunOptionView entry,SeasonRewardCatalog rewards,
-            SeasonProgressState progress,RunState run)
+            SeasonProgressState progress,RunState run,ContentCatalog catalog)
         {
             Entry=entry;RulesetHash=rules.MechanicalHash;RouteStageIds=rules.RouteStageIds;
             Rewards=rewards.Rewards;HighestOnlineDepth=progress?.HighestOnlineDepth??0;
@@ -40,9 +42,15 @@ namespace IBM.Application
             OpensUtc = rules.EntryOpensUtc;
             ClosesUtc = rules.EntryClosesUtc;
             CurrentRun = run.SeasonId == entry.SeasonId;
-            if (CurrentRun)
-                for (int i = 0; i < RouteStageIds.Count; i++)
-                    if (RouteStageIds[i] == run.SelectedStageId) { CurrentStage = i + 1; break; }
+            var locations = new List<ContentId>();
+            foreach (var stageId in RouteStageIds)
+            {
+                var location = catalog.Stages[stageId].LocationId;
+                if (locations.Count == 0 || locations[locations.Count - 1] != location) locations.Add(location);
+                if (CurrentRun && stageId == run.SelectedStageId) CurrentStage = locations.Count;
+            }
+            LocationCount = locations.Count;
+            GoalDepth = rules.DepthAt(catalog, catalog.Stages[RouteStageIds[RouteStageIds.Count - 1]], 1, 1);
         }
     }
 
@@ -64,7 +72,7 @@ namespace IBM.Application
                 if(!_seasonRewards.TryGetValue(option.SeasonId,out var rewards))continue;
                 _state.Account.Seasons.TryGetValue(option.SeasonId,out var progress);
                 result.Add(new SeasonContentView(rules,option,rewards,progress,
-                    _state.Run));
+                    _state.Run,_catalog));
             }
             return result.AsReadOnly();
         }

@@ -92,6 +92,15 @@ namespace IBM.Application
                 }
                 stageIndex++;
             }
+            // A repeatable post-boss farm uses the final depth already reached at the boss.
+            if (content.Locations[stage.LocationId].SeasonOnly && stageCount > 1 && target > 0 &&
+                content.Stages[RouteStageIds[RouteStageIds.Count - 2]].LocationId == stage.LocationId &&
+                content.Stages[RouteStageIds[RouteStageIds.Count - 2]].IsBossStage &&
+                !content.Stages[RouteStageIds[RouteStageIds.Count - 1]].IsBossStage)
+            {
+                stageCount--;
+                if (target == RouteStageIds.Count - 1) return 70 * locationIndex;
+            }
             double fraction=(double)cleared/required;
             if(!stage.IsBossStage&&stage.EncounterIds.Count==stage.BaseRequiredEncounters)
                 fraction=(StageTraversal.SourceIndex(stage,required,cleared-1)+1d)/stage.EncounterIds.Count;

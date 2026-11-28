@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Security.Cryptography;
+using System.Linq;
 using System.Text;
 
 namespace IBM.Domain
@@ -9,14 +10,15 @@ namespace IBM.Domain
     {
         public ContentId Id { get; }
         public IReadOnlyList<ContentId> StageIds { get; }
+        public bool SeasonOnly { get; }
         public int ProgressUnits { get; }
         public int ProgressStageCount { get; }
         public IReadOnlyList<ProgressMilestone> Milestones { get; }
         public LocationDefinition(ContentId id, IReadOnlyList<ContentId> stageIds, int progressUnits = 100,
-            IReadOnlyList<ProgressMilestone> milestones = null, int progressStageCount = 0)
+            IReadOnlyList<ProgressMilestone> milestones = null, int progressStageCount = 0, bool seasonOnly = false)
         {
             if (progressUnits <= 0) throw new ArgumentOutOfRangeException(nameof(progressUnits));
-            Id = id; StageIds = Copy(stageIds); ProgressUnits = progressUnits;
+            Id = id; StageIds = Copy(stageIds); ProgressUnits = progressUnits; SeasonOnly = seasonOnly;
             ProgressStageCount = progressStageCount == 0 ? StageIds.Count : progressStageCount;
             if (ProgressStageCount <= 0 || ProgressStageCount > StageIds.Count)
                 throw new ArgumentOutOfRangeException(nameof(progressStageCount));
@@ -67,10 +69,14 @@ namespace IBM.Domain
         public IReadOnlyList<ContentId> OnHitEffects { get; }
         public IReadOnlyList<ContentId> PassiveEffects { get; }
         public double StunDurationMultiplier { get; }
+        public ContentId SeasonalSource { get; }
+        public int CombatMultiplier { get; }
+        public int BossRollCount { get; }
         public EnemyDefinition(ContentId id, GameNumber maxHp, GameNumber minDamage, GameNumber maxDamage,
             SimDuration attackInterval, IReadOnlyList<string> tags, ContentId behaviorId,
             PrimaryAttributes? primary = null, double distanceFromHero = 1d,
-            double stunDurationMultiplier = 1d, IReadOnlyList<ContentId> passiveEffects = null, IReadOnlyList<ContentId> onHitEffects = null, IReadOnlyList<ContentId> powerIds = null, GameNumber? hpScale = null, GameNumber? damageScale = null)
+            double stunDurationMultiplier = 1d, IReadOnlyList<ContentId> passiveEffects = null, IReadOnlyList<ContentId> onHitEffects = null, IReadOnlyList<ContentId> powerIds = null, GameNumber? hpScale = null, GameNumber? damageScale = null,
+            ContentId seasonalSource = default, int combatMultiplier = 1, int bossRollCount = 2)
         {
             if (maxHp.CompareTo(GameNumber.Zero) <= 0 || minDamage.CompareTo(GameNumber.Zero) < 0 ||
                 maxDamage.CompareTo(minDamage) < 0 || attackInterval.Microseconds <= 0)
@@ -88,6 +94,9 @@ namespace IBM.Domain
             OnHitEffects = LocationDefinition.Copy(onHitEffects ?? Array.Empty<ContentId>());
             PassiveEffects = LocationDefinition.Copy(passiveEffects ?? Array.Empty<ContentId>());
             PowerIds = LocationDefinition.Copy(powerIds ?? Array.Empty<ContentId>());
+            if (combatMultiplier < 1 || bossRollCount < 0)
+                throw new ArgumentOutOfRangeException(nameof(combatMultiplier));
+            SeasonalSource = seasonalSource; CombatMultiplier = combatMultiplier; BossRollCount = bossRollCount;
             HpScale = hpScale ?? GameNumber.One; DamageScale = damageScale ?? GameNumber.One;
             if (HpScale.CompareTo(GameNumber.Zero) <= 0 || DamageScale.CompareTo(GameNumber.Zero) <= 0) throw new ArgumentException("Invalid enemy scaling.");
         }
@@ -203,6 +212,7 @@ namespace IBM.Domain
     public sealed class ContentCatalog
     {
         public IReadOnlyDictionary<ContentId, LocationDefinition> Locations { get; }
+        public IReadOnlyList<LocationDefinition> CampaignLocations { get; }
         public IReadOnlyDictionary<ContentId, StageDefinition> Stages { get; }
         public IReadOnlyDictionary<ContentId, EncounterDefinition> Encounters { get; }
         public IReadOnlyDictionary<ContentId, EnemyDefinition> Enemies { get; }
@@ -238,6 +248,7 @@ namespace IBM.Domain
             StartingStageId = startingStageId;
             Balance = balance;
             Locations = Map(locations, x => x.Id, "location"); Stages = Map(stages, x => x.Id, "stage");
+            CampaignLocations = Array.AsReadOnly(Locations.Values.Where(location => !location.SeasonOnly).ToArray());
             Encounters = Map(encounters, x => x.Id, "encounter"); Enemies = Map(enemies, x => x.Id, "enemy");
             Effects = Map(effects, x => x.Id, "effect"); Powers = Map(powers, x => x.Id, "power");
             Items = Map(items, x => x.Id, "item"); LootTables = Map(lootTables, x => x.Id, "loot table");
@@ -283,6 +294,10 @@ namespace IBM.Domain
                 }
             foreach (var enemy in Enemies.Values)
             {
+                if (!string.IsNullOrEmpty(enemy.SeasonalSource.Value) &&
+                    (!Enemies.TryGetValue(enemy.SeasonalSource, out var source) ||
+                     !string.IsNullOrEmpty(source.SeasonalSource.Value)))
+                    throw new ArgumentException("Invalid seasonal enemy source: " + enemy.Id);
                 foreach (var power in enemy.PowerIds) if (!Powers.ContainsKey(power)) throw new ArgumentException("Unknown enemy power: " + power);
                 var unique = new HashSet<ContentId>();
                 foreach (var id in enemy.OnHitEffects)
@@ -383,6 +398,7 @@ namespace IBM.Domain
             foreach (var value in Locations.Values)
             {
                 text.Append("L|").Append(value.Id).Append('|').Append(value.ProgressUnits).Append('|').Append(value.ProgressStageCount);
+                if (value.SeasonOnly) text.Append("|season-only");
                 foreach (var id in value.StageIds) text.Append('|').Append(id);
                 var milestones = new List<ProgressMilestone>(value.Milestones);
                 milestones.Sort((left, right) => left.Id.CompareTo(right.Id));
@@ -396,7 +412,7 @@ namespace IBM.Domain
             }
             foreach (var value in Stages.Values) { text.Append("S|").Append(value.Id).Append('|').Append(value.LocationId).Append('|').Append(value.BaseRequiredEncounters).Append('|').Append(value.IsBossStage); foreach (var id in value.EncounterIds) text.Append('|').Append(id); text.Append('\n'); }
             foreach (var value in Encounters.Values) { text.Append("C|").Append(value.Id).Append('|').Append(value.ExpBudget).Append('|').Append(value.LootTableId); foreach (var id in value.EnemyIds) text.Append('|').Append(id); text.Append('\n'); }
-            foreach (var value in Enemies.Values) { text.Append("N|").Append(value.Id).Append('|').Append(value.MaxHp).Append('|').Append(value.MinDamage).Append('|').Append(value.MaxDamage).Append('|').Append(value.AttackInterval.Microseconds).Append('|').Append(value.BehaviorId).Append('|').Append(value.DistanceFromHero.ToString("R", System.Globalization.CultureInfo.InvariantCulture)).Append('|').Append(value.StunDurationMultiplier.ToString("R", System.Globalization.CultureInfo.InvariantCulture)); foreach (var power in value.PowerIds) text.Append("|power:").Append(power); if (value.PowerIds.Count > 0) text.Append("|scale:").Append(value.HpScale).Append("|").Append(value.DamageScale); foreach (var move in value.OnHitEffects) text.Append("|onhit:").Append(move); foreach (var passive in value.PassiveEffects) text.Append("|passive:").Append(passive); foreach (var tag in value.Tags) text.Append('|').Append(tag); if (value.Primary.HasValue) { var p = value.Primary.Value; text.Append("|P|").Append(p.Strength).Append('|').Append(p.Vitality).Append('|').Append(p.Agility).Append('|').Append(p.Dexterity); } text.Append('\n'); }
+            foreach (var value in Enemies.Values) { text.Append("N|").Append(value.Id).Append('|').Append(value.MaxHp).Append('|').Append(value.MinDamage).Append('|').Append(value.MaxDamage).Append('|').Append(value.AttackInterval.Microseconds).Append('|').Append(value.BehaviorId).Append('|').Append(value.DistanceFromHero.ToString("R", System.Globalization.CultureInfo.InvariantCulture)).Append('|').Append(value.StunDurationMultiplier.ToString("R", System.Globalization.CultureInfo.InvariantCulture)); foreach (var power in value.PowerIds) text.Append("|power:").Append(power); if (value.PowerIds.Count > 0) text.Append("|scale:").Append(value.HpScale).Append("|").Append(value.DamageScale); foreach (var move in value.OnHitEffects) text.Append("|onhit:").Append(move); foreach (var passive in value.PassiveEffects) text.Append("|passive:").Append(passive); foreach (var tag in value.Tags) text.Append('|').Append(tag); if (value.Primary.HasValue) { var p = value.Primary.Value; text.Append("|P|").Append(p.Strength).Append('|').Append(p.Vitality).Append('|').Append(p.Agility).Append('|').Append(p.Dexterity); } if (!string.IsNullOrEmpty(value.SeasonalSource.Value)) text.Append("|season:").Append(value.SeasonalSource).Append('|').Append(value.CombatMultiplier).Append('|').Append(value.BossRollCount); text.Append('\n'); }
             foreach (var value in Effects.Values) { text.Append("F|").Append(value.Id).Append('|').Append((int)value.Trigger).Append('|').Append((int)value.Operation).Append('|').Append(value.Magnitude).Append('|').Append(value.Probability.ToString("R", System.Globalization.CultureInfo.InvariantCulture)).Append('|').Append((int)value.StatTarget).Append('|').Append((int)value.StatKind).Append('|').Append((int)value.SourceStat).Append('|').Append(value.Duration.Microseconds).Append('|').Append(value.Cooldown.Microseconds); if (value.Recipient != EffectRecipient.Legacy || value.Basis != EffectBasis.Authored) text.Append("|context|").Append((int)value.Recipient).Append('|').Append((int)value.Basis); foreach (var id in value.ChildEffectIds) text.Append('|').Append(id); text.Append('\n'); }
             foreach (var value in Powers.Values) { text.Append("P|").Append(value.Id); foreach (var id in value.EffectIds) text.Append('|').Append(id); text.Append('\n'); }
             foreach (var value in Items.Values) { text.Append("I|").Append(value.Id).Append('|').Append(value.Slot); foreach (var id in value.EffectIds) text.Append('|').Append(id); text.Append('\n'); }
