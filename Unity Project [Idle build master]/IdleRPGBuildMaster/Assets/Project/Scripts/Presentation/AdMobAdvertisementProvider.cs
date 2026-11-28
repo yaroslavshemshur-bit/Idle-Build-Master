@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 using GoogleMobileAds.Api;
@@ -8,26 +9,57 @@ using UnityEngine;
 
 namespace IBM.Presentation
 {
-    // A single Google demo ad serves the configured Android placements during closed testing.
-    internal sealed class AdMobAdvertisementProvider : IPlacementAdvertisementProvider, IDisposable
+    // AdMob chooses the mediated network; every game placement caches its own rewarded ad.
+    internal sealed class AdMobAdvertisementProvider : IPlacementAdvertisementAvailability, IDisposable
     {
-        const string RewardedTestUnit = "ca-app-pub-3940256099942544/5224354917";
         const double RetrySeconds = 30;
         const double AdLifetimeSeconds = 55 * 60;
 
+        sealed class Slot
+        {
+            public readonly string Placement;
+            public RewardedAd Loaded;
+            public double LoadedAt, NextLoadAttempt;
+            public bool Loading;
+            public Slot(string placement) => Placement = placement;
+        }
+
+        static readonly string[] Placements =
+        {
+            "daily.crystals", "combat.revive", RefundResetUpgradesCommand.AdPlacement,
+            "offline.exp", CombatBoostRules.Placement
+        };
         readonly SynchronizationContext unity = SynchronizationContext.Current
             ?? throw new InvalidOperationException("AdMob must be created on the Unity thread.");
-        RewardedAd loaded, showing;
+        readonly Dictionary<string, Slot> slots = CreateSlots();
+        RewardedAd showing;
         TaskCompletionSource<AdvertisementOutcome> pending;
-        double nextConsentAttempt, nextLoadAttempt, loadedAt;
+        double nextConsentAttempt;
         bool consentBusy, consentUpdated, canRequestAds, privacyOptionsRequired;
-        bool initialized, initializing, loading, disposed;
+        bool initialized, initializing, disposed;
         int consentGeneration;
+
+        static Dictionary<string, Slot> CreateSlots()
+        {
+            var result = new Dictionary<string, Slot>(StringComparer.Ordinal);
+            foreach (var placement in Placements) result.Add(placement, new Slot(placement));
+            return result;
+        }
 
         static double Now => Time.realtimeSinceStartupAsDouble;
         bool CanRequest => !disposed && !consentBusy && canRequestAds;
-        public bool Available => CanRequest && showing == null && loaded != null &&
-            Now - loadedAt < AdLifetimeSeconds;
+        bool IsReady(Slot slot) => CanRequest && showing == null && slot.Loaded != null &&
+            Now - slot.LoadedAt < AdLifetimeSeconds;
+        public bool Available
+        {
+            get
+            {
+                foreach (var slot in slots.Values)
+                    if (IsReady(slot)) return true;
+                return false;
+            }
+        }
+
         internal static string PublishedUnitFor(string placement) => placement switch
         {
             "daily.crystals" => "ca-app-pub-4359333827926299/1099146942",
@@ -37,8 +69,9 @@ namespace IBM.Presentation
             CombatBoostRules.Placement => "ca-app-pub-4359333827926299/3213194451",
             _ => null
         };
-
-        public bool SupportsPlacement(string placement) => PublishedUnitFor(placement) != null;
+        public bool SupportsPlacement(string placement) => placement != null && slots.ContainsKey(placement);
+        public bool AvailableFor(string placement) => placement != null &&
+            slots.TryGetValue(placement, out var slot) && IsReady(slot);
         public bool PrivacyOptionsRequired => !disposed && privacyOptionsRequired;
         public bool PrivacyOptionsBusy => consentBusy || showing != null;
 
@@ -57,11 +90,13 @@ namespace IBM.Presentation
                 }
                 return;
             }
-
-            if (loaded != null && Now - loadedAt >= AdLifetimeSeconds)
-                ClearLoaded();
-            if (!loading && loaded == null && showing == null && Now >= nextLoadAttempt)
-                Load();
+            foreach (var slot in slots.Values)
+            {
+                if (slot.Loaded != null && Now - slot.LoadedAt >= AdLifetimeSeconds)
+                    ClearLoaded(slot);
+                if (!slot.Loading && slot.Loaded == null && showing == null && Now >= slot.NextLoadAttempt)
+                    Load(slot);
+            }
         }
 
         void UpdateConsent()
@@ -69,15 +104,10 @@ namespace IBM.Presentation
             BeginConsent();
             ConsentInformation.Update(new ConsentRequestParameters(), error => OnUnity(() =>
             {
-                if (error != null)
-                {
-                    CompleteConsent(error);
-                    return;
-                }
+                if (error != null) { CompleteConsent(error); return; }
                 consentUpdated = true;
                 ConsentForm.LoadAndShowConsentFormIfRequired(formError => OnUnity(() =>
                 {
-                    // A failed form can be retried once connectivity returns.
                     consentUpdated = formError == null;
                     CompleteConsent(formError);
                 }));
@@ -95,7 +125,11 @@ namespace IBM.Presentation
         {
             consentBusy = true;
             ++consentGeneration;
-            ClearLoaded();
+            foreach (var slot in slots.Values)
+            {
+                ClearLoaded(slot);
+                slot.Loading = false;
+            }
         }
 
         void CompleteConsent(FormError error)
@@ -107,62 +141,60 @@ namespace IBM.Presentation
             if (error != null) Debug.LogWarning($"AdMob UMP ({error.ErrorCode}): {error.Message}");
         }
 
-        void Load()
+        void Load(Slot slot)
         {
-            loading = true;
+            string unit = PublishedUnitFor(slot.Placement);
+            if (string.IsNullOrEmpty(unit)) return;
+            slot.Loading = true;
             int generation = consentGeneration;
-            RewardedAd.Load(RewardedTestUnit, new AdRequest(), (ad, error) => unity.Post(_ =>
+            RewardedAd.Load(unit, new AdRequest(), (ad, error) => unity.Post(_ =>
             {
-                loading = false;
                 if (disposed || generation != consentGeneration || !CanRequest)
                 {
                     ad?.Destroy();
                     return;
                 }
+                slot.Loading = false;
                 if (error != null || ad == null)
                 {
                     ad?.Destroy();
-                    nextLoadAttempt = Now + RetrySeconds;
-                    if (error != null) Debug.LogWarning($"AdMob load: {error.GetCode()} {error.GetMessage()}");
+                    slot.NextLoadAttempt = Now + RetrySeconds;
+                    if (error != null) Debug.LogWarning($"AdMob load ({slot.Placement}): {error.GetCode()} {error.GetMessage()}");
                     return;
                 }
-                loaded = ad;
-                loadedAt = Now;
+                slot.Loaded = ad;
+                slot.LoadedAt = Now;
             }, null));
         }
 
         public Task<AdvertisementOutcome> Show(AdvertisementAttempt attempt)
         {
-            if (!SupportsPlacement(attempt.Placement) || !Available)
+            if (attempt == null || !AvailableFor(attempt.Placement))
                 return Task.FromResult(AdvertisementOutcome.Failed);
-
-            if (!loaded.CanShowAd())
+            var slot = slots[attempt.Placement];
+            if (!slot.Loaded.CanShowAd())
             {
-                ClearLoaded();
+                ClearLoaded(slot);
                 return Task.FromResult(AdvertisementOutcome.Failed);
             }
-
-            var ad = showing = loaded;
-            loaded = null;
+            var ad = showing = slot.Loaded;
+            slot.Loaded = null;
             var result = pending = new TaskCompletionSource<AdvertisementOutcome>(TaskCreationOptions.RunContinuationsAsynchronously);
             bool earned = false;
             ad.OnAdFullScreenContentClosed += () => OnUnity(() =>
                 Finish(ad, earned ? AdvertisementOutcome.VerifiedSuccess : AdvertisementOutcome.Cancelled));
             ad.OnAdFullScreenContentFailed += _ => OnUnity(() =>
                 Finish(ad, earned ? AdvertisementOutcome.VerifiedSuccess : AdvertisementOutcome.Failed));
-            try
-            {
-                ad.Show(_ => OnUnity(() => earned = true));
-            }
+            try { ad.Show(_ => OnUnity(() => earned = true)); }
             catch (Exception error)
             {
-                Debug.LogWarning($"AdMob show: {error.Message}");
+                Debug.LogWarning($"AdMob show ({attempt.Placement}): {error.Message}");
                 Finish(ad, AdvertisementOutcome.Failed);
             }
             return result.Task;
         }
 
-        // The client SDK cannot confirm an interrupted attempt after a process restart.
+        // An interrupted attempt cannot be confirmed after the process restarts.
         public Task<AdvertisementOutcome> Reconcile(AdvertisementAttempt attempt) =>
             Task.FromResult(AdvertisementOutcome.Unknown);
 
@@ -173,21 +205,20 @@ namespace IBM.Presentation
             var result = pending;
             pending = null;
             ad.Destroy();
-            result.TrySetResult(outcome);
+            result?.TrySetResult(outcome);
         }
 
-        void ClearLoaded()
+        static void ClearLoaded(Slot slot)
         {
-            loaded?.Destroy();
-            loaded = null;
+            slot.Loaded?.Destroy();
+            slot.Loaded = null;
         }
 
         void OnUnity(Action action) => unity.Post(_ => { if (!disposed) action(); }, null);
-
         public void Dispose()
         {
             disposed = true;
-            ClearLoaded();
+            foreach (var slot in slots.Values) ClearLoaded(slot);
             showing?.Destroy();
             showing = null;
             pending?.TrySetResult(AdvertisementOutcome.Unknown);

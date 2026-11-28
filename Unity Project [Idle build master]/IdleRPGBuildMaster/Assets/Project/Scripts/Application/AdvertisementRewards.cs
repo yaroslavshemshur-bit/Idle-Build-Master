@@ -113,6 +113,10 @@ namespace IBM.Application
     {
         bool SupportsPlacement(string placement);
     }
+    public interface IPlacementAdvertisementAvailability : IPlacementAdvertisementProvider
+    {
+        bool AvailableFor(string placement);
+    }
     public sealed class UnavailableAdvertisementProvider:IAdvertisementProvider
     {
         public bool Available=>false;

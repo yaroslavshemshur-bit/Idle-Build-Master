@@ -368,8 +368,8 @@ namespace IBM.Analytics
         }
         void Ad(AdvertisementAttempt attempt,string phase,string outcome,bool rewarded)
         {
-            bool usesAdMob=adMobTestPlacement?.Invoke(attempt.Placement)==true;
-            Emit("ad_flow",Parameters.Of("ad_attempt_id",StableId(attempt.Id),"placement",attempt.Placement,"phase",phase,"provider",usesAdMob?"admob":"unconfigured","outcome",outcome,"reward_kind",attempt.Placement,"reward_value",rewarded?(attempt.Placement=="daily.crystals"?GameNumber.FromInt64(10):attempt.Reward?.Exp.Add(attempt.Reward.Exp)??GameNumber.Zero):GameNumber.Zero,"error_code","none","simulated",usesAdMob||environment!="prod"));
+            bool usesAdMob=isAdMobPlacement?.Invoke(attempt.Placement)==true;
+            Emit("ad_flow",Parameters.Of("ad_attempt_id",StableId(attempt.Id),"placement",attempt.Placement,"phase",phase,"provider",usesAdMob?"admob":"unconfigured","outcome",outcome,"reward_kind",attempt.Placement,"reward_value",rewarded?(attempt.Placement=="daily.crystals"?GameNumber.FromInt64(10):attempt.Reward?.Exp.Add(attempt.Reward.Exp)??GameNumber.Zero):GameNumber.Zero,"error_code","none","simulated",environment!="prod"));
         }
         void Rewards(TelemetryFrame before,TelemetryFrame after,string operation,GameCommand command,bool dailyAdGranted=false)
         {

@@ -82,7 +82,7 @@ namespace IBM.Presentation
         }
         public AdvertisementRuntime Advertisements {get;private set;}
         AdMobAdvertisementProvider adMob;
-        static bool IsAdMobTestPlacement(string placement)
+        static bool IsAdMobPlacement(string placement)
         {
 #if UNITY_ANDROID && !UNITY_EDITOR
             return AdMobAdvertisementProvider.PublishedUnitFor(placement) != null;
