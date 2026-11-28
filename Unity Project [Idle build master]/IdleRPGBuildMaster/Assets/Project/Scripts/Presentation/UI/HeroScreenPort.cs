@@ -17,7 +17,11 @@ namespace IBM.Presentation.UI
     public interface IContextualPowerChoicePort{CommandResult Choose(string contextId,string id);}
     public interface IPowersBrowserScreenPort{PowersBrowserScreenData ReadPowersBrowser();}
     public interface ISkinContentPort{System.Collections.Generic.IReadOnlyList<SkinContentView> ReadSkinContent();SkinOwnershipView ReadSkins();}
-    public interface ISeasonContentPort{System.Collections.Generic.IReadOnlyList<SeasonContentView> ReadSeasonContent();}
+    public interface ISeasonContentPort
+    {
+        System.Collections.Generic.IReadOnlyList<SeasonContentView> ReadSeasonContent();
+        DateTime? ConfirmedSeasonUtc { get; }
+    }
     internal interface IHeroHudPort { HeroScreenData ReadHud(int mode); }
     internal sealed class HeroScreenPort : IBundleStorePort,IHardResetPort,IDeveloperGiftPort,IEquipmentInspectionPort,IUiAnalyticsPort, IResetAnalyticsPort, IAutoSellSettingsPort, IHeroHudPort, INoAdsStorePort,ICarryScreenPort,IRewardsScreenPort,IRewardsProgressPort,IDailyRewardCountdownPort,IHeroScreenPort,IHeroRevivePort,ICombatBoostPort, IEquipmentScreenPort,IEquipmentPreviewPort,ICollectionsScreenPort,ICombatFeedbackPort,IEquipmentDecisionPort,IContextualPowerChoicePort,IPowersBrowserScreenPort,ISkinContentPort,ISeasonContentPort,IResetScreenPort,IResetUpgradeRefundPort,IResetPreparationScreenPort,IResetRunOptionsPort,IWorldScreenPort,IDeferredPurchasePort,IStatBatchPurchasePort,IAdPrivacyOptionsPort
     {
@@ -88,6 +92,7 @@ namespace IBM.Presentation.UI
         public HeroScreenData Read(int mode)=>root.Session.ReadHeroScreen(root.Balance,mode);
         public PowersBrowserScreenData ReadPowersBrowser()=>root.Session.ReadPowersBrowser();
         public System.Collections.Generic.IReadOnlyList<SkinContentView> ReadSkinContent()=>root.Session.ReadSkinContent();
+        public DateTime? ConfirmedSeasonUtc => root.Rewards?.ConfirmedUtcNow;
         public SkinOwnershipView ReadSkins()=>root.Session.ReadSkins();
         public System.Collections.Generic.IReadOnlyList<SeasonContentView> ReadSeasonContent()=>root.Session.ReadSeasonContent();
         public ResetScreenSnapshot ReadResetScreen()=>root.Session.ReadResetScreen();

@@ -192,7 +192,7 @@ namespace IBM.Presentation.UI
                 catch(UnauthorizedAccessException){problem="reset.flow.save.failure";signature=null;Render();}
             }
         }
-        public void OnCancel(BaseEventData data){if(InformationPopup.BlocksCancel||lastCancelFrame==Time.frameCount)return;lastCancelFrame=Time.frameCount;Back();}
+        public void OnCancel(BaseEventData data){if(InformationPopup.BlocksCancel||SeasonEventWindow.BlocksCancel||lastCancelFrame==Time.frameCount)return;lastCancelFrame=Time.frameCount;Back();}
         void OnEnable(){GameLocalization.Changed-=LanguageChanged;GameLocalization.Changed+=LanguageChanged;signature=null;Render();}
         void OnDisable(){GameLocalization.Changed-=LanguageChanged;port?.SetResetConfirmationPaused(false);if(Phase==ResetFlowPhase.Confirmation){Phase=ResetFlowPhase.Preparation;signature=null;}}
         void OnDestroy()=>port?.SetResetConfirmationPaused(false);
@@ -206,7 +206,7 @@ namespace IBM.Presentation.UI
         public void Render()
         {
             Wire();if(catalog==null||Data==null)return;RenderCarryControls();
-            string key=Data.ContextId+":"+Phase+":"+Result?.Receipt.OperationId+":"+GameLocalization.Language+":"+string.Join(",",selected.OrderBy(x=>x,StringComparer.Ordinal))+":"+busy+":"+problem;
+            string key=Data.ContextId+":"+Phase+":"+Result?.Receipt.OperationId+":"+GameLocalization.Language+":"+string.Join(",",selected.OrderBy(x=>x,StringComparer.Ordinal))+":"+busy+":"+problem+":"+NextRulesetId+":"+NextRulesetRevision;
             if(key==signature)return;signature=key;
             title.text=T(Phase==ResetFlowPhase.Result?"reset.flow.result.title":"reset.flow.prepare.title");
             int free=Math.Max(0,Data.Capacity-selected.Count);
@@ -215,6 +215,8 @@ namespace IBM.Presentation.UI
             if(resultRoot!=null)resultRoot.gameObject.SetActive(showingResult);
             summary.text=F("r06.reward",UiNumber.Format(Data.Reward));
             if(preparing&&Data.Reward.IsZero)summary.text+="\n"+T("r06.zero.reward");
+            if (preparing && NextRulesetId != RunRulesetDefinition.StandardId)
+                summary.text += "\n" + T("season.window.destination");
             powersHeading.text=F("r06.transfer",selected.Count,Data.Capacity);powersHeading.gameObject.SetActive(preparing);
             if(selectionHint!=null){selectionHint.text=T(Data.Capacity==0?"r06.zero.capacity":Data.Powers.Count==0?"r06.no.powers":free>0?"r06.free":"r06.full");selectionHint.gameObject.SetActive(preparing);}
             if(unlockRewardRoot!=null)unlockRewardRoot.gameObject.SetActive(preparing&&Data.UnlocksIronConstitution||showingResult&&Result.Receipt.IronConstitutionUnlocked);

@@ -81,6 +81,15 @@ namespace IBM.Presentation.UI
             if(changed)Changed?.Invoke();
         }
 
+#if UNITY_EDITOR
+        public static void SetPreviewLanguage(string value)
+        {
+            language = Normalize(value);
+            LocalizationFontFallback.Ensure(language);
+            Changed?.Invoke();
+        }
+#endif
+
         public static Dictionary<string, string> ReadTable(string code)
         {
             var asset = Resources.Load<TextAsset>("Localization/" + code);

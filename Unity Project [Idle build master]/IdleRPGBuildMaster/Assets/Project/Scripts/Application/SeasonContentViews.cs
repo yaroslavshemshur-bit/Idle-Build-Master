@@ -26,15 +26,23 @@ namespace IBM.Application
         public IReadOnlyList<SeasonRewardDefinition> Rewards { get; }
         public IReadOnlyDictionary<string,SeasonRewardOutcome> ProcessedRewards { get; }
         public bool CurrentRun { get; }
+        public int CurrentStage { get; }
+        public DateTime? OpensUtc { get; }
+        public DateTime? ClosesUtc { get; }
         internal SeasonContentView(RunRulesetDefinition rules,RunOptionView entry,SeasonRewardCatalog rewards,
-            SeasonProgressState progress,bool current)
+            SeasonProgressState progress,RunState run)
         {
             Entry=entry;RulesetHash=rules.MechanicalHash;RouteStageIds=rules.RouteStageIds;
             Rewards=rewards.Rewards;HighestOnlineDepth=progress?.HighestOnlineDepth??0;
             ProcessedRewards=progress==null
                 ?new Dictionary<string,SeasonRewardOutcome>()
                 :new Dictionary<string,SeasonRewardOutcome>(progress.ProcessedRewards);
-            CurrentRun=current;
+            OpensUtc = rules.EntryOpensUtc;
+            ClosesUtc = rules.EntryClosesUtc;
+            CurrentRun = run.SeasonId == entry.SeasonId;
+            if (CurrentRun)
+                for (int i = 0; i < RouteStageIds.Count; i++)
+                    if (RouteStageIds[i] == run.SelectedStageId) { CurrentStage = i + 1; break; }
         }
     }
 
@@ -56,7 +64,7 @@ namespace IBM.Application
                 if(!_seasonRewards.TryGetValue(option.SeasonId,out var rewards))continue;
                 _state.Account.Seasons.TryGetValue(option.SeasonId,out var progress);
                 result.Add(new SeasonContentView(rules,option,rewards,progress,
-                    _state.Run.SeasonId==option.SeasonId));
+                    _state.Run));
             }
             return result.AsReadOnly();
         }

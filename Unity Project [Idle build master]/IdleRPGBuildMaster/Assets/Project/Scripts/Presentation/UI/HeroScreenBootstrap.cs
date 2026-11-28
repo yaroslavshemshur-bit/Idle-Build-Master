@@ -21,7 +21,10 @@ namespace IBM.Presentation.UI
                 foreach(var button in view.GetComponentsInChildren<UnityEngine.UI.Button>(true))button.interactable=false;
                 return;
             }
-            presenter.Bind(new HeroScreenPort(gameRoot));
+            var port = new HeroScreenPort(gameRoot);
+            presenter.Bind(port);
+            if (presenter.view.reset && presenter.view.resetFlow)
+                gameObject.AddComponent<SeasonEventPresenter>().Initialize(presenter, port);
             gameObject.AddComponent<GameplayViewPersistence>().Initialize(presenter,gameRoot);
             presenter.BindTutorial(gameRoot);
         }
