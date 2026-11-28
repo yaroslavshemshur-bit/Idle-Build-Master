@@ -115,6 +115,7 @@ namespace IBM.Presentation.UI
         public static string Text(string key, string fallback = null)
         {
             if (key == null) return fallback ?? "";
+            key = HeroScreenCatalog.PresentationId(key);
             if (GetTable(Language).TryGetValue(key, out var text)) return text;
             if (Language != "en" && GetTable("en").TryGetValue(key, out text)) return text;
             return fallback ?? key;

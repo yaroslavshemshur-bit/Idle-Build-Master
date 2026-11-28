@@ -17,7 +17,7 @@ namespace IBM.Presentation.UI
         public string eventId, localizationPrefix;
         public SeasonEventWindow window;
         public Button entry;
-        public Sprite crystals, fallbackReward;
+        public Sprite crystals, fallbackReward, hudEntryIcon;
         public RewardArt[] rewardArt = Array.Empty<RewardArt>();
     }
 }

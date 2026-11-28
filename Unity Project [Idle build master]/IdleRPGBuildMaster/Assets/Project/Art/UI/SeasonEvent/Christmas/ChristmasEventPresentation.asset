@@ -18,4 +18,9 @@ MonoBehaviour:
   entry: {fileID: 3242037282026270303, guid: 922cb268cca3a9f43b5ceb06c2302bd1, type: 3}
   crystals: {fileID: 21300000, guid: a1fb3521b2d94703bfbe9740762320c8, type: 3}
   fallbackReward: {fileID: 21300000, guid: 7403cb5e9b071a044bb448cbeb86af9c, type: 3}
-  rewardArt: []
+  hudEntryIcon: {fileID: 21300000, guid: c909ccd14df2e192b842b002f423f6a8, type: 3}
+  rewardArt:
+  - contentId: skin.snowman
+    icon: {fileID: 21300000, guid: 398b2f962cf589cc531fd36c8aeada6c, type: 3}
+  - contentId: skin.christmas_defender
+    icon: {fileID: 21300000, guid: f98b3cbbf1b2188945d96c36b3833d92, type: 3}

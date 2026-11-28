@@ -117,8 +117,7 @@ namespace IBM.Presentation.UI
             RunOptions=(port as IResetRunOptionsPort)?.ReadRunOptions()??Array.Empty<RunOptionView>();
             if(newRun||firstRead||!destinationTouched||string.IsNullOrEmpty(NextRulesetId))
             {
-                var preferred=RunOptions.FirstOrDefault(x=>x.SeasonId!=null&&x.Available&&x.SeasonId==fresh.SeasonId);
-                var fallback=preferred??RunOptions.FirstOrDefault(x=>x.RulesetId==RunRulesetDefinition.StandardId&&x.Available);
+                var fallback=RunOptions.FirstOrDefault(x=>x.RulesetId==RunRulesetDefinition.StandardId&&x.Available);
                 NextRulesetId=fallback?.RulesetId??RunRulesetDefinition.StandardId;
                 NextRulesetRevision=fallback?.Revision??"1";
             }

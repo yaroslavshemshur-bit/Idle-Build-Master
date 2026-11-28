@@ -81,14 +81,14 @@ namespace IBM.Presentation.UI
             stage.text = data.Stage > 0
                 ? string.Format(T("stage"), data.Stage, data.StageCount)
                 : string.Format(T("route"), data.StageCount);
-            countdownTitle.text = data.Remaining.HasValue ? T("ends") : "";
+            countdownTitle.text = data.Remaining.HasValue ? T(data.Status == "upcoming" ? "opens" : "ends") : "";
             var countdownRect = countdown.rectTransform;
             countdownRect.anchorMin = new Vector2(data.Remaining.HasValue ? .659f : .227f, countdownRect.anchorMin.y);
             countdown.text = data.Remaining.HasValue ? FormatTime(data.Remaining.Value) : T(data.Status == "closedActive" ? "closed" : data.Status);
             progressTitle.text = T("progress");
             progressValue.text = $"{data.Depth} / {data.Goal}";
-            startText.text = T("start");
-            footer.text = T(data.Status == "open" ? "hint" : data.Status);
+            startText.text = hasStartAction ? T("start") : T(data.Status == "closedActive" ? "closed" : data.Status);
+            footer.text = T(data.Status == "open" ? (hasStartAction ? "hint" : "entryInfo") : data.Status);
             otherSeasonText.text = T("switch");
             startButton.interactable = hasStartAction && data.Status == "open";
             Fill(progressFill.rectTransform, data.Goal > 0 ? (float)data.Depth / data.Goal : 0);

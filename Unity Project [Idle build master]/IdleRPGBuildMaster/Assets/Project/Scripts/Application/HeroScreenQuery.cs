@@ -7,6 +7,7 @@ namespace IBM.Application
     public sealed class HeroScreenData
     {
         public string RunId { get; internal set; }
+        public string EquippedSkinId { get; internal set; }
         public string EncounterId { get; internal set; }
         public object EncounterToken { get; internal set; }
         public bool EncounterActive { get; internal set; }
@@ -213,7 +214,7 @@ namespace IBM.Application
             }
             var candidates=new List<PowerDescriptionData>();foreach(var id in offers)candidates.Add(ReadPowerDescription(id));
             int offerPoint=ResolveMilestone(run.ActivePowerOfferMilestoneId)?.Point??0;
-            return new HeroScreenData { RunId=run.RunId, EncounterId=combat.EncounterId.Value, EncounterToken=combat.InspectionIdentity, EncounterActive=combat.Active, PowerOfferContext=PowerChoiceIdentity.For(run),
+            return new HeroScreenData { RunId=run.RunId, EquippedSkinId=_state.Account.Skins.Equipped.Value, EncounterId=combat.EncounterId.Value, EncounterToken=combat.InspectionIdentity, EncounterActive=combat.Active, PowerOfferContext=PowerChoiceIdentity.For(run),
                 PowerOfferMilestoneId=run.ActivePowerOfferMilestoneId.Value,PowerOfferPoint=offerPoint,PowerCandidates=candidates.AsReadOnly(),
                 Appearance=0, Revision=_state.Revision, LocationId=stage.LocationId.Value,
                 Stage=EndlessContent.IsStage(stage.Id)?_state.Run.EndlessLevel:index+1, StageCount=location.ProgressStageCount, Clears=clears, Required=required,

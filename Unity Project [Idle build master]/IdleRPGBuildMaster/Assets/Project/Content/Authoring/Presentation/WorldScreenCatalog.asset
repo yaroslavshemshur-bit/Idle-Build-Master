@@ -14,6 +14,66 @@ MonoBehaviour:
   m_EditorClassIdentifier: IBM.Presentation::IBM.Presentation.UI.WorldScreenCatalog
   shared: {fileID: 11400000, guid: df7714eb70b08054a895366ee7663388, type: 2}
   art:
+  - id: portrait.event.winter.actor.bound_frost_spirit
+    sprite: {fileID: 21300000, guid: 86cd3c0cca8682a4cfd027c6d64cdf2b, type: 3}
+    visiblePixels: {x: 0, y: 0, width: 0, height: 0}
+  - id: portrait.event.winter.actor.chainbreaker_imp
+    sprite: {fileID: 21300000, guid: 04e320d8031c0d8581b5f9a52f1390a6, type: 3}
+    visiblePixels: {x: 0, y: 0, width: 0, height: 0}
+  - id: portrait.event.winter.actor.forged_swordling
+    sprite: {fileID: 21300000, guid: 4b39c67caf3016495367d0d38b82cfb8, type: 3}
+    visiblePixels: {x: 0, y: 0, width: 0, height: 0}
+  - id: portrait.event.winter.actor.gift_mimic
+    sprite: {fileID: 21300000, guid: 87683894c7d2bd0a0da7ce0cca31d370, type: 3}
+    visiblePixels: {x: 0, y: 0, width: 0, height: 0}
+  - id: portrait.event.winter.actor.gingerbread
+    sprite: {fileID: 21300000, guid: a8f3acf432efd6d6c6131c27dbd3362b, type: 3}
+    visiblePixels: {x: 0, y: 0, width: 0, height: 0}
+  - id: portrait.event.winter.actor.goblin
+    sprite: {fileID: 21300000, guid: 06fbd385ecac94991e93292b9ed1a82d, type: 3}
+    visiblePixels: {x: 0, y: 0, width: 0, height: 0}
+  - id: portrait.event.winter.actor.hare
+    sprite: {fileID: 21300000, guid: de97e5f485420735f0130b515289eab0, type: 3}
+    visiblePixels: {x: 0, y: 0, width: 0, height: 0}
+  - id: portrait.event.winter.actor.ice_golem
+    sprite: {fileID: 21300000, guid: 9358ab2b8e5cabc3c5cd686bbaf37648, type: 3}
+    visiblePixels: {x: 0, y: 0, width: 0, height: 0}
+  - id: portrait.event.winter.actor.royal_star_sentinel
+    sprite: {fileID: 21300000, guid: b10f3281487c0c7da3dd028ffd6f7c04, type: 3}
+    visiblePixels: {x: 0, y: 0, width: 0, height: 0}
+  - id: portrait.event.winter.actor.snow_guard
+    sprite: {fileID: 21300000, guid: 9461a1a21d952465f02cfe3cc85cbc4b, type: 3}
+    visiblePixels: {x: 0, y: 0, width: 0, height: 0}
+  - id: portrait.event.winter.actor.tree
+    sprite: {fileID: 21300000, guid: 5a0162b93e1afe06a622b7c21ef9dd2d, type: 3}
+    visiblePixels: {x: 0, y: 0, width: 0, height: 0}
+  - id: portrait.event.winter.actor.trial_warden
+    sprite: {fileID: 21300000, guid: f970b6d0ce47e40a31d4e969cc04f0a3, type: 3}
+    visiblePixels: {x: 0, y: 0, width: 0, height: 0}
+  - id: portrait.event.winter.actor.boss_01
+    sprite: {fileID: 21300000, guid: 6a011dce9599b9b11013b90f1f06018f, type: 3}
+    visiblePixels: {x: 0, y: 0, width: 0, height: 0}
+  - id: portrait.event.winter.actor.boss_02
+    sprite: {fileID: 21300000, guid: 89c3e073cd4e0a38a0e8d4baac044f96, type: 3}
+    visiblePixels: {x: 0, y: 0, width: 0, height: 0}
+  - id: portrait.event.winter.actor.boss_03
+    sprite: {fileID: 21300000, guid: c2c891615a99abd3afd323cd0f539dba, type: 3}
+    visiblePixels: {x: 0, y: 0, width: 0, height: 0}
+  - id: portrait.event.winter.actor.boss_04
+    sprite: {fileID: 21300000, guid: 1aa4a049dbd56c2ad1c25680f017b2d8, type: 3}
+    visiblePixels: {x: 0, y: 0, width: 0, height: 0}
+  - id: portrait.event.winter.actor.boss_05
+    sprite: {fileID: 21300000, guid: 236bbba2608724cd6c305b0bec4cdd98, type: 3}
+    visiblePixels: {x: 0, y: 0, width: 0, height: 0}
+  - id: portrait.event.winter.actor.boss_06
+    sprite: {fileID: 21300000, guid: 7b5a9e02b9c85591949305f9c62a4d7e, type: 3}
+    visiblePixels: {x: 0, y: 0, width: 0, height: 0}
+  - id: portrait.event.winter.actor.boss_07
+    sprite: {fileID: 21300000, guid: da86e33defbefcd1e4f4cb87f15b37c2, type: 3}
+    visiblePixels: {x: 0, y: 0, width: 0, height: 0}
+  - id: portrait.event.winter.actor.boss_08
+    sprite: {fileID: 21300000, guid: f9ad89b22851126abe56c7f44ada09a3, type: 3}
+    visiblePixels: {x: 0, y: 0, width: 0, height: 0}
   - id: button_gold
     sprite: {fileID: 21300000, guid: a71a4f5dedddb93448cf4ae193929f97, type: 3}
     visiblePixels:

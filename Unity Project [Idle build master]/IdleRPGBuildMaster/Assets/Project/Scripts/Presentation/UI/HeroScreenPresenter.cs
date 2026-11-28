@@ -275,6 +275,10 @@ namespace IBM.Presentation.UI
             }
         }
         private IEnumerable<string> Names(IReadOnlyList<string> ids) { foreach(var id in ids)yield return catalog.Text(id); }
+        Sprite standardLocationPlaque;
+        internal bool SeasonEntryVisible => !WorldOpen && !settingsOpen && !InputBusy() && !view.dialog.activeSelf &&
+            view.powerChoice?.gameObject.activeSelf != true;
+
         private bool InputBusy()
         {
             return view.resetFlow?.BlocksInput==true;
@@ -528,7 +532,13 @@ namespace IBM.Presentation.UI
             if(!resetWasActive&&view.resetFlow?.Phase==ResetFlowPhase.Result&&model.PowerOffer.Count==0)ShowPanel(GameplayPanel.Reset);
             UpdateTutorial();
             view.location.text=catalog.Text(model.LocationId);
-            view.stage.text=CombatHeaderView.StageLabel(catalog.Text("stage"),model.LocationId,model.Stage);
+            view.stage.text = CombatHeaderView.StageLabel(catalog.Text("stage"), model.LocationId, model.Stage);
+            if (view.locationButton != null && view.locationButton.image != null)
+            {
+                if (standardLocationPlaque == null) standardLocationPlaque = view.locationButton.image.sprite;
+                var seasonalPlaque = catalog.Sprite("stage-sign." + model.LocationId);
+                view.locationButton.image.sprite = seasonalPlaque ?? standardLocationPlaque;
+            }
             view.battles.text=model.Clears+" / "+model.Required+" "+catalog.Text("battles");
             if(model.IsBoss){view.battles.text=catalog.Text("boss."+model.BossPhase)+" "+(model.BossPhase=="fortify"?model.BossBreak+" / "+model.BossBreakRequired:model.BossSeconds.ToString("0.#",UiNumber.Culture(GameLocalization.Language))+catalog.Text("seconds.short"));}
             view.exp.text=catalog.Text("exp")+" "+UiNumber.Format(model.Exp);view.panelExp.text=UiNumber.Format(model.Exp);
@@ -667,7 +677,9 @@ namespace IBM.Presentation.UI
                 if(data.Life!=ActorLifeState.Alive)ResetMotion(a);
                 a.visual.gameObject.SetActive(data.Life!=ActorLifeState.Dead);a.hud.gameObject.SetActive(data.Life!=ActorLifeState.Dead);
                 string icon=data.Hero?"hero":catalog.Sprite(data.DefinitionId)!=null?data.DefinitionId:"goblin";
-                a.visual.body.sprite=catalog.Sprite(icon);
+                a.visual.body.sprite = data.Hero && !string.IsNullOrEmpty(model.EquippedSkinId)
+                    ? catalog.Sprite(model.EquippedSkinId) ?? catalog.Sprite(icon)
+                    : catalog.Sprite(icon);
                 a.hud.title.text=data.Hero?catalog.Text("hero"):catalog.Text(data.DefinitionId);
                 if(a.hud.title.text==data.DefinitionId)a.hud.title.text=catalog.Text("goblin");
                 if(data.EndlessBoss)a.hud.title.text=catalog.Text("boss")+" · "+a.hud.title.text;

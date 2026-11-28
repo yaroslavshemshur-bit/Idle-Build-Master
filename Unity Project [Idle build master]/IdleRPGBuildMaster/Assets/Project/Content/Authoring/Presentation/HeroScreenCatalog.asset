@@ -57,6 +57,108 @@ MonoBehaviour:
       m_RotationOrder: 4
   m_EditorClassIdentifier: IBM.Presentation::IBM.Presentation.UI.HeroScreenCatalog
   entries:
+  - id: stage-sign.event.winter.location-01
+    text:
+    sprite: {fileID: 21300000, guid: bfbcceb0b4d3418c8aa1b58640c1daa0, type: 3}
+  - id: stage-sign.event.winter.location-02
+    text:
+    sprite: {fileID: 21300000, guid: bfbcceb0b4d3418c8aa1b58640c1daa0, type: 3}
+  - id: stage-sign.event.winter.location-03
+    text:
+    sprite: {fileID: 21300000, guid: bfbcceb0b4d3418c8aa1b58640c1daa0, type: 3}
+  - id: stage-sign.event.winter.location-04
+    text:
+    sprite: {fileID: 21300000, guid: bfbcceb0b4d3418c8aa1b58640c1daa0, type: 3}
+  - id: stage-sign.event.winter.location-05
+    text:
+    sprite: {fileID: 21300000, guid: bfbcceb0b4d3418c8aa1b58640c1daa0, type: 3}
+  - id: stage-sign.event.winter.location-06
+    text:
+    sprite: {fileID: 21300000, guid: bfbcceb0b4d3418c8aa1b58640c1daa0, type: 3}
+  - id: stage-sign.event.winter.location-07
+    text:
+    sprite: {fileID: 21300000, guid: bfbcceb0b4d3418c8aa1b58640c1daa0, type: 3}
+  - id: stage-sign.event.winter.location-08
+    text:
+    sprite: {fileID: 21300000, guid: bfbcceb0b4d3418c8aa1b58640c1daa0, type: 3}
+  - id: event.winter.actor.bound_frost_spirit
+    text:
+    sprite: {fileID: 21300000, guid: b33435ac9999cbc622fd676d0e483e60, type: 3}
+  - id: event.winter.actor.chainbreaker_imp
+    text:
+    sprite: {fileID: 21300000, guid: bcb2dfb9fd6594b1114a5f39a118ce5a, type: 3}
+  - id: event.winter.actor.forged_swordling
+    text:
+    sprite: {fileID: 21300000, guid: 83f0b8c1077aa973c429d54c96c1d5da, type: 3}
+  - id: event.winter.actor.gift_mimic
+    text:
+    sprite: {fileID: 21300000, guid: d41b5025a45e99e620768545b2166a33, type: 3}
+  - id: event.winter.actor.gingerbread
+    text:
+    sprite: {fileID: 21300000, guid: 04a99d7a94e5dd1f4ba561256fac74ae, type: 3}
+  - id: event.winter.actor.goblin
+    text:
+    sprite: {fileID: 21300000, guid: a0c9cf07434c8aae37dc03c848279c42, type: 3}
+  - id: event.winter.actor.hare
+    text:
+    sprite: {fileID: 21300000, guid: 017b4add153785a7cb1b5eb061d497b1, type: 3}
+  - id: event.winter.actor.ice_golem
+    text:
+    sprite: {fileID: 21300000, guid: d504f0d0262f66287d6448eda62d15ae, type: 3}
+  - id: event.winter.actor.royal_star_sentinel
+    text:
+    sprite: {fileID: 21300000, guid: 28cf94089f656e7da34193f1f0aeff4b, type: 3}
+  - id: event.winter.actor.snow_guard
+    text:
+    sprite: {fileID: 21300000, guid: f067ddc96d80044cd9704813f447fc35, type: 3}
+  - id: event.winter.actor.tree
+    text:
+    sprite: {fileID: 21300000, guid: dd2e51325af5ee5cda77ba794b8ce9e9, type: 3}
+  - id: event.winter.actor.trial_warden
+    text:
+    sprite: {fileID: 21300000, guid: 270fea7940b893bad8a438c2d1b6b483, type: 3}
+  - id: event.winter.actor.boss_01
+    text:
+    sprite: {fileID: 21300000, guid: 9e2e0dcf5266f6f1e82f179a56bffd82, type: 3}
+  - id: event.winter.actor.boss_02
+    text:
+    sprite: {fileID: 21300000, guid: d7d2a5f9bf78ec3d93c12d6435b79340, type: 3}
+  - id: event.winter.actor.boss_03
+    text:
+    sprite: {fileID: 21300000, guid: 04df7b08bdfba462427c03d9e52681c6, type: 3}
+  - id: event.winter.actor.boss_04
+    text:
+    sprite: {fileID: 21300000, guid: f293e90d756cab2ef446bab9db39da18, type: 3}
+  - id: event.winter.actor.boss_05
+    text:
+    sprite: {fileID: 21300000, guid: 7e9870023d471f77bd71935bc4e43929, type: 3}
+  - id: event.winter.actor.boss_06
+    text:
+    sprite: {fileID: 21300000, guid: b8b2a5cc8e78a113fcddfdb108edefa9, type: 3}
+  - id: event.winter.actor.boss_07
+    text:
+    sprite: {fileID: 21300000, guid: be43060c5d049224ecd80a98abdd3a55, type: 3}
+  - id: event.winter.actor.boss_08
+    text:
+    sprite: {fileID: 21300000, guid: ea4b59aa3f941d882df9139a65da4181, type: 3}
+  - id: skin.battle_veteran
+    text:
+    sprite: {fileID: 21300000, guid: 7e6fe3d55ce4a02fd0ba698a0ad3a61b, type: 3}
+  - id: skin.royal_champion
+    text:
+    sprite: {fileID: 21300000, guid: 5a03a4605d43db9ad81c72712f2459ac, type: 3}
+  - id: skin.astral_champion
+    text:
+    sprite: {fileID: 21300000, guid: 7e8f4c9233fc22e57297025df1cf5127, type: 3}
+  - id: skin.snowman
+    text:
+    sprite: {fileID: 21300000, guid: 398b2f962cf589cc531fd36c8aeada6c, type: 3}
+  - id: skin.christmas_defender
+    text:
+    sprite: {fileID: 21300000, guid: f98b3cbbf1b2188945d96c36b3833d92, type: 3}
+  - id: skin.wardrobe
+    text:
+    sprite: {fileID: 21300000, guid: c638abe73fb0f0fe9eb754b95474463b, type: 3}
   - id: enemy.cast.weaken
     text: 
     sprite: {fileID: 21300000, guid: 3ee7b503d77149fd8008ffbab66b892c, type: 3}
@@ -9409,6 +9511,22 @@ MonoBehaviour:
     multiplier: 1.2
   font: {fileID: 11400000, guid: 98d7976772a696e47a08a60c610ba87a, type: 2}
   locationBackdrops:
+  - locationId: event.winter.location-01
+    sprite: {fileID: 21300000, guid: 18944db952ebdd54dac220607fe1e8a0, type: 3}
+  - locationId: event.winter.location-02
+    sprite: {fileID: 21300000, guid: 6d6ee26c2ca08f9681edd80f3f544e39, type: 3}
+  - locationId: event.winter.location-03
+    sprite: {fileID: 21300000, guid: 8adafead97be9c03f6ab80c7806fdee1, type: 3}
+  - locationId: event.winter.location-04
+    sprite: {fileID: 21300000, guid: 0fa2071ce1cd4f9c877a7ed325b78512, type: 3}
+  - locationId: event.winter.location-05
+    sprite: {fileID: 21300000, guid: b0c950bb742c6282487bc23749d0e98b, type: 3}
+  - locationId: event.winter.location-06
+    sprite: {fileID: 21300000, guid: f871c851f0752517fad2b68589b39edf, type: 3}
+  - locationId: event.winter.location-07
+    sprite: {fileID: 21300000, guid: 86e2710aabcd86d004e878b8aecae344, type: 3}
+  - locationId: event.winter.location-08
+    sprite: {fileID: 21300000, guid: 761c776791d4f7f303249a25a2a111b9, type: 3}
   - locationId: location-01
     sprite: {fileID: 21300000, guid: 3f6c23fee1c10214a809bf117f17cfa6, type: 3}
   - locationId: location-02

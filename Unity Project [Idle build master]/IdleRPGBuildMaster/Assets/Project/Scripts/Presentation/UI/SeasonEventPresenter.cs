@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using IBM.Application;
-using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -21,9 +20,8 @@ namespace IBM.Presentation.UI
         HeroScreenPresenter hero;
         ISeasonContentPort port;
         SeasonEventPresentationCatalog catalog;
-        Button shortcut, standardShortcut;
-        TMP_Text standardShortcutText;
-        TMP_Text shortcutText;
+        Button shortcut;
+        SafeAreaRoot safeArea;
         SeasonEventPresentation shortcutTheme;
         SeasonEventWindow window;
         SeasonEventPresentation windowTheme;
@@ -38,13 +36,12 @@ namespace IBM.Presentation.UI
             hero = presenter;
             port = source;
             catalog = Resources.Load<SeasonEventPresentationCatalog>("SeasonEventPresentations");
+            safeArea = hero.view.GetComponentInParent<SafeAreaRoot>() ?? hero.view.GetComponentInChildren<SafeAreaRoot>(true);
         }
 
         void Update()
         {
-            if (catalog == null || port == null) return;
-            RefreshStandardShortcut();
-            if (!hero.view.reset.gameObject.activeInHierarchy && !(window && window.isActiveAndEnabled)) return;
+            if (catalog == null || port == null || safeArea == null) return;
             if (Time.unscaledTime < nextRefresh) return;
             nextRefresh = Time.unscaledTime + 1;
             Refresh();
@@ -57,8 +54,8 @@ namespace IBM.Presentation.UI
             seasons.Clear();
             foreach (var season in content)
             {
-                bool inWindow = utc.HasValue && season.OpensUtc <= utc && utc < season.ClosesUtc;
-                if (!season.CurrentRun && !season.Entry.Available && !inWindow &&
+                bool upcomingOrOpen = !utc.HasValue || season.ClosesUtc > utc;
+                if (!season.CurrentRun && !upcomingOrOpen &&
                     !(window && window.isActiveAndEnabled && selectedId == season.Entry.SeasonId)) continue;
                 var theme = catalog.themes.FirstOrDefault(candidate => season.Entry.SeasonId.StartsWith(candidate.eventId + ".", StringComparison.Ordinal));
                 if (theme != null) seasons.Add(new Season { Content = season, Theme = theme });
@@ -74,32 +71,9 @@ namespace IBM.Presentation.UI
             window.otherSeason.gameObject.SetActive(seasons.Count > 1);
         }
 
-        void RefreshStandardShortcut()
-        {
-            var flow = hero.view.resetFlow;
-            bool seasonalDestination = flow.isActiveAndEnabled && flow.Phase == ResetFlowPhase.Preparation &&
-                flow.NextRulesetId != RunRulesetDefinition.StandardId;
-            if (seasonalDestination && standardShortcut == null)
-            {
-                var option = flow.RunOptions.FirstOrDefault(x => x.SeasonId == null && x.Available);
-                var theme = shortcutTheme ?? catalog.themes.FirstOrDefault();
-                if (option == null || theme == null) return;
-                standardShortcut = Instantiate(theme.entry, flow.heading);
-                standardShortcutText = standardShortcut.GetComponentInChildren<TMP_Text>();
-                standardShortcut.onClick.AddListener(() =>
-                {
-                    var standard = flow.RunOptions.FirstOrDefault(x => x.SeasonId == null && x.Available);
-                    if (standard != null) flow.SelectNextRuleset(standard.RulesetId, standard.Revision);
-                });
-            }
-            if (standardShortcut == null) return;
-            standardShortcut.gameObject.SetActive(seasonalDestination);
-            if (seasonalDestination) standardShortcutText.text = SeasonEventWindow.T("standard");
-        }
-
         void RefreshShortcut(Season season)
         {
-            if (season == null)
+            if (season?.Theme.hudEntryIcon == null)
             {
                 if (shortcut != null) shortcut.gameObject.SetActive(false);
                 return;
@@ -108,16 +82,25 @@ namespace IBM.Presentation.UI
             {
                 if (shortcut != null) Destroy(shortcut.gameObject);
                 shortcutTheme = season.Theme;
-                shortcut = Instantiate(season.Theme.entry, hero.view.reset.heading);
-                shortcutText = shortcut.GetComponentInChildren<TMP_Text>();
+                var entry = new GameObject("Season Event Bells", typeof(RectTransform), typeof(Image), typeof(Button));
+                var rect = (RectTransform)entry.transform;
+                rect.SetParent(hero.view.transform, false);
+                rect.anchorMin = new Vector2(.027f, .925f);
+                rect.anchorMax = new Vector2(.168f, .976f);
+                rect.offsetMin = rect.offsetMax = Vector2.zero;
+                var icon = entry.GetComponent<Image>();
+                icon.sprite = season.Theme.hudEntryIcon;
+                icon.preserveAspect = true;
+                shortcut = entry.GetComponent<Button>();
+                shortcut.targetGraphic = icon;
                 shortcut.onClick.AddListener(OpenDefault);
             }
-            shortcutText.text = SeasonEventWindow.T("entry");
-            shortcut.gameObject.SetActive(true);
+            shortcut.gameObject.SetActive(hero.SeasonEntryVisible);
         }
 
         void OpenDefault()
         {
+            if (!hero.SeasonEntryVisible) return;
             Refresh();
             var season = seasons.FirstOrDefault(x => x.Content.Entry.Available) ??
                 seasons.FirstOrDefault(x => x.Content.CurrentRun) ?? seasons.FirstOrDefault();
@@ -129,10 +112,8 @@ namespace IBM.Presentation.UI
             if (windowTheme != season.Theme)
             {
                 if (window != null) Destroy(window.gameObject);
-                var safe = hero.view.GetComponentInChildren<SafeAreaRoot>(true);
-                if (safe == null) safe = hero.view.GetComponentInParent<SafeAreaRoot>();
-                if (safe == null) return;
-                window = Instantiate(season.Theme.window, safe.transform);
+                if (safeArea == null) return;
+                window = Instantiate(season.Theme.window, safeArea.transform);
                 windowTheme = season.Theme;
             }
             selectedId = season.Content.Entry.SeasonId;
@@ -140,7 +121,7 @@ namespace IBM.Presentation.UI
             UpdateData(season, port.ConfirmedSeasonUtc);
             window.transform.SetAsLastSibling();
             EventSystem.current?.SetSelectedGameObject(null);
-            window.Open(data, Prepare, Switch);
+            window.Open(data, null, Switch);
             window.otherSeason.gameObject.SetActive(seasons.Count > 1);
         }
 
@@ -149,15 +130,6 @@ namespace IBM.Presentation.UI
             Refresh();
             int index = seasons.FindIndex(x => x.Content.Entry.SeasonId == selectedId);
             if (seasons.Count > 1) Open(seasons[(index + 1) % seasons.Count]);
-        }
-
-        void Prepare()
-        {
-            Refresh();
-            var entry = seasons.FirstOrDefault(x => x.Content.Entry.SeasonId == selectedId)?.Content.Entry;
-            var flow = hero.view.resetFlow;
-            if (entry?.Available != true || flow == null || !flow.OpenPreparation()) return;
-            if (flow.SelectNextRuleset(entry.RulesetId, entry.Revision)) window.Close();
         }
 
         void UpdateData(Season selected, DateTime? utc)
@@ -175,9 +147,9 @@ namespace IBM.Presentation.UI
                     Title = GameLocalization.Text(theme.localizationPrefix + "title"),
                     Subtitle = GameLocalization.Text(theme.localizationPrefix + "subtitle"),
                     Description = GameLocalization.Text(theme.localizationPrefix + "description"),
-                    StageCount = season.RouteStageIds.Count,
+                    StageCount = season.LocationCount,
                     Depth = season.HighestOnlineDepth,
-                    Goal = season.Rewards.Count == 0 ? 0 : season.Rewards.Max(x => x.RequiredDepth),
+                    Goal = season.GoalDepth,
                     Milestones = season.Rewards.GroupBy(x => new { x.MilestoneId, x.RequiredDepth })
                         .OrderBy(x => x.Key.RequiredDepth).Select(group =>
                         {
@@ -193,14 +165,13 @@ namespace IBM.Presentation.UI
             }
             data.Stage = season.CurrentStage;
             data.SeasonYear = seasons.Count > 1 ? season.OpensUtc?.Year : null;
-            data.Status = season.Entry.Available ? "open" : season.Entry.Reason switch
-            {
-                "FirstResetRequired" => "first",
-                "ConfirmedTimeUnavailable" => "timeUnavailable",
-                _ => season.CurrentRun ? "closedActive" : "closed"
-            };
-            var until = season.ClosesUtc - utc;
-            data.Remaining = until > TimeSpan.Zero && season.OpensUtc <= utc ? until : null;
+            bool opensLater = utc.HasValue && season.OpensUtc > utc;
+            bool closed = utc.HasValue && season.ClosesUtc <= utc;
+            data.Status = !utc.HasValue ? "timeUnavailable" : opensLater ? "upcoming" : closed
+                ? (season.CurrentRun ? "closedActive" : "closed")
+                : season.Entry.Available ? "open" : season.Entry.Reason == "FirstResetRequired" ? "first" : "closed";
+            data.Remaining = !utc.HasValue || closed ? null :
+                opensLater ? season.OpensUtc - utc : season.ClosesUtc - utc;
         }
 
         static SeasonRewardCardData Card(SeasonEventPresentation theme, SeasonContentView season, SeasonRewardDefinition reward)
