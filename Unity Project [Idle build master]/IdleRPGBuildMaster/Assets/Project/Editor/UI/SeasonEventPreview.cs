@@ -258,7 +258,7 @@ namespace IBM.Editor.UI
             {
                 "×100", russian ? "Снеговик" : "Snowman\nHero Skin",
                 string.Format(SeasonEventWindow.T("crystals"), 300),
-                russian ? "Новая сила:\nМетель" : "New Power:\nBlizzard",
+                SeasonEventWindow.PowerRewardLabel(russian ? "Метель" : "Blizzard"),
                 russian ? "Костюм Санты" : "Santa\nHero Skin",
                 "×350", "×500", "×750"
             };
@@ -266,7 +266,7 @@ namespace IBM.Editor.UI
             {
                 theme.crystals,
                 AssetDatabase.LoadAssetAtPath<Sprite>(PreviewArt + "Snowman.png") ?? theme.fallbackReward,
-                theme.crystals, theme.fallbackReward,
+                theme.crystals, AssetDatabase.LoadAssetAtPath<Sprite>(PreviewArt + "Blizzard.png") ?? theme.fallbackReward,
                 AssetDatabase.LoadAssetAtPath<Sprite>(PreviewArt + "Santa.png") ?? theme.fallbackReward,
                 theme.crystals, theme.crystals, theme.crystals
             };
@@ -377,20 +377,23 @@ namespace IBM.Editor.UI
             var root = Rect("ChristmasEventWindow", null, 0, 0, 1, 1);
             var window = root.gameObject.AddComponent<SeasonEventWindow>();
             var shade = Graphic("Backdrop", root, 0, 0, 1, 1);
-            shade.color = new Color(0, 0, 0, .65f);
+            shade.color = new Color(0, 0, 0, .74f);
             shade.raycastTarget = true;
             shade.gameObject.AddComponent<CanvasDimmer>();
             var frame = Panel("Frame", root, "Core05", .018f, .171f, .982f, .908f, 1);
             var body = frame.rectTransform;
-            var story = Rect("Story Crop", body, .014f, .023f, .986f, .399f);
+            Graphic("Story Sky", body, .014f, .011f, .986f, .063f, Sprite("StorySky"));
+            var story = Rect("Story Crop", body, .014f, .061f, .986f, .399f);
             story.gameObject.AddComponent<RectMask2D>();
             Cover("Story Banner", story, "Core02");
             var decoration = Rect("Footer Crop", body, .014f, .813f, .986f, .989f);
             decoration.gameObject.AddComponent<RectMask2D>();
             Cover("Footer Decoration", decoration, "Core04");
-            Picture("Header Artwork", body, "Core01", .086f, -.094f, .894f, .068f);
-            window.title = Label("Title", body, .218f, -0.016f, .766f, .032f, 72, Color.white, true);
-            window.subtitle = Label("Subtitle", body, .245f, .025f, .74f, .057f, 45, Cream, true);
+            Picture("Header Artwork", body, "Core01", .071f, -.067f, .913f, .095f);
+            window.title = Label("Title", body, .212f, .013f, .772f, .060f, 72, Color.white, true);
+            window.subtitle = Label("Subtitle", body, .245f, .055f, .740f, .084f, 45, Cream, true);
+            Picture("Subtitle Sparkle Left", body, "Sparkle", .282f, .056f, .312f, .083f);
+            Picture("Subtitle Sparkle Right", body, "Sparkle", .675f, .056f, .705f, .083f);
             var close = Graphic("Close", body, .889f, .014f, .975f, .066f,
                 AssetDatabase.LoadAssetAtPath<Sprite>(Settings + "settings_close_red_base.png"));
             AddAspect(close, AspectRatioFitter.AspectMode.FitInParent);
@@ -423,8 +426,8 @@ namespace IBM.Editor.UI
             window.progressTitle.alignment = TextAlignmentOptions.MidlineLeft;
             window.progressValue = Label("Progress Value", progress, .627f, .054f, .956f, .46f, 40, Color.white, true, true);
             window.progressValue.alignment = TextAlignmentOptions.MidlineRight;
-            var progressTrack = Panel("Progress Track", progress, "B01", .151f, .53f, .968f, .868f, 2f).rectTransform;
-            window.progressFill = Panel("Fill", progressTrack, "B02", 0, 0, 1, 1, 2f);
+            var progressTrack = Panel("Progress Track", progress, "B01", .151f, .55f, .968f, .855f, .72f).rectTransform;
+            window.progressFill = Panel("Fill", progressTrack, "B02", 0, 0, 1, 1, .72f);
 
             var tray = Graphic("Reward Tray", parchment, .017f, .237f, .983f, .966f);
             tray.color = new Color(1, .94f, .87f, .43f);
@@ -446,7 +449,7 @@ namespace IBM.Editor.UI
             window.previousButton = Arrow("Previous", parchment, .006f, .06f, true);
             window.nextButton = Arrow("Next", parchment, .94f, .996f, false);
 
-            var action = Panel("Start Event", body, "E01", .145f, .838f, .855f, .921f, 1.25f);
+            var action = Panel("Start Event", body, "E01", .157f, .838f, .843f, .921f, 1.25f);
             window.startButton = Button(action);
             window.startButton.transition = Selectable.Transition.SpriteSwap;
             window.startButton.spriteState = new SpriteState
@@ -457,7 +460,10 @@ namespace IBM.Editor.UI
             Picture("Swords", action.rectTransform, "D04", .059f, .10f, .205f, .87f);
             window.startText = Label("Action Label", action.rectTransform, .217f, .08f, .955f, .865f,
                 50, new Color(.15f, .058f, .02f));
-            window.footer = Label("Footer Hint", body, .17f, .924f, .83f, .954f, 32, Color.white, true, true);
+            window.startText.fontStyle = FontStyles.Bold;
+            Picture("Footer Sparkle Left", body, "Sparkle", .191f, .924f, .222f, .954f);
+            Picture("Footer Sparkle Right", body, "Sparkle", .778f, .924f, .809f, .954f);
+            window.footer = Label("Footer Hint", body, .225f, .924f, .775f, .954f, 32, Color.white, true, true);
             window.footer.fontStyle = FontStyles.Italic;
             root.gameObject.SetActive(false);
             return window;
@@ -473,7 +479,7 @@ namespace IBM.Editor.UI
             var group = item.cards.gameObject.AddComponent<HorizontalLayoutGroup>();
             group.childControlWidth = group.childControlHeight = true;
             group.childForceExpandWidth = group.childForceExpandHeight = true;
-            Picture("Connector", root, "B08", .467f, .592f, .533f, .816f);
+            Picture("Connector", root, "B08", .467f, .592f, .533f, .816f).color = new Color(.97f, .90f, .80f, .68f);
             item.marker = Picture("Marker", root, "B03", .33f, .742f, .67f, .851f);
             item.incomplete = Sprite("B03");
             item.completed = Sprite("B04");
@@ -488,12 +494,16 @@ namespace IBM.Editor.UI
             root.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
             var card = root.gameObject.AddComponent<SeasonRewardCard>();
             card.premium = premium;
-            var plate = Graphic("Plate", root, premium ? .015f : .075f, premium ? .025f : .18f,
-                premium ? .985f : .925f, premium ? .98f : .91f, Sprite(premium ? "Core03" : "A01"));
+            var plate = Graphic("Plate", root, premium ? 0 : .075f, premium ? -.012f : .18f,
+                premium ? 1 : .925f, premium ? .995f : .91f, Sprite(premium ? "Core03" : "A01"));
             AddAspect(plate, AspectRatioFitter.AspectMode.FitInParent);
             card.icon = Picture("Reward Icon", plate.rectTransform, null, .06f, .06f, .94f, premium ? .735f : .62f);
-            card.label = Label("Reward Label", plate.rectTransform, .06f, premium ? .759f : .64f,
-                .94f, .944f, 32, Color.white, true, true);
+            card.label = Label("Reward Label", plate.rectTransform, .04f, premium ? .736f : .625f,
+                .96f, premium ? .966f : .94f, 33, Color.white, true);
+            card.label.fontSizeMin = 17;
+            card.label.lineSpacing = -5;
+            card.label.fontSharedMaterial = AssetDatabase.LoadAssetAtPath<Material>(Art + "SeasonRewardLabelOutline.mat");
+            card.label.extraPadding = true;
             card.label.textWrappingMode = TextWrappingModes.Normal;
             card.check = Picture("Received", plate.rectTransform, "B05", .66f, -.06f, .992f, .205f);
             return card;
@@ -639,7 +649,7 @@ namespace IBM.Editor.UI
                     _ => Vector4.zero
                 };
                 int max = key is "Core01" or "Core02" or "Core04" or "Core05" ? 2048 :
-                    key.StartsWith("B") || key.StartsWith("D") || key == "RewardCrystals" ? 256 : 1024;
+                    key.StartsWith("B") || key.StartsWith("D") || key is "RewardCrystals" or "Sparkle" or "StorySky" ? 256 : 1024;
                 if (importer.textureType == TextureImporterType.Sprite && importer.spriteBorder == border &&
                     importer.maxTextureSize == max && !importer.mipmapEnabled &&
                     importer.textureCompression == TextureImporterCompression.Uncompressed) continue;

@@ -1,5 +1,6 @@
 {
   "entries": [
+    {"key":"season.window.newPower","text":"Новая сила:"},
     {"key":"season.window.standard","text":"Обычный забег"},
     {"key":"season.christmas.title","text":"Новогоднее событие"},
     {"key":"season.christmas.subtitle","text":"Украденная зима"},
@@ -18,7 +19,7 @@
     {"key":"season.window.timeUnavailable","text":"Время не подтверждено"},
     {"key":"season.window.first","text":"Сначала сделай обычный сброс"},
     {"key":"season.window.switch","text":"Другой сезон"},
-    {"key":"season.window.crystals","text":"{0} крист."},
+    {"key":"season.window.crystals","text":"{0}\nкрист."},
     {"key":"season.window.time.days","text":"{0} д. {1} ч."},
     {"key":"season.window.time.hours","text":"{0} ч. {1} мин."},
     {"key":"season.window.time.minutes","text":"{0} мин."},

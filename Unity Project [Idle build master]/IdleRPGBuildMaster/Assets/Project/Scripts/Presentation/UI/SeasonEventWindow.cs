@@ -18,6 +18,7 @@ namespace IBM.Presentation.UI
 
         readonly List<SeasonMilestoneItem> items = new();
         IReadOnlyList<SeasonMilestone> milestones;
+        const float VisibleRewardColumns = 5.28f;
         float step;
         bool hasStartAction;
         static SeasonEventWindow active;
@@ -109,14 +110,14 @@ namespace IBM.Presentation.UI
 
         void LateUpdate()
         {
-            if (Mathf.Abs(step - rewards.viewport.rect.width / 5.18f) > .05f) Reflow();
+            if (Mathf.Abs(step - rewards.viewport.rect.width / VisibleRewardColumns) > .05f) Reflow();
         }
 
         void Reflow()
         {
             if (milestones == null || rewards.viewport.rect.width <= 0) return;
             float position = rewards.horizontalNormalizedPosition;
-            step = rewards.viewport.rect.width / 5.18f;
+            step = rewards.viewport.rect.width / VisibleRewardColumns;
             float width = 0;
             for (int i = 0; i < milestones.Count; i++)
             {
@@ -182,6 +183,9 @@ namespace IBM.Presentation.UI
             if (left.TotalHours >= 1) return string.Format(T("time.hours"), (int)left.TotalHours, left.Minutes);
             return string.Format(T("time.minutes"), Mathf.Max(1, Mathf.CeilToInt((float)left.TotalMinutes)));
         }
+
+        public static string PowerRewardLabel(string name) =>
+            $"{T("newPower")}\n<color=#81EAFF>{name}</color>";
 
         public static string T(string key) => GameLocalization.Text("season.window." + key);
     }

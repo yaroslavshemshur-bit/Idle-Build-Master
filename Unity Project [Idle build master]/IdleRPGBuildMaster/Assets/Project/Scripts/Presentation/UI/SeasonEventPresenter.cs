@@ -210,8 +210,12 @@ namespace IBM.Presentation.UI
                 theme.rewardArt.FirstOrDefault(x => x.contentId == reward.TargetId.Value)?.icon ?? theme.fallbackReward;
             return new SeasonRewardCardData
             {
-                Label = reward.Kind == SeasonRewardKind.Crystals ?
-                    string.Format(SeasonEventWindow.T("crystals"), reward.Amount) : GameLocalization.Text(reward.TargetId.Value),
+                Label = reward.Kind switch
+                {
+                    SeasonRewardKind.Crystals => string.Format(SeasonEventWindow.T("crystals"), reward.Amount),
+                    SeasonRewardKind.Power => SeasonEventWindow.PowerRewardLabel(GameLocalization.Text(reward.TargetId.Value)),
+                    _ => GameLocalization.Text(reward.TargetId.Value)
+                },
                 Icon = icon,
                 Premium = reward.Kind == SeasonRewardKind.Skin,
                 Processed = processed
