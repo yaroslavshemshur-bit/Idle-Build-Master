@@ -12,6 +12,8 @@ namespace IBM.Presentation.UI
         // Explicit semantic aliases. Power icons never go through PowerPresentation's fallback.
         public static readonly IReadOnlyDictionary<string,string> Icons=new Dictionary<string,string>
         {
+            [ReviewPowers.IceSlow]=ReviewPowers.IceShield,
+            ["state.scorching-lock"]=ReviewPowers.ScorchingBarrier,
             ["state.stun"]="P005.stun",["state.silence"]="N30",
             ["state.scar"]="N13",["state.seal"]="N59",["state.bleed"]="N40",
             ["state.momentum"]="A02",["state.aim"]="A03",["state.mirror"]="P024",

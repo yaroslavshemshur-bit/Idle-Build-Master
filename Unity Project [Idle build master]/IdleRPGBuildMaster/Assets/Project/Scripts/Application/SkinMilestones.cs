@@ -50,7 +50,8 @@ namespace IBM.Application
             if(_state.Combat.IsResolving)throw new InvalidOperationException("Cannot migrate during combat resolution.");
             var before=_state;
             var draft=before.Copy();
-            var skins=draft.Account.SkinBonuses;
+            var skins = _skinCatalog;
+            draft.Account.SkinBonuses = skins;
             bool granted=false;
             foreach(var id in draft.Account.DefeatedBosses)
                 if(_catalog.Stages.TryGetValue(id,out var stage))granted|=GrantBossBaseSkin(draft,stage);
@@ -58,7 +59,8 @@ namespace IBM.Application
                 granted |= draft.Account.Skins.GrantGameplay(skins.Endless500SkinId);
             granted |= GrantEndlessBaseSkin(draft);
             draft.Account.SkinCatalogHash=skins.MechanicalHash;
-            if(granted)ReconcileSkinBuild(before,draft);
+            if (granted || before.Account.SkinBonuses.MechanicalHash != skins.MechanicalHash)
+                ReconcileSkinBuild(before,draft);
             draft.Revision=checked(draft.Revision+1);
             try{persist(draft.Copy());}
             catch(SaveRecoveryRequiredException){PersistenceRecoveryRequired=true;throw;}

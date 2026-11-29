@@ -7,7 +7,13 @@ namespace IBM.Application
     {
         private sealed partial class OrdinaryAttackHandler
         {
-            bool OwnerHas(ActorState owner,string id)=>owner.IsHero?Has(id):Abilities!=null&&EnemyPowerRules.HasActivePower(Abilities,owner,new ContentId(id));
+            bool OwnerHas(ActorState owner,string id)
+            {
+                if (owner.IsHero) return Has(id);
+                var power = new ContentId(id);
+                return Abilities != null && EnemyPowerRules.HasActivePower(Abilities,owner,power) &&
+                    !ReviewPowers.IsPowerBlocked(owner,power,_scheduler.Now);
+            }
             long EC(ActorState a,string key)=>a.PowerCounters.TryGetValue(key,out var n)?n:0;
             long Inc(ActorState a,string key)=>a.PowerCounters[key]=EC(a,key)+1;
             GameNumber EA(ActorState a,string key)=>a.PowerAmounts.TryGetValue(key,out var n)?n:GameNumber.Zero;
@@ -31,7 +37,7 @@ namespace IBM.Application
             bool EnemyRedirect(ActorState defender)
             {
                 if(defender.IsHero)return false;
-                foreach(var power in EnemyPowerRules.ActivePowers(Abilities,defender))foreach(var id in Abilities.Powers[power].EffectIds){var effect=Abilities.Effects[id];if(effect.Operation==EffectOperation.RedirectAttack&&_random.NextUnitDouble()<effect.Probability)return true;}return false;
+                foreach(var power in EnemyPowerRules.TriggerPowers(Abilities,defender,_scheduler.Now))foreach(var id in Abilities.Powers[power].EffectIds){var effect=Abilities.Effects[id];if(effect.Operation==EffectOperation.RedirectAttack&&_random.NextUnitDouble()<effect.Probability)return true;}return false;
             }
             void EnemyChargedMirror(ActorState attacker,ActorState defender,DerivedStats stats,bool maximum,bool reserveBreath)
             {
@@ -67,7 +73,7 @@ namespace IBM.Application
             void EnemyTriggered(ActorState source,ActorState target,EffectTrigger trigger,GameNumber damage)
             {
                 if(Abilities==null||source.SilencedUntil.CompareTo(_scheduler.Now)>0)return;
-                var ids=trigger==EffectTrigger.OnHit?EnemyPowerRules.HitEffects(Abilities,source):EnemyPowerRules.ActivePowers(Abilities,source).SelectMany(p=>Abilities.Powers[p].EffectIds).Where(id=>Abilities.Effects[id].Trigger==trigger).Distinct().ToArray();
+                var ids=trigger==EffectTrigger.OnHit?EnemyPowerRules.TriggerHitEffects(Abilities,source,_scheduler.Now):EnemyPowerRules.TriggerPowers(Abilities,source,_scheduler.Now).SelectMany(p=>Abilities.Powers[p].EffectIds).Where(id=>Abilities.Effects[id].Trigger==trigger).Distinct().ToArray();
                 foreach(var id in ids)
                 {
                     var effect=Abilities.Effects[id];
@@ -144,7 +150,7 @@ namespace IBM.Application
             void EnemyPacket(ActorState source,ActorState target,GameNumber packet,bool ignoreBlock=false,bool deferred=false)
             {
                 if(target.Life!=ActorLifeState.Alive)return;var damage=deferred?packet:ignoreBlock?Amplify(target,packet):Mitigate(source,target,packet,false);var previous=target.Hp;var proposed=GameNumber.Max(GameNumber.Zero,previous.Subtract(damage));
-                if(target.IsHero){var hit=ProtectHero(target,new BasicAttackResult(true,1,new DamageResolution(damage,proposed,proposed,GameNumber.Min(previous,damage),false),packet));target.Hp=hit.Damage.FinalHp;}else target.Hp=EnemyPreventDeath(target,deferred?proposed:GameNumber.Max(GameNumber.Zero,previous.Subtract(ReviewPowers.AbsorbCover(target,_scheduler.Now,damage))));
+                if(target.IsHero){var hit=ProtectHero(target,new BasicAttackResult(true,1,new DamageResolution(damage,proposed,proposed,GameNumber.Min(previous,damage),false),packet),source:source);target.Hp=hit.Damage.FinalHp;}else target.Hp=EnemyPreventDeath(target,deferred?proposed:GameNumber.Max(GameNumber.Zero,previous.Subtract(ReviewPowers.AbsorbCover(target,_scheduler.Now,damage))));
                 target.RegenAnchorHp=target.Hp;target.RegenAnchorAt=_scheduler.Now;if(previous.CompareTo(target.Hp)>0)RecordVital(new CombatVitalFact(target.InstanceId,previous.Subtract(target.Hp),false,target.IsHero,CombatEventOrigin.Periodic));
                 if(target.Hp.IsZero){if(target.IsHero){target.Life=ActorLifeState.Downed;ResolveDowning(target,_scheduler);EnemyKill(source,target);}else FinishEnemy(target);}
             }
@@ -181,15 +187,25 @@ namespace IBM.Application
                 a.PowerCounters["momentum"]=0;a.PowerCounters["aim"]=0;a.PowerAmounts["blood"]=a.PowerAmounts["heal"]=a.PowerAmounts["guard"]=GameNumber.Zero;
                 a.PowerCounters.Remove(MoltWard.Counter);
                 if(OwnerHas(a,"N13"))attacker.ScarCap=attacker.MaxHp.Subtract(attacker.MaxHp.Subtract(attacker.Hp).Multiply(GameNumber.Create(5,-1)));
-                foreach(var power in EnemyPowerRules.ActivePowers(Abilities,a))foreach(var id in Abilities.Powers[power].EffectIds){var effect=Abilities.Effects[id];if(effect.Trigger==EffectTrigger.OnDeath&&effect.Operation==EffectOperation.DealDamage)EnemyPacket(a,attacker,ResolveStats(_stats,a,_combat).MaxDamage.Multiply(effect.Magnitude));}
+                foreach(var power in EnemyPowerRules.TriggerPowers(Abilities,a,_scheduler.Now))foreach(var id in Abilities.Powers[power].EffectIds){var effect=Abilities.Effects[id];if(effect.Trigger==EffectTrigger.OnDeath&&effect.Operation==EffectOperation.DealDamage)EnemyPacket(a,attacker,ResolveStats(_stats,a,_combat).MaxDamage.Multiply(effect.Magnitude));}
             }
             void EnemyPowerTick(ScheduledEvent tick)
             {
                 var a=Find(tick.Owner.Value);var hero=_combat.Actors.Find(x=>x.IsHero);if(a.Life!=ActorLifeState.Alive)return;
                 if (a.SealedPassive.Value is "N06" or "N48" or "N17" &&
                     tick.DefinitionId.Value == "enemy." + a.SealedPassive.Value) return;
+                string tickPower = tick.DefinitionId.Value switch
+                {
+                    "enemy.N06" => "N06", "enemy.N48" => "N48", "enemy.N17" => "N17", _ => null
+                };
+                if (tickPower != null && ReviewPowers.IsPowerBlocked(a,new ContentId(tickPower),_scheduler.Now))
+                {
+                    EnemyTick(a,tickPower,tick.Due.Add(SimDuration.FromSeconds(tickPower == "N06" ? 1 : tickPower == "N48" ? .5 : 5)));
+                    return;
+                }
                 if (tick.DefinitionId.Value.StartsWith("enemy.N19.",StringComparison.Ordinal))
                 {
+                    if (ReviewPowers.IsPowerBlocked(a,new ContentId("N19"),_scheduler.Now)) return;
                     ReplayDebuff(a,hero,tick.DefinitionId.Value.Substring(10),tick);
                     return;
                 }

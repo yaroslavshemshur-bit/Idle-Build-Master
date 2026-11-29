@@ -62,10 +62,11 @@ namespace IBM.Application
                 return barrier.Subtract(absorbed);
             }
 
-            private BasicAttackResult ProtectHero(ActorState hero, BasicAttackResult attack, bool fromEnemy = true)
+            private BasicAttackResult ProtectHero(ActorState hero, BasicAttackResult attack, bool fromEnemy = true, ActorState source = null)
             {
                 var damage = attack.Damage.ResolvedDamage;
                 if (fromEnemy && Has("N73") && HasAnyBarrier(hero)) damage = damage.Multiply(GameNumber.Create(5, -1));
+                var beforeBarriers = damage;
                 damage = ReviewPowers.AbsorbCover(hero,_scheduler.Now,damage);
                 _combat.BloodBarrier = Absorb(ref damage,_combat.BloodBarrier);
                 _combat.HealBarrier = Absorb(ref damage,_combat.HealBarrier);
@@ -74,6 +75,7 @@ namespace IBM.Application
                 if (!plate.IsZero) hero.PowerAmounts[ReviewPowers.Plate] = Absorb(ref damage, plate);
                 var agile = HeroBarrierPool.AgileAmount(hero);
                 if (!agile.IsZero) hero.PowerAmounts[HeroBarrierPool.Agile] = Absorb(ref damage, agile);
+                bool barrierHit = beforeBarriers.CompareTo(damage) > 0;
                 if (Has("N42"))
                 {
                     var converted = attack.Damage.ResolvedDamage.Multiply(GameNumber.Create(1,-1));
@@ -96,8 +98,21 @@ namespace IBM.Application
                 }
                 var proposed = GameNumber.Max(GameNumber.Zero,hero.Hp.Subtract(damage));
                 var hp = PreventDeath(hero,proposed);
+                ObserveWinterDamage(source, hero.Hp.CompareTo(hp) > 0, barrierHit);
                 return new BasicAttackResult(true,attack.HitChance,new DamageResolution(attack.Damage.ResolvedDamage,proposed,hp,
                     GameNumber.Max(GameNumber.Zero,hero.Hp.Subtract(hp)),proposed.IsZero && !hp.IsZero),attack.RolledDamage);
+            }
+
+            private void ObserveWinterDamage(ActorState source, bool hpLost, bool barrierHit)
+            {
+                if (Abilities == null || source == null || source.IsHero || source.Life != ActorLifeState.Alive)
+                    return;
+                if ((hpLost || barrierHit) && Has(ReviewPowers.IceShield) && _random.NextUnitDouble() < .1)
+                    RefreshStat(ReviewPowers.IceSlow, _combat.Actors.Find(actor => actor.IsHero), source);
+                if (!barrierHit || !Has(ReviewPowers.ScorchingBarrier)) return;
+                var candidates = EnemyPowerRules.BlockablePowers(Abilities, source);
+                if (candidates.Count > 0 && _random.NextUnitDouble() < .1)
+                    ReviewPowers.ApplyPowerLock(source, candidates, _scheduler.Now, _random);
             }
 
             private GameNumber PreventDeath(ActorState hero, GameNumber proposed)

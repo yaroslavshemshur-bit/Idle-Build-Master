@@ -69,6 +69,12 @@ namespace IBM.Application
             var authoredStun=c.Effects.Where(e=>e.OwnerActorId==actor.InstanceId&&e.DefinitionId.Value=="P005.stun"&&e.ExpiresAt.Microseconds>now).OrderByDescending(e=>e.ExpiresAt.Microseconds).FirstOrDefault();
             long stunUntil=Math.Max(actor.StunnedUntil.Microseconds,authoredStun?.ExpiresAt.Microseconds??0);
             if(stunUntil>now)Add("state.stun","P005.stun",ActiveStateKind.Timed,StateDisposition.Debuff,due:stunUntil,source:authoredStun?.SourceActorId??ulong.MaxValue);
+            var powerLocks = actor.PowerCounters.Where(entry => entry.Value > now &&
+                    entry.Key.StartsWith(ReviewPowers.ScorchingLock,StringComparison.Ordinal))
+                .OrderBy(entry => entry.Value).ToArray();
+            if (powerLocks.Length > 0)
+                Add("state.scorching-lock",ReviewPowers.ScorchingBarrier,ActiveStateKind.Timed,StateDisposition.Debuff,
+                    count:powerLocks.Length,due:powerLocks[0].Value);
             if(actor.SilencedUntil.Microseconds>now)Add("state.silence","N30",ActiveStateKind.Timed,StateDisposition.Debuff,due:actor.SilencedUntil.Microseconds);
             if(actor.PowerCounters.TryGetValue(MoltWard.Counter,out var wards) && wards > 0)
                 Add("state.molts","N17",ActiveStateKind.Charges,StateDisposition.Buff,count:(int)wards,source:actor.InstanceId);

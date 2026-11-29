@@ -622,3 +622,13 @@ Minimum fields:
 - multiEnemyPolicy
 
 The goal is for most of the 25 Powers above to require no unique custom combat code.
+
+
+# Winter event powers
+
+| Runtime ID | Unlock | Build effect |
+|---|---|---|
+| `event.winter.power.ice-shield` | Winter boss 3 | Vitality ×2. Damage to HP or a barrier gives a 10% chance to halve the attacker's attack rate for 3 seconds. A second application refreshes the same timer. |
+| `event.winter.power.scorching-barrier` | Winter boss 7 | Evasion rating ×0.5, Strength ×2, Vitality ×3. Barrier damage gives a 10% chance to suppress one of the attacker's available triggered abilities for 3 seconds. If all eligible abilities are blocked, refresh the earliest remaining lock. |
+
+The rewards unlock the powers in PowerDex. Their standard offer weight is 1 after unlock. Winter and Endless boss rolls exclude both powers. Artwork is imported from the archive's 400 × 400 Unity variants. Both powers have EN and RU strings. See [winter integration](../Technical/ChristmasEventUI/ContentIntegration.md) for save compatibility and the rewards ledger.

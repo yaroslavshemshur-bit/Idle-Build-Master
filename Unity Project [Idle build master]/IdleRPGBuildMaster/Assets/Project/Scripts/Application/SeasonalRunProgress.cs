@@ -28,6 +28,13 @@ namespace IBM.Application
                 season.RecordOnlineSource(stage.Id,stage.IsBossStage?1:StageTraversal.SourceIndex(stage,required,cleared-1)+1L);
             if(!_seasonRewards.TryGetValue(ruleset.SeasonId,out var rewards)||rewards.RulesetRevision!=ruleset.Revision)
                 throw new IncompatibleSaveException("Season reward catalog is unavailable.");
+            // The battle-number route pays only on a boss win. Ordinary fights and
+            // repeatable farm advance neither seasonal entitlements nor their receipts.
+            if (ruleset.BattleProgress && !stage.IsBossStage)
+            {
+                season?.RecordOnlineDepth(depth);
+                return;
+            }
             var before=draft.Copy();
             if(SeasonRewardProcessor.ApplyOnlineDepth(draft,rewards,depth))ReconcileSkinBuild(before,draft);
         }

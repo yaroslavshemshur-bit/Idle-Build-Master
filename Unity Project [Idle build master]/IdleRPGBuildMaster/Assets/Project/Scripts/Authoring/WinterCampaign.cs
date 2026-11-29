@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using IBM.Application;
 using IBM.Domain;
 
 namespace IBM.Authoring
@@ -26,6 +27,36 @@ namespace IBM.Authoring
             new[] { "gift_mimic", "chainbreaker_imp", "forged_swordling" },
             new[] { "royal_star_sentinel", "snow_guard", "gift_mimic" }
         };
+
+        public static ContentCatalog AddRewardPowers(ContentCatalog winter)
+        {
+            var ice = new ContentId(ReviewPowers.IceShield);
+            var fire = new ContentId(ReviewPowers.ScorchingBarrier);
+            EffectDefinition Passive(ContentId power, string suffix, CombatStat stat, GameNumber factor) =>
+                new(new ContentId(power.Value + "." + suffix), EffectTrigger.Passive, EffectOperation.ModifyStat, factor,
+                    1, System.Array.Empty<ContentId>(), stat, StatModifierKind.Multiplier);
+            var iceVitality = Passive(ice, "vit", CombatStat.Vitality, GameNumber.FromInt64(2));
+            var fireEvasion = Passive(fire, "evasion", CombatStat.Evasion, GameNumber.Create(5, -1));
+            var fireStrength = Passive(fire, "str", CombatStat.Strength, GameNumber.FromInt64(2));
+            var fireVitality = Passive(fire, "vit", CombatStat.Vitality, GameNumber.FromInt64(3));
+            var iceSlow = new EffectDefinition(new ContentId(ReviewPowers.IceSlow), EffectTrigger.CombatCondition,
+                EffectOperation.ModifyStat, GameNumber.Create(5, -1), 1, System.Array.Empty<ContentId>(),
+                CombatStat.AttackFrequency, StatModifierKind.Multiplier, duration: SimDuration.FromSeconds(3),
+                recipient: EffectRecipient.HitTarget, basis: EffectBasis.AttackFrequency);
+            var effects = new[] { iceVitality, iceSlow, fireEvasion, fireStrength, fireVitality };
+            var powers = new[]
+            {
+                new PowerDefinition(ice, new[] { iceVitality.Id, iceSlow.Id }),
+                new PowerDefinition(fire, new[] { fireEvasion.Id, fireStrength.Id, fireVitality.Id })
+            };
+            var balance = winter.Balance.WithAdditionalValues(powers.Select(power =>
+                new KeyValuePair<ContentId, BalanceValue>(new ContentId("power.offer.weight." + power.Id.Value),
+                    new BalanceValue(BalanceValueKind.Number, GameNumber.One))));
+            return new ContentCatalog(winter.Locations.Values, winter.Stages.Values, winter.Encounters.Values,
+                winter.Enemies.Values, winter.Effects.Values.Concat(effects), winter.Powers.Values.Concat(powers),
+                winter.Items.Values, winter.LootTables.Values, winter.StartingStageId, balance, winter.BossCycles.Values,
+                winter.RewardProfiles.Values, winter.PowerExpModifiers.Values, winter.Affixes.Values, winter.AffixRepeatPolicy);
+        }
 
         public static string LocationId(int number) => LocationPrefix + number.ToString("00", CultureInfo.InvariantCulture);
 

@@ -401,7 +401,9 @@ namespace IBM.Application
                 bool reserveBreath = ConsumeBreath(attacker);
                 ulong targetId = _targets.ChooseTarget(attacker, _combat.Actors);
                 if (_attackModifiers != null)
-                    targetId = _attackModifiers.ReplaceTarget(attacker, targetId, _random);
+                    targetId = _attackModifiers is CatalogAttackModifierPolicy catalog
+                        ? catalog.ReplaceTarget(attacker,targetId,_random,scheduler.Now)
+                        : _attackModifiers.ReplaceTarget(attacker,targetId,_random);
                 var target = Find(targetId);
                 bool selfRedirect = !attacker.IsHero && target.InstanceId == attacker.InstanceId;
                 if (target.Life != ActorLifeState.Alive ||
@@ -463,7 +465,7 @@ namespace IBM.Application
                 var targetStats = ResolveStats(_stats, target, _combat);
                 var block = BlockForMitigation(target, targetStats.Block);
                 if (_attackModifiers != null)
-                    block = _attackModifiers.ModifyBlock(attacker, target, block, _random);
+                    block = ModifyAttackBlock(attacker,target,block);
                 block = CatalogAttackModifierPolicy.TimedBlock(Abilities,_combat,target,block,_balance);
                 bool heavyWeapon = attacker.IsHero && Has("N15") && _combat.HeavyPhase;
                 if (heavyWeapon && _combat.HeavyTarget == target.InstanceId)
@@ -568,7 +570,7 @@ namespace IBM.Application
                 }
                 else if (target.IsHero && attack.Hit)
                 {
-                    attack = ProtectHero(target,attack);
+                    attack = ProtectHero(target,attack,source:attacker);
                     if (!attack.Damage.FinalHp.IsZero) _combat.LargestSurvivedHitShare = GameNumber.Max(_combat.LargestSurvivedHitShare, attack.Damage.ActualHpLost.Divide(target.MaxHp));
                     if (!attack.Damage.FinalHp.IsZero && attack.Damage.ActualHpLost.Multiply(GameNumber.FromInt64(2)).CompareTo(target.MaxHp) >= 0)
                         _combat.SurvivedHeavyHit = true;
@@ -713,7 +715,9 @@ namespace IBM.Application
                     if (_hitTakenActions != null && attacker.IsHero != target.IsHero &&
                         (target.IsHero || target.SilencedUntil.CompareTo(scheduler.Now) <= 0))
                     {
-                        var actions = _hitTakenActions.Resolve(attacker, target, attack.Damage, _random);
+                        var actions = _hitTakenActions is CatalogHitTakenActionPolicy catalogReactions
+                            ? catalogReactions.Resolve(attacker,target,attack.Damage,_random,scheduler.Now)
+                            : _hitTakenActions.Resolve(attacker,target,attack.Damage,_random);
                         var previousTier = CombatEventPriority.Replacement;
                         foreach (var action in actions)
                         {
@@ -850,7 +854,7 @@ namespace IBM.Application
             {
                 var stats = ResolveStats(_stats, recipient, _combat);
                 var block = BlockForMitigation(recipient, stats.Block);
-                if (bypass && _attackModifiers != null) block = _attackModifiers.ModifyBlock(source, recipient, block, _random);
+                if (bypass && _attackModifiers != null) block = ModifyAttackBlock(source,recipient,block);
                 block = CatalogAttackModifierPolicy.TimedBlock(Abilities,_combat,recipient,block,_balance);
                 return CombatMath.ApplyBlock(amplify ? Amplify(recipient,damage) : damage, block, _balance);
             }
@@ -976,7 +980,7 @@ namespace IBM.Application
                 var proposed = GameNumber.Max(GameNumber.Zero, attacker.Hp.Subtract(damage));
                 if (attacker.IsHero)
                 {
-                    var protectedHit = ProtectHero(attacker, new BasicAttackResult(true, 1, new DamageResolution(damage, proposed, proposed, GameNumber.Min(attacker.Hp,damage), false), damage));
+                    var protectedHit = ProtectHero(attacker, new BasicAttackResult(true, 1, new DamageResolution(damage, proposed, proposed, GameNumber.Min(attacker.Hp,damage), false), damage),source:defender);
                     attacker.Hp = protectedHit.Damage.FinalHp;
                 }
                 else attacker.Hp = EnemyPreventDeath(attacker,GameNumber.Max(GameNumber.Zero,
@@ -990,17 +994,22 @@ namespace IBM.Application
                 { attacker.Life = ActorLifeState.Downed; ResolveDowning(attacker,scheduler); }
             }
 
+            private GameNumber ModifyAttackBlock(ActorState source, ActorState recipient, GameNumber block) =>
+                _attackModifiers is CatalogAttackModifierPolicy catalog
+                    ? catalog.ModifyBlock(source,recipient,block,_random,_scheduler.Now)
+                    : _attackModifiers.ModifyBlock(source,recipient,block,_random);
+
             private void ApplyCounterAttack(ActorState source,ActorState recipient,SimulationScheduler scheduler)
             {
                 if(source.Life!=ActorLifeState.Alive||recipient.Life!=ActorLifeState.Alive||recipient.Hp.IsZero)return;
                 var sourceStats=ResolveStats(_stats,source,_combat);var targetStats=ResolveStats(_stats,recipient,_combat);
                 var block = BlockForMitigation(recipient, targetStats.Block);
-                if(_attackModifiers!=null)block=_attackModifiers.ModifyBlock(source,recipient,block,_random);
+                if(_attackModifiers!=null)block=ModifyAttackBlock(source,recipient,block);
                 block=CatalogAttackModifierPolicy.TimedBlock(Abilities,_combat,recipient,block,_balance);
                 var result=BasicAttackResolver.Resolve(sourceStats,targetStats,recipient.Hp,block,_random,_balance,
                     adjustRoll:(roll, rating)=>(Amplify(recipient,roll),rating));
                 if (recipient.IsHero) RecordAgileDefense(recipient, result.Hit);
-                if(result.Hit)result=recipient.IsHero?ProtectHero(recipient,result):ProtectEnemy(recipient,result);
+                if(result.Hit)result=recipient.IsHero?ProtectHero(recipient,result,source:source):ProtectEnemy(recipient,result);
                 Attacks.Add(new CombatAttackRecord(scheduler.Now,source.InstanceId,recipient.InstanceId,result));
                 if (!result.Hit)
                 {

@@ -49,7 +49,7 @@ namespace IBM.Tests.EditMode
         [Test]
         public void PreviousCatalogBackfillsOnlyConfirmedOrdinaryMilestones()
         {
-            Assert.That(binding.Skins.MechanicalHash,Is.EqualTo(ActiveSkinHash));
+            Assert.That(binding.Skins.PriorUnbonused(ActiveSkinHash).MechanicalHash,Is.EqualTo(ActiveSkinHash));
             var previous = campaign.State();
             CE12Fixture.Set(previous.Account,"SkinCatalogHash",PreviousSkinHash);
             previous.Account.DefeatedBosses.Add(new ContentId("location-04.boss"));
@@ -108,6 +108,34 @@ namespace IBM.Tests.EditMode
             Assert.That(settings.art.Sprite("wardrobe.damage"),Is.Not.Null);
             Assert.That(settings.art.Sprite("wardrobe.heart"),Is.Not.Null);
             foreach(var skin in binding.Skins.All)Assert.That(settings.art.Sprite(skin.Id.Value),Is.Not.Null);
+        }
+
+        [Test]
+        public void BalanceUsesOneAdditiveLayerAndMigratesTheOldBuild()
+        {
+            var state = campaign.State();
+            foreach (var skin in binding.Skins.All) state.Account.Skins.GrantGameplay(skin.Id);
+            CE12Fixture.Set(state.Account, "SkinCatalogHash", ActiveSkinHash);
+            var legacy = binding.Skins.PriorUnbonused(ActiveSkinHash);
+            CE12Fixture.Set(state.Account, "SkinBonuses", legacy);
+            var fight = new CatalogEncounterFactory(binding.Content, binding.Balance, 0, 3).Prepare(state);
+            CE12Fixture.Set(state, "Combat", fight.Combat);
+            var oldHero = fight.Combat.Actors.Single(a => a.IsHero);
+            var session = binding.CreateSession(Restore(state));
+            Assert.That(session.LegacySkinMigrationPending, Is.True);
+            Assert.That(session.CaptureAtSafePoint().Combat.Actors.Single(a => a.IsHero).MaxHp, Is.EqualTo(oldHero.MaxHp));
+            GameState saved = null;
+            Assert.That(session.MigrateLegacySkinsPersisted(s => saved = s), Is.True);
+            var migrated = Restore(saved);
+            var newHero = migrated.Combat.Actors.Single(a => a.IsHero);
+            Assert.That(newHero.MaxHp.CompareTo(oldHero.MaxHp), Is.GreaterThan(0));
+            Assert.That(newHero.Hp, Is.EqualTo(oldHero.Hp));
+            var expected = new[] { (CombatStat.Strength, 150), (CombatStat.Agility, 150),
+                (CombatStat.Accuracy, 180), (CombatStat.Vitality, 350), (CombatStat.RegenPerSecond, 150),
+                (CombatStat.Dexterity, 150), (CombatStat.ExperienceMultiplier, 200), (CombatStat.MaxDamage, 200),
+                (CombatStat.MinDamage, 100) };
+            foreach (var (stat, percent) in expected)
+                Assert.That(binding.Skins.Factor(migrated.Account.Skins, stat), Is.EqualTo(GameNumber.Create(percent,-2)), stat.ToString());
         }
 
         GameState Restore(GameState state) => binding.Codec.Decode(binding.Codec.Encode(state,binding.Content),binding.Content,binding.Versions);

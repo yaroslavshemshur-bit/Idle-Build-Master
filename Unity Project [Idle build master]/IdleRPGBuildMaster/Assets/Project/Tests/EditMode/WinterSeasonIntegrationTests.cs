@@ -56,10 +56,11 @@ namespace IBM.Tests.EditMode
             Assert.That(view.LocationCount, Is.EqualTo(8));
             Assert.That(view.GoalDepth, Is.EqualTo(80));
             Assert.That(view.StageMilestones, Is.EqualTo(Enumerable.Range(1,8).Select(n => n * 10)));
-            Assert.That(view.Rewards.Select(x => (x.RequiredDepth,x.TargetId.Value)), Is.EqualTo(new[]
-            {
-                (40,"skin.snowman"), (80,"skin.christmas_defender")
-            }));
+            Assert.That(view.Rewards.Select(x => x.RequiredDepth), Is.EqualTo(new[] { 10, 30, 40, 50, 70, 80 }));
+            Assert.That(view.Rewards.Where(x => x.Kind == SeasonRewardKind.Crystals).Select(x => x.Amount),
+                Is.EqualTo(new long[] { 100, 200 }));
+            Assert.That(view.Rewards.Where(x => x.Kind == SeasonRewardKind.Skin).Select(x => x.DuplicateSkinCrystals),
+                Is.EqualTo(new long[] { 200, 400 }));
 
             var result = session.ExecutePersisted(Reset(session, "go", 123), _ => { }, winter.Balance);
             Assert.That(result.Status, Is.EqualTo(CommandStatus.Applied), result.Reason);
@@ -172,9 +173,12 @@ namespace IBM.Tests.EditMode
                 Assert.That(after.Account.HighestResetDepth, Is.Zero);
                 var season = session.ReadSeasonContent().Single();
                 Assert.That(season.HighestOnlineDepth, Is.EqualTo(n * 10));
-                Assert.That(season.ProcessedRewards.Count, Is.EqualTo(n == 8 ? 2 : n == 4 ? 1 : 0));
+                Assert.That(season.ProcessedRewards.Count, Is.EqualTo(n == 8 ? 6 : n == 4 ? 3 : 1));
                 Assert.That(session.ReadSkinContent().Single(x => x.Id.Value == "skin.snowman").Owned, Is.EqualTo(n >= 4));
                 Assert.That(session.ReadSkinContent().Single(x => x.Id.Value == "skin.christmas_defender").Owned, Is.EqualTo(n == 8));
+                Assert.That(after.Account.UnlockedPowers.Contains(new ContentId(ReviewPowers.IceShield)), Is.EqualTo(n >= 4));
+                Assert.That(after.Account.UnlockedPowers.Contains(new ContentId(ReviewPowers.ScorchingBarrier)), Is.EqualTo(n == 8));
+                Assert.That(after.Run.OwnedPowers.Any(id => id.Value.StartsWith("event.winter.power.")), Is.False);
                 var restored = winter.CreateSession(RoundTrip(after), confirmedUtc: () => clock);
                 Assert.That(restored.ReadSeasonContent().Single().ProcessedRewards.Count, Is.EqualTo(season.ProcessedRewards.Count));
             }
@@ -204,6 +208,173 @@ namespace IBM.Tests.EditMode
         }
 
         [Test]
+        public void IceShieldSlowsAnAttackerOnBarrierDamageAndRefreshesWithoutStacking()
+        {
+            var state = CombatWith(ReviewPowers.IceShield, "N42");
+            var before = state.Combat.Actors.Single(a => a.IsHero).Hp;
+            var stats = new CatalogEnemyStatsProvider(Content, winter.Balance);
+            var enemy = state.Combat.Actors.First(a => !a.IsHero);
+            var baseFrequency = stats.Resolve(enemy,state.Combat).AttacksPerSecond;
+
+            var first = FindProc(state, 0, c => c.Effects.Any(x => x.DefinitionId.Value == ReviewPowers.IceSlow));
+            var hero = first.Combat.Actors.Single(a => a.IsHero);
+            Assert.That(hero.Hp, Is.EqualTo(before));
+            Assert.That(first.Combat.GuardBarrier.CompareTo(state.Combat.GuardBarrier), Is.LessThan(0));
+            enemy = first.Combat.Actors.First(a => !a.IsHero);
+            Assert.That(stats.Resolve(enemy,first.Combat).AttacksPerSecond, Is.EqualTo(baseFrequency*.5).Within(1e-9));
+            CE12Fixture.Set(state, "Combat", first.Combat);
+            state = RoundTrip(state);
+            var second = FindProc(state, 100000, c => c.Effects.Any(x =>
+                x.DefinitionId.Value == ReviewPowers.IceSlow && x.ExpiresAt.Microseconds == 3100000));
+            Assert.That(second.Combat.Effects.Count(x => x.DefinitionId.Value == ReviewPowers.IceSlow), Is.EqualTo(1));
+        }
+
+        [Test]
+        public void ScorchingBarrierLocksDifferentAbilitiesAndRefreshesEarliestWhenAllAreLocked()
+        {
+            var state = CombatWith(ReviewPowers.ScorchingBarrier);
+            var actor = state.Combat.Actors.First(a => !a.IsHero);
+            actor.ExtraPowers = new[] { new ContentId("N30"), new ContentId("N55"), new ContentId("P001") };
+            string prefix = ReviewPowers.ScorchingBarrier + ".lock.";
+            long[] Deadlines(CombatState combat) => combat.Actors.First(a => !a.IsHero).PowerCounters
+                .Where(x => x.Key.StartsWith(prefix,StringComparison.Ordinal)).Select(x => x.Value).OrderBy(x => x).ToArray();
+            Assert.That(hitWithoutBarrier(), Is.Empty);
+            foreach (long time in new[] { 0L, 100000L, 200000L })
+            {
+                var hit = FindProc(state, time, c => Deadlines(c).Contains(time + 3000000));
+                CE12Fixture.Set(state, "Combat", hit.Combat);
+            }
+            actor = state.Combat.Actors.First(a => !a.IsHero);
+            Assert.That(actor.PowerCounters.Keys.Where(key => key.StartsWith(prefix,StringComparison.Ordinal)),
+                Is.EquivalentTo(new[] { prefix + "N30", prefix + "N55" }));
+            Assert.That(Deadlines(state.Combat), Is.EqualTo(new long[] { 3100000, 3200000 }));
+
+            long[] hitWithoutBarrier()
+            {
+                var trial = CombatWith(ReviewPowers.ScorchingBarrier);
+                trial.Combat.Actors.First(a => !a.IsHero).ExtraPowers = actor.ExtraPowers;
+                CE12Fixture.Set(trial.Combat,"GuardBarrier",GameNumber.Zero);
+                return Enumerable.Range(1,50).SelectMany(seed => Deadlines(AttackAt(trial,0,(ulong)seed).Combat)).ToArray();
+            }
+        }
+
+        GameState CombatWith(params string[] powers)
+        {
+            var session = winter.CreateSession(campaign.State(1,powers));
+            var state = session.CaptureAtSafePoint();
+            CE12Fixture.Set(state,"Combat",Prepare(session).Combat);
+            CE12Fixture.Set(state.Combat,"GuardBarrier",state.Combat.Actors.Single(a => a.IsHero).MaxHp);
+            return state;
+        }
+
+        CombatTimelineResult FindProc(GameState state,long micros,Func<CombatState,bool> predicate)
+        {
+            for (ulong seed = 1; seed < 150; seed++)
+            {
+                var result = AttackAt(state,micros,seed);
+                if (predicate(result.Combat)) return result;
+            }
+            throw new InvalidOperationException("Expected a proc in the deterministic seed range.");
+        }
+
+        CombatTimelineResult AttackAt(GameState state,long micros,ulong seed)
+        {
+            var combat = state.Combat.Copy();
+            var enemy = combat.Actors.First(a => !a.IsHero);
+            var due = new SimTime(micros);
+            combat.PendingEvents.RemoveAll(e => e.Kind == ScheduledEventKind.Attack);
+            var scheduler = SimulationScheduler.Restore(combat.Time,combat.NextScheduleSequence,combat.PendingEvents);
+            foreach (var actor in combat.Actors.Where(a => a.Life == ActorLifeState.Alive))
+            {
+                var next = actor == enemy ? due : due.Add(SimDuration.FromSeconds(5));
+                CE12Fixture.Set(actor,"NextAttackAt",next);
+                scheduler.Schedule(next,0,ScheduledEventKind.Attack,new InstanceId(actor.InstanceId),actor.AttackClockRevision,actor.DefinitionId);
+            }
+            CE12Fixture.Set(combat,"NextScheduleSequence",scheduler.NextSequence);
+            combat.PendingEvents.Clear();
+            combat.PendingEvents.AddRange(scheduler.CapturePending());
+            var stats = new CatalogCombatStatsProvider(state.Run,Content,winter.Balance,
+                new CatalogEnemyStatsProvider(Content,winter.Balance),state.Account);
+            return CombatTimeline.Advance(combat,SessionRandomState.Create(seed),due,20,stats,new NearestCombatTargetPolicy(),
+                winter.Balance,0,1,HeroDownedAttackClockPolicy.PauseRemaining,
+                effects:new EffectLifetimeController(Content,0),attackModifiers:new CatalogAttackModifierPolicy(Content,state.Run),
+                account:state.Account);
+        }
+
+        [Test]
+        public void DuplicateSkinsPayCompensationOnceAndKnownPowersPayNothing()
+        {
+            var boss = new ContentId(WinterCampaign.LocationId(8) + ".boss");
+            var session = StartedAt(boss, 1921, s =>
+            {
+                s.Account.Skins.GrantGameplay(new ContentId("skin.snowman"));
+                s.Account.Skins.GrantGameplay(new ContentId("skin.christmas_defender"));
+                s.Account.UnlockedPowers.Add(new ContentId(ReviewPowers.IceShield));
+                s.Account.UnlockedPowers.Add(new ContentId(ReviewPowers.ScorchingBarrier));
+            });
+            GameSession Win(GameSession current)
+            {
+                var prepared = Prepare(current);
+                current.BeginEncounter(prepared.Combat, generationRandom: prepared.GenerationRandom);
+                var won = campaign.Cleared(current.CaptureAtSafePoint());
+                current = winter.CreateSession(won, confirmedUtc: () => clock);
+                current.ResolveEncounterClear(new CatalogEncounterRewardPolicy(Content,
+                    new ProceduralGearGenerator(Content, winter.Balance)));
+                return current;
+            }
+            var alreadyProcessed = session.CaptureAtSafePoint();
+            var priorLedger = alreadyProcessed.Account.Seasons[SeasonId];
+            foreach (var reward in session.ReadSeasonContent().Single().Rewards)
+                priorLedger.RecordReward(reward.MilestoneId, reward.RewardId, reward.Kind switch
+                {
+                    SeasonRewardKind.Skin => SeasonRewardOutcome.SkinCompensated,
+                    SeasonRewardKind.Power => SeasonRewardOutcome.PowerAlreadyUnlocked,
+                    _ => SeasonRewardOutcome.CrystalsCredited
+                });
+            long baseline = Win(winter.CreateSession(alreadyProcessed, confirmedUtc: () => clock))
+                .CaptureAtSafePoint().Account.Rewards.Balance;
+            session = Win(session);
+            var first = session.CaptureAtSafePoint();
+            Assert.That(first.Account.Rewards.Balance - baseline, Is.EqualTo(900));
+            var outcomes = session.ReadSeasonContent().Single().ProcessedRewards.Values;
+            Assert.That(outcomes.Count(x => x == SeasonRewardOutcome.SkinCompensated), Is.EqualTo(2));
+            Assert.That(outcomes.Count(x => x == SeasonRewardOutcome.PowerAlreadyUnlocked), Is.EqualTo(2));
+            session = winter.CreateSession(RoundTrip(first), confirmedUtc: () => clock);
+            var reset = session.ExecutePersisted(Reset(session, "repeat", 2001), _ => { }, winter.Balance);
+            Assert.That(reset.Status, Is.EqualTo(CommandStatus.Applied), reset.Reason);
+            var next = session.CaptureAtSafePoint();
+            CE12Fixture.Set(next.Run, "SelectedStageId", boss);
+            long afterReset = next.Account.Rewards.Balance;
+            session = Win(winter.CreateSession(next, confirmedUtc: () => clock));
+            Assert.That(session.CaptureAtSafePoint().Account.Rewards.Balance, Is.EqualTo(afterReset));
+            Assert.That(session.ReadSeasonContent().Single().ProcessedRewards.Count, Is.EqualTo(6));
+        }
+
+        [Test]
+        public void PriorWinterRevisionRetainsProgressAndReceipts()
+        {
+            const string oldWinterHash = "c70a507ad559b63838928e25502aea3c2cc061db44d81045a16950943ac28c57";
+            const string oldRulesHash = "549ea082ada2799dfe816aa659b25885280202a2d2c21ac487ff6cd9a13a0fbb";
+            var session = StartedAt(new ContentId(WinterCampaign.LocationId(4) + ".boss"), 1492);
+            var source = session.CaptureAtSafePoint();
+            CE12Fixture.Set(source.Run, "RulesetRevision", "2");
+            CE12Fixture.Set(source.Run, "RulesetHash", oldRulesHash);
+            var ledger = new SeasonProgressState(SeasonId, "2");
+            ledger.RecordOnlineDepth(40);
+            ledger.RecordReward("stage-04", "snowman", SeasonRewardOutcome.SkinGranted);
+            source.Account.Seasons[SeasonId] = ledger;
+            source.Account.Skins.GrantGameplay(new ContentId("skin.snowman"));
+            CE12Fixture.Set(source.Account, "SkinCatalogHash", "3b636ad9836bb438cf56205a306b12cf72ddfe70ff75d49783a6aba8a53c37d1");
+            var restored = winter.Codec.Decode(Envelope(source, oldWinterHash), Content, winter.Versions);
+            session = winter.CreateSession(restored, confirmedUtc: () => clock);
+            Assert.That(session.ReadSeasonContent().Single().HighestOnlineDepth, Is.EqualTo(40));
+            Assert.That(session.ReadSeasonContent().Single().ProcessedRewards.Values.Single(), Is.EqualTo(SeasonRewardOutcome.SkinGranted));
+            Assert.That(restored.Run.RulesetRevision, Is.EqualTo("3"));
+            Assert.That(session.MigrateLegacySkinsPersisted(_ => { }), Is.True);
+            Assert.That(RoundTrip(session.CaptureAtSafePoint()).Account.Seasons[SeasonId].ProcessedRewards.Count, Is.EqualTo(1));
+        }
+
+        [Test]
         public void AuthoredArtResolvesForAllWinterEncountersAndTheHud()
         {
             var hero = AssetDatabase.LoadAssetAtPath<HeroScreenCatalog>("Assets/Project/Content/Authoring/Presentation/HeroScreenCatalog.asset");
@@ -227,7 +398,7 @@ namespace IBM.Tests.EditMode
             Assert.That(markers.Count, Is.EqualTo(8));
             Assert.That(markers.Single(x => x.Threshold == 40).Rewards.Single().Icon, Is.EqualTo(hero.Sprite("skin.snowman")));
             Assert.That(markers.Single(x => x.Threshold == 80).Rewards.Single().Icon, Is.EqualTo(hero.Sprite("skin.christmas_defender")));
-            Assert.That(markers.Where(x => x.Threshold != 40 && x.Threshold != 80).All(x => x.Rewards.Count == 0), Is.True);
+            Assert.That(markers.Where(x => x.Threshold is 20 or 60).All(x => x.Rewards.Count == 0), Is.True);
         }
 
         GameSession Ready()
@@ -238,7 +409,7 @@ namespace IBM.Tests.EditMode
             return winter.CreateSession(state, confirmedUtc: () => clock);
         }
 
-        GameSession StartedAt(ContentId stage, ulong seed)
+        GameSession StartedAt(ContentId stage, ulong seed, Action<GameState> initialize = null)
         {
             clock = Opens;
             var session = Ready();
@@ -246,6 +417,7 @@ namespace IBM.Tests.EditMode
             Assert.That(applied.Status, Is.EqualTo(CommandStatus.Applied), applied.Reason);
             var state = session.CaptureAtSafePoint();
             CE12Fixture.Set(state.Run, "SelectedStageId", stage);
+            initialize?.Invoke(state);
             return winter.CreateSession(state, confirmedUtc: () => clock);
         }
 
@@ -253,7 +425,7 @@ namespace IBM.Tests.EditMode
         {
             var ready = session.ReadResetPreparation(winter.Balance);
             return new ConfirmResetCommand(op, session.ReadView().Revision, ready.RunId, ready.ContextId,
-                Array.Empty<ContentId>(), "winter-next", seed, Opens.AddDays(-30), "run." + SeasonId, "2");
+                Array.Empty<ContentId>(), "winter-" + op, seed, Opens.AddDays(-30), "run." + SeasonId, "3");
         }
 
         PreparedCatalogEncounter Prepare(GameSession session) =>

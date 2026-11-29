@@ -100,10 +100,13 @@ namespace IBM.Application
             }
         }
 
-        public ulong ReplaceTarget(ActorState attacker, ulong selectedTargetId, IRandomStream random)
+        public ulong ReplaceTarget(ActorState attacker, ulong selectedTargetId, IRandomStream random) =>
+            ReplaceTarget(attacker,selectedTargetId,random,default);
+
+        internal ulong ReplaceTarget(ActorState attacker, ulong selectedTargetId, IRandomStream random, SimTime now)
         {
             if (attacker == null || random == null) throw new ArgumentNullException();
-            if(!attacker.IsHero&&EnemyPowerRules.ActivePowers(_content,attacker).Contains(new ContentId("N58")))return selectedTargetId;
+            if(!attacker.IsHero&&EnemyPowerRules.TriggerPowers(_content,attacker,now).Contains(new ContentId("N58")))return selectedTargetId;
             if (!attacker.IsHero)
                 foreach (var effect in _redirect)
                     if (Proc(effect, random, .95d)) return attacker.InstanceId;
@@ -111,14 +114,16 @@ namespace IBM.Application
         }
 
         public GameNumber ModifyBlock(ActorState attacker, ActorState target,
-            GameNumber effectiveBlock, IRandomStream random)
+            GameNumber effectiveBlock, IRandomStream random) => ModifyBlock(attacker,target,effectiveBlock,random,default);
+
+        internal GameNumber ModifyBlock(ActorState attacker, ActorState target,GameNumber effectiveBlock,IRandomStream random,SimTime now)
         {
             if (attacker == null || target == null || random == null) throw new ArgumentNullException();
             var rating = effectiveBlock;
             var remaining = GameNumber.One;
             if (!attacker.IsHero && target.IsHero)
             {
-                foreach (var powerId in EnemyPowerRules.ActivePowers(_content,attacker))
+                foreach (var powerId in EnemyPowerRules.TriggerPowers(_content,attacker,now))
                     foreach (var id in _content.Powers[powerId].EffectIds)
                     {
                         var effect = _content.Effects[id];
