@@ -9,7 +9,7 @@ namespace IBM.Presentation.UI
     {
         public RectTransform cards;
         public SeasonRewardCard standardCard, premiumCard;
-        public Image marker;
+        public Image marker, connector;
         public Sprite incomplete, completed;
         public TMP_Text threshold;
         readonly List<SeasonRewardCard> instances = new();
@@ -18,6 +18,7 @@ namespace IBM.Presentation.UI
         {
             threshold.text = milestone.Threshold.ToString();
             marker.sprite = milestone.Processed ? completed : incomplete;
+            if (connector) connector.enabled = milestone.Rewards.Count > 0;
             foreach (var card in instances) card.gameObject.SetActive(false);
             int active = 0;
             foreach (var reward in milestone.Rewards)

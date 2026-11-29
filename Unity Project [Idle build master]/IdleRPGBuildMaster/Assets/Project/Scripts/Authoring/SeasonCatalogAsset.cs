@@ -85,10 +85,22 @@ namespace IBM.Authoring
                         throw new InvalidOperationException("Season override year or revision is invalid.");
                 string revision=template.baseRevision;
                 var route = template.baseRouteStageIds;
-                if (includeWinterCampaign && template.eventId == WinterCampaign.EventId)
+                bool battleProgress = includeWinterCampaign && template.eventId == WinterCampaign.EventId;
+                if (battleProgress)
                 {
                     if (winterRoute == null) throw new InvalidOperationException("Winter campaign route was not compiled.");
-                    route = new List<ContentId>(winterRoute).ConvertAll(id => id.Value).ToArray();
+                    // Keep the compiled combat catalog stable. Nine authored normal stages
+                    // contribute one encounter each, followed by the location boss.
+                    var battleRoute = new List<string>();
+                    int normalStages = 0;
+                    foreach (var id in winterRoute)
+                    {
+                        bool boss = content.Stages[id].IsBossStage;
+                        if (boss || normalStages < WinterCampaign.BattlesPerLocation - 1 || id == winterRoute[winterRoute.Count - 1])
+                            battleRoute.Add(id.Value);
+                        normalStages = boss ? 0 : normalStages + 1;
+                    }
+                    route = battleRoute.ToArray();
                 }
                 var rewards=template.baseRewards;
                 bool useMilestones=template.baseUseLocationMilestones;
@@ -125,10 +137,19 @@ namespace IBM.Authoring
                     var rewardCatalog=new SeasonRewardCatalog(seasonId,revision,compiledRewards,content,skins);
                     var ids=new List<ContentId>();foreach(var id in route)ids.Add(new ContentId(id));
                     var ruleset=new RunRulesetDefinition("run."+seasonId,revision,"progress."+seasonId,ids[0],
-                        seasonId,opens,closes,ids,useMilestones,rewardCatalog.MechanicalHash);
+                        seasonId,opens,closes,ids,useMilestones,rewardCatalog.MechanicalHash,battleProgress);
                     int finalDepth=ruleset.DepthAt(content,content.Stages[ids[ids.Count-1]],1,1);
+                    var bossDepths = new HashSet<int>();
+                    if (battleProgress)
+                    {
+                        foreach (var id in ids)
+                            if (content.Stages[id].IsBossStage) bossDepths.Add(ruleset.DepthAt(content,content.Stages[id],1,1));
+                        for (int n=1; n<=WinterCampaign.LocationCount; n++)
+                            if (!bossDepths.Contains(n*WinterCampaign.BattlesPerLocation))
+                                throw new InvalidOperationException("Winter locations must end with a boss every ten battles.");
+                    }
                     foreach(var reward in compiledRewards)
-                        if(reward.RequiredDepth>finalDepth)
+                        if(reward.RequiredDepth>finalDepth || battleProgress && !bossDepths.Contains(reward.RequiredDepth))
                             throw new InvalidOperationException("Season reward is beyond the authored route.");
                     rulesets.Add(ruleset);rewardCatalogs.Add(rewardCatalog);
                 }

@@ -54,8 +54,12 @@ namespace IBM.Tests.EditMode
             Assert.That(view.Entry.Available, Is.True);
             Assert.That(view.ClosesUtc, Is.EqualTo(Closes));
             Assert.That(view.LocationCount, Is.EqualTo(8));
-            Assert.That(view.GoalDepth, Is.EqualTo(560));
-            Assert.That(view.Rewards, Is.Empty);
+            Assert.That(view.GoalDepth, Is.EqualTo(80));
+            Assert.That(view.StageMilestones, Is.EqualTo(Enumerable.Range(1,8).Select(n => n * 10)));
+            Assert.That(view.Rewards.Select(x => (x.RequiredDepth,x.TargetId.Value)), Is.EqualTo(new[]
+            {
+                (40,"skin.snowman"), (80,"skin.christmas_defender")
+            }));
 
             var result = session.ExecutePersisted(Reset(session, "go", 123), _ => { }, winter.Balance);
             Assert.That(result.Status, Is.EqualTo(CommandStatus.Applied), result.Reason);
@@ -63,7 +67,17 @@ namespace IBM.Tests.EditMode
             Assert.That(state.Run.SeasonId, Is.EqualTo(SeasonId));
             Assert.That(state.Run.SelectedStageId, Is.EqualTo(view.RouteStageIds[0]));
             Assert.That(state.Offline.AccountedThroughUtc, Is.EqualTo(Opens.ToString("O")));
-            Assert.That(session.ReadWorldScreen().Locations.Count, Is.EqualTo(8));
+            var locations = session.ReadWorldScreen().Locations;
+            Assert.That(locations.Count, Is.EqualTo(8));
+            foreach (var location in locations)
+            {
+                var route = location.Stages.TakeWhile(stage => !stage.Boss).ToArray();
+                Assert.That(route.Length, Is.EqualTo(9));
+                Assert.That(route.All(stage => stage.Required == 1), Is.True);
+                var boss = location.Stages.Single(stage => stage.Boss);
+                Assert.That(boss.Required, Is.EqualTo(1));
+                Assert.That(boss.RequiredStageId, Is.EqualTo(route.Last().Id));
+            }
             Assert.That(session.ReadSeasonContent().Single().CurrentStage, Is.EqualTo(1));
             Assert.That(session.ReadSkinContent().Count, Is.EqualTo(5));
 
@@ -129,16 +143,25 @@ namespace IBM.Tests.EditMode
         [Test]
         public void SeasonalClearDoesNotUseCampaignProgressAndFinalBossUnlocksFarm()
         {
-            foreach (int n in new[] { 1, 8 })
+            foreach (int n in new[] { 1, 4, 8 })
             {
                 var location = Content.Locations[new ContentId(WinterCampaign.LocationId(n))];
                 var boss = location.StageIds.Single(id => Content.Stages[id].IsBossStage);
+                var beforeBoss = StartedAt(location.StageIds[8], 1492);
+                var preceding = Prepare(beforeBoss);
+                beforeBoss.BeginEncounter(preceding.Combat, generationRandom: preceding.GenerationRandom);
+                var preBossState = campaign.Cleared(beforeBoss.CaptureAtSafePoint());
+                beforeBoss = winter.CreateSession(preBossState, confirmedUtc: () => clock);
+                var rewards = new CatalogEncounterRewardPolicy(Content, new ProceduralGearGenerator(Content, winter.Balance));
+                beforeBoss.ResolveEncounterClear(rewards);
+                Assert.That(beforeBoss.ReadSeasonContent().Single().HighestOnlineDepth, Is.EqualTo(n * 10 - 1));
+                Assert.That(beforeBoss.ReadSkinContent().Any(x => x.Id.Value == (n == 8 ? "skin.christmas_defender" : "skin.snowman") && x.Owned), Is.False);
+
                 var session = StartedAt(boss, 1492);
                 var prepared = Prepare(session);
                 session.BeginEncounter(prepared.Combat, generationRandom: prepared.GenerationRandom);
                 var state = campaign.Cleared(session.CaptureAtSafePoint());
                 session = winter.CreateSession(state, confirmedUtc: () => clock);
-                var rewards = new CatalogEncounterRewardPolicy(Content, new ProceduralGearGenerator(Content, winter.Balance));
                 var clear = session.ResolveEncounterClear(rewards);
                 Assert.That(clear.StageCompleted, Is.True);
                 var after = session.CaptureAtSafePoint();
@@ -147,8 +170,13 @@ namespace IBM.Tests.EditMode
                 Assert.That(after.Run.SelectedStageId, Is.EqualTo(expected));
                 Assert.That(after.Account.DefeatedBosses.Contains(boss), Is.False);
                 Assert.That(after.Account.HighestResetDepth, Is.Zero);
-                Assert.That(session.ReadSeasonContent().Single().HighestOnlineDepth, Is.EqualTo(n * 70));
-                Assert.That(session.ReadSeasonContent().Single().ProcessedRewards, Is.Empty);
+                var season = session.ReadSeasonContent().Single();
+                Assert.That(season.HighestOnlineDepth, Is.EqualTo(n * 10));
+                Assert.That(season.ProcessedRewards.Count, Is.EqualTo(n == 8 ? 2 : n == 4 ? 1 : 0));
+                Assert.That(session.ReadSkinContent().Single(x => x.Id.Value == "skin.snowman").Owned, Is.EqualTo(n >= 4));
+                Assert.That(session.ReadSkinContent().Single(x => x.Id.Value == "skin.christmas_defender").Owned, Is.EqualTo(n == 8));
+                var restored = winter.CreateSession(RoundTrip(after), confirmedUtc: () => clock);
+                Assert.That(restored.ReadSeasonContent().Single().ProcessedRewards.Count, Is.EqualTo(season.ProcessedRewards.Count));
             }
         }
 
@@ -194,6 +222,12 @@ namespace IBM.Tests.EditMode
                 Assert.That(world.EnemyPortrait(enemy.Id.Value), Is.Not.Null, enemy.Id.Value);
             }
             foreach (var skin in winter.Skins.All) Assert.That(hero.Sprite(skin.Id.Value), Is.Not.Null);
+            var season = Ready().ReadSeasonContent().Single();
+            var markers = SeasonEventPresenter.BuildMilestones(theme, season, 0);
+            Assert.That(markers.Count, Is.EqualTo(8));
+            Assert.That(markers.Single(x => x.Threshold == 40).Rewards.Single().Icon, Is.EqualTo(hero.Sprite("skin.snowman")));
+            Assert.That(markers.Single(x => x.Threshold == 80).Rewards.Single().Icon, Is.EqualTo(hero.Sprite("skin.christmas_defender")));
+            Assert.That(markers.Where(x => x.Threshold != 40 && x.Threshold != 80).All(x => x.Rewards.Count == 0), Is.True);
         }
 
         GameSession Ready()
@@ -219,7 +253,7 @@ namespace IBM.Tests.EditMode
         {
             var ready = session.ReadResetPreparation(winter.Balance);
             return new ConfirmResetCommand(op, session.ReadView().Revision, ready.RunId, ready.ContextId,
-                Array.Empty<ContentId>(), "winter-next", seed, Opens.AddDays(-30), "run." + SeasonId, "1");
+                Array.Empty<ContentId>(), "winter-next", seed, Opens.AddDays(-30), "run." + SeasonId, "2");
         }
 
         PreparedCatalogEncounter Prepare(GameSession session) =>

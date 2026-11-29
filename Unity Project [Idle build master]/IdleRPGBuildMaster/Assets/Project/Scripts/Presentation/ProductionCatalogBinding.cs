@@ -42,7 +42,7 @@ namespace IBM.Presentation
             SeasonRewards=compiledSeasons.Rewards;
             Codec = new UnityJsonSaveCodec(expectedResetTuningHash: ResetTuning.Hash,
                 additiveContentBase: winterRoute == null ? null : campaign,
-                additiveContentTarget: winterRoute == null ? null : Content.MechanicalHash);
+                additiveContentTarget: winterRoute == null ? null : Content.MechanicalHash, skinBonuses: Skins);
             Achievements = new StatAchievementUnlockPolicy(Content,Balance,true);
         }
 

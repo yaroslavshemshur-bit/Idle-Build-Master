@@ -85,7 +85,7 @@ namespace IBM.Presentation.UI
             var countdownRect = countdown.rectTransform;
             countdownRect.anchorMin = new Vector2(data.Remaining.HasValue ? .659f : .227f, countdownRect.anchorMin.y);
             countdown.text = data.Remaining.HasValue ? FormatTime(data.Remaining.Value) : T(data.Status == "closedActive" ? "closed" : data.Status);
-            progressTitle.text = T("progress");
+            progressTitle.text = T(data.CountsBattles ? "battles" : "progress");
             progressValue.text = $"{data.Depth} / {data.Goal}";
             startText.text = hasStartAction ? T("start") : T(data.Status == "closedActive" ? "closed" : data.Status);
             footer.text = T(data.Status == "open" ? (hasStartAction ? "hint" : "entryInfo") : data.Status);
@@ -196,6 +196,7 @@ namespace IBM.Presentation.UI
         public TimeSpan? Remaining;
         public int? SeasonYear;
         public int Stage, StageCount, Depth, Goal;
+        public bool CountsBattles;
         public IReadOnlyList<SeasonMilestone> Milestones;
     }
 

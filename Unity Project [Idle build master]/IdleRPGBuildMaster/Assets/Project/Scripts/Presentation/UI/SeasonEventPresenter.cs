@@ -150,17 +150,8 @@ namespace IBM.Presentation.UI
                     StageCount = season.LocationCount,
                     Depth = season.HighestOnlineDepth,
                     Goal = season.GoalDepth,
-                    Milestones = season.Rewards.GroupBy(x => new { x.MilestoneId, x.RequiredDepth })
-                        .OrderBy(x => x.Key.RequiredDepth).Select(group =>
-                        {
-                            var rewards = group.Select(reward => Card(theme, season, reward)).ToArray();
-                            return new SeasonMilestone
-                            {
-                                Threshold = group.Key.RequiredDepth,
-                                Processed = rewards.All(x => x.Processed),
-                                Rewards = rewards
-                            };
-                        }).ToArray()
+                    CountsBattles = season.StageMilestones.Count > 0,
+                    Milestones = BuildMilestones(theme, season, season.HighestOnlineDepth)
                 };
             }
             data.Stage = season.CurrentStage;
@@ -174,6 +165,33 @@ namespace IBM.Presentation.UI
                 opensLater ? season.OpensUtc - utc : season.ClosesUtc - utc;
         }
 
+        public static IReadOnlyList<SeasonMilestone> BuildMilestones(SeasonEventPresentation theme,
+            SeasonContentView season, int depth)
+        {
+            if (season.StageMilestones.Count > 0)
+            {
+                var byDepth = season.Rewards.ToLookup(reward => reward.RequiredDepth);
+                return season.StageMilestones.Select(threshold => new SeasonMilestone
+                {
+                    Threshold = threshold,
+                    Processed = depth >= threshold,
+                    Rewards = byDepth[threshold].Select(reward => Card(theme, season, reward)).ToArray()
+                }).ToArray();
+            }
+
+            return season.Rewards.GroupBy(reward => new { reward.MilestoneId, reward.RequiredDepth })
+                .OrderBy(group => group.Key.RequiredDepth).Select(group =>
+                {
+                    var cards = group.Select(reward => Card(theme, season, reward)).ToArray();
+                    return new SeasonMilestone
+                    {
+                        Threshold = group.Key.RequiredDepth,
+                        Processed = cards.All(card => card.Processed),
+                        Rewards = cards
+                    };
+                }).ToArray();
+        }
+
         static SeasonRewardCardData Card(SeasonEventPresentation theme, SeasonContentView season, SeasonRewardDefinition reward)
         {
             bool processed = season.ProcessedRewards.ContainsKey(SeasonProgressState.RewardKey(reward.MilestoneId, reward.RewardId));
@@ -185,6 +203,8 @@ namespace IBM.Presentation.UI
                 {
                     SeasonRewardKind.Crystals => string.Format(SeasonEventWindow.T("crystals"), reward.Amount),
                     SeasonRewardKind.Power => SeasonEventWindow.PowerRewardLabel(GameLocalization.Text(reward.TargetId.Value)),
+                    SeasonRewardKind.Skin => GameLocalization.Text("wardrobe.name." + reward.TargetId.Value,
+                        GameLocalization.Text(reward.TargetId.Value)),
                     _ => GameLocalization.Text(reward.TargetId.Value)
                 },
                 Icon = icon,

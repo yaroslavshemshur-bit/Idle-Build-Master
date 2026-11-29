@@ -84,6 +84,7 @@
     {"key":"season.window.ends","text":"До конца входа:"},
     {"key":"season.window.stage","text":"Этап {0} / {1}"},
     {"key":"season.window.route","text":"Этапов: {0}"},
+    {"key":"season.window.battles","text":"Победы в боях"},
     {"key":"season.window.progress","text":"Прогресс события"},
     {"key":"season.window.start","text":"Сброс и старт события"},
     {"key":"season.window.destination","text":"Следующий забег: событие"},

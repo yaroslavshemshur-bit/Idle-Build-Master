@@ -3,6 +3,10 @@ using TMPro;
 using System;
 using System.IO;
 using System.Linq;
+using IBM.Application;
+using IBM.Authoring;
+using IBM.Infrastructure;
+using IBM.Presentation;
 using IBM.Presentation.UI;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -16,7 +20,6 @@ namespace IBM.Editor.UI
         const string Prefix = "IBM.SeasonPreview.";
         const string SaveOverride = "IBM_TEST_SAVE_DIRECTORY";
         const string ThemePath = "Assets/Project/Art/UI/SeasonEvent/Christmas/ChristmasEventPresentation.asset";
-        const string PreviewArt = "Assets/Project/Editor/SeasonEventArt/";
         static SeasonEventWindow window;
         static int captureStep;
         static int initialFrame;
@@ -33,22 +36,22 @@ namespace IBM.Editor.UI
         public static void Capture() => Begin(true);
 
         [MenuItem("IBM/UI/Christmas Event/No Progress")]
-        static void NoProgress() => Show("open", 0, 6, 1);
+        static void NoProgress() => Show("open", 0, 1);
 
         [MenuItem("IBM/UI/Christmas Event/Midseason Progress")]
-        static void Midseason() => Show("open", 349, 6, 4);
+        static void Midseason() => Show("open", 35, 4);
 
         [MenuItem("IBM/UI/Christmas Event/Closed Entry, Active Run")]
-        static void Closed() => Show("closedActive", 349, 6, 4);
+        static void Closed() => Show("closedActive", 35, 4);
 
         [MenuItem("IBM/UI/Christmas Event/Unconfirmed Time")]
-        static void Unconfirmed() => Show("timeUnavailable", 0, 6, 0);
+        static void Unconfirmed() => Show("timeUnavailable", 0, 0);
 
         [MenuItem("IBM/UI/Christmas Event/Short, Completed Track")]
-        static void Completed() => Show("open", 560, 3, 8);
+        static void Completed() => Show("open", 80, 8);
 
         [MenuItem("IBM/UI/Christmas Event/Restarted Run and Two Seasons")]
-        static void Restarted() => Show("open", 510, 8, 1, () => Show("closedActive", 560, 6, 7, Restarted));
+        static void Restarted() => Show("open", 58, 1, () => Show("closedActive", 80, 8, Restarted));
 
         static void Begin(bool capture)
         {
@@ -62,8 +65,26 @@ namespace IBM.Editor.UI
             Directory.CreateDirectory(profile);
             Environment.SetEnvironmentVariable(SaveOverride, profile);
             EditorSceneManager.playModeStartScene = AssetDatabase.LoadAssetAtPath<SceneAsset>("Assets/Scenes/HeroScreen.unity");
-            try { EditorApplication.EnterPlaymode(); }
+            try
+            {
+                SeedPreviewProfile(profile);
+                EditorApplication.EnterPlaymode();
+            }
             catch { Restore(); throw; }
+        }
+
+        static void SeedPreviewProfile(string profile)
+        {
+            const string authoring = "Assets/Project/Content/Authoring/";
+            var content = AssetDatabase.LoadAssetAtPath<GameContentAsset>(authoring + "GameContent.asset");
+            var balance = AssetDatabase.LoadAssetAtPath<BalanceTuningAsset>(authoring + "Tuning/BalanceTuning.asset");
+            var reset = Resources.Load<BalanceTuningAsset>("ResetBalanceTuning");
+            Resources.Load<CollectionTuningAsset>("CollectionTuning").Apply();
+            var binding = new ProductionCatalogBinding(content, balance, ResetTuning.Compile(reset.Compile()),
+                Resources.Load<SkinCatalogAsset>("SkinCatalog"), Resources.Load<SeasonCatalogAsset>("SeasonCatalog"));
+            var state = GameSession.CreateFreshState(binding.Content, binding.Versions, Guid.NewGuid().ToString("N"), 349, DateTime.UtcNow);
+            state.Account.Tutorial = TutorialProgress.None;
+            binding.CreateSaves(new FileSaveStore(profile)).Save(binding.CreateSession(state));
         }
 
         static void StateChanged(PlayModeStateChange state)
@@ -115,35 +136,47 @@ namespace IBM.Editor.UI
                 case 0:
                     Directory.CreateDirectory(Evidence);
                     SetGameViewSize(1206, 2622);
+                    GameLocalization.SetPreviewLanguage("ru");
+                    break;
+                case 1:
+                    var view = UnityEngine.Object.FindAnyObjectByType<HeroScreenView>();
+                    var bells = view.transform.Find("Season Event Bells");
+                    var wardrobe = view.transform.Find("SkinHudEntry(Clone)");
+                    if (!bells || !bells.gameObject.activeInHierarchy || !wardrobe || !wardrobe.gameObject.activeInHierarchy)
+                        throw new InvalidOperationException("The combat HUD must show both the bells and wardrobe.");
+                    if (!Save("Christmas-Combat-HUD-1206x2622-RU.png",1206,2622)) captureStep--;
+                    break;
+                case 2:
                     GameLocalization.SetPreviewLanguage("en");
                     Midseason();
                     break;
-                case 1:
+                case 3:
                     if (!Save("Christmas-1206x2622-EN.png", 1206, 2622)) captureStep--;
                     break;
-                case 2:
+                case 4:
                     if (!window.nextButton.gameObject.activeSelf) throw new InvalidOperationException("Expected more rewards.");
                     window.nextButton.onClick.Invoke();
+                    window.nextButton.onClick.Invoke();
                     break;
-                case 3:
+                case 5:
                     if (!window.previousButton.gameObject.activeSelf) throw new InvalidOperationException("Expected scroll to advance.");
                     if (!Save("Christmas-1206x2622-EN-scroll-end.png", 1206, 2622)) captureStep--;
                     break;
-                case 4:
+                case 6:
                     window.closeButton.onClick.Invoke();
                     if (window.gameObject.activeSelf) throw new InvalidOperationException("The close button did not dismiss the modal.");
                     SetGameViewSize(1080, 1920);
                     GameLocalization.SetPreviewLanguage("ru");
                     Midseason();
                     break;
-                case 5:
+                case 7:
                     if (!Save("Christmas-1080x1920-RU.png", 1080, 1920)) captureStep--;
                     break;
-                case 6:
+                case 8:
                     Closed();
                     if (window.startButton.interactable) throw new InvalidOperationException("Closed entry must disable the action.");
                     break;
-                case 7:
+                case 9:
                     if (!Save("Christmas-1080x1920-RU-closed.png", 1080, 1920)) captureStep--;
                     break;
                 default:
@@ -242,7 +275,7 @@ namespace IBM.Editor.UI
             finally { UnityEngine.Object.DestroyImmediate(sample); }
         }
 
-        static void Show(string status, int depth, int count, int stage, Action switchSeason = null)
+        static void Show(string status, int depth, int stage, Action switchSeason = null)
         {
             if (!EditorApplication.isPlaying || !SessionState.GetBool(Prefix + "Active", false)) return;
             var theme = AssetDatabase.LoadAssetAtPath<SeasonEventPresentation>(ThemePath);
@@ -252,53 +285,24 @@ namespace IBM.Editor.UI
                 window = UnityEngine.Object.Instantiate(theme.window, safe.transform);
             }
             window.transform.SetAsLastSibling();
-            bool russian = GameLocalization.Language == "ru";
-            int[] thresholds = { 70, 140, 350, 420, 560, 560, 560, 560 };
-            string[] labels =
-            {
-                "×100", russian ? "Снеговик" : "Snowman\nHero Skin",
-                string.Format(SeasonEventWindow.T("crystals"), 300),
-                SeasonEventWindow.PowerRewardLabel(russian ? "Метель" : "Blizzard"),
-                russian ? "Костюм Санты" : "Santa\nHero Skin",
-                "×350", "×500", "×750"
-            };
-            Sprite[] icons =
-            {
-                theme.crystals,
-                AssetDatabase.LoadAssetAtPath<Sprite>(PreviewArt + "Snowman.png") ?? theme.fallbackReward,
-                theme.crystals, AssetDatabase.LoadAssetAtPath<Sprite>(PreviewArt + "Blizzard.png") ?? theme.fallbackReward,
-                AssetDatabase.LoadAssetAtPath<Sprite>(PreviewArt + "Santa.png") ?? theme.fallbackReward,
-                theme.crystals, theme.crystals, theme.crystals
-            };
+            var season = UnityEngine.Object.FindAnyObjectByType<GameRoot>().Session.ReadSeasonContent().Single();
+            var milestones = SeasonEventPresenter.BuildMilestones(theme, season, depth);
+            // Use the authored catalog and clock boundaries, with a fixed UTC fixture for repeatable captures.
+            var sampleUtc = season.OpensUtc.Value.AddDays(14);
             var data = new SeasonWindowData
             {
                 Title = GameLocalization.Text(theme.localizationPrefix + "title"),
                 Subtitle = GameLocalization.Text(theme.localizationPrefix + "subtitle"),
                 Description = GameLocalization.Text(theme.localizationPrefix + "description"),
                 Status = status,
-                Remaining = status == "open" ? TimeSpan.FromHours(134) : null,
+                Remaining = status == "open" ? season.ClosesUtc - sampleUtc : null,
                 Depth = depth,
-                Goal = thresholds[count - 1],
+                Goal = season.GoalDepth,
+                CountsBattles = true,
                 Stage = stage,
                 SeasonYear = switchSeason == null ? null : status == "open" ? 2027 : 2026,
-                StageCount = 8,
-                Milestones = Enumerable.Range(0, count).Select(i =>
-                {
-                    int threshold = thresholds[i];
-                    bool processed = depth >= threshold;
-                    return new SeasonMilestone
-                    {
-                        Threshold = threshold,
-                        Processed = processed,
-                        Rewards = new[] { new SeasonRewardCardData
-                        {
-                            Label = labels[i],
-                            Icon = icons[i],
-                            Premium = i == 1 || i == 4,
-                            Processed = processed
-                        }}
-                    };
-                }).ToArray()
+                StageCount = season.LocationCount,
+                Milestones = milestones
             };
             window.Open(data, () => Debug.Log("Preview action selected. The game session is unchanged."), switchSeason);
         }
@@ -327,8 +331,12 @@ namespace IBM.Editor.UI
             ConfigureSprites();
             var standard = ExistingOrSave("StandardEventRewardCard", () => Card(false));
             var premium = ExistingOrSave("PremiumEventRewardCard", () => Card(true));
-            var milestone = ExistingOrSave("EventMilestoneItem", () => Milestone(standard, premium));
-            var window = ExistingOrSave("ChristmasEventWindow", () => Window(milestone));
+            var existingMilestone = AssetDatabase.LoadAssetAtPath<GameObject>(Prefabs + "EventMilestoneItem.prefab");
+            bool reviseMilestone = existingMilestone && !existingMilestone.GetComponent<SeasonMilestoneItem>().connector;
+            var milestone = ExistingOrSave("EventMilestoneItem", () => Milestone(standard, premium), reviseMilestone);
+            var existingWindow = AssetDatabase.LoadAssetAtPath<GameObject>(Prefabs + "ChristmasEventWindow.prefab");
+            bool revise = existingWindow && (reviseMilestone || !existingWindow.GetComponentInChildren<Mask>(true));
+            var window = ExistingOrSave("ChristmasEventWindow", () => Window(milestone), revise);
             var entry = ExistingOrSave("SeasonEventShortcut", Shortcut);
             var theme = AssetDatabase.LoadAssetAtPath<SeasonEventPresentation>(Theme);
             if (theme == null)
@@ -342,6 +350,11 @@ namespace IBM.Editor.UI
                 theme.fallbackReward = Sprite("D01");
                 AssetDatabase.CreateAsset(theme, Theme);
             }
+            if (theme.window != window)
+            {
+                theme.window = window;
+                EditorUtility.SetDirty(theme);
+            }
             if (AssetDatabase.LoadAssetAtPath<SeasonEventPresentationCatalog>(Catalog) == null)
             {
                 var catalog = ScriptableObject.CreateInstance<SeasonEventPresentationCatalog>();
@@ -351,11 +364,11 @@ namespace IBM.Editor.UI
             AssetDatabase.SaveAssets();
         }
 
-        static T ExistingOrSave<T>(string name, System.Func<T> build) where T : Component
+        static T ExistingOrSave<T>(string name, System.Func<T> build, bool revise = false) where T : Component
         {
             string path = Prefabs + name + ".prefab";
             var existing = AssetDatabase.LoadAssetAtPath<GameObject>(path)?.GetComponent<T>();
-            if (existing != null) return existing;
+            if (existing != null && !revise) return existing;
             var root = build().gameObject;
             try
             {
@@ -382,11 +395,14 @@ namespace IBM.Editor.UI
             shade.gameObject.AddComponent<CanvasDimmer>();
             var frame = Panel("Frame", root, "Core05", .018f, .171f, .982f, .908f, 1);
             var body = frame.rectTransform;
-            Graphic("Story Sky", body, .014f, .011f, .986f, .063f, Sprite("StorySky"));
-            var story = Rect("Story Crop", body, .014f, .061f, .986f, .399f);
+            var artMask = Panel("Rounded Art Mask", body, "RoundedEventArtMask", .014f, .011f, .986f, .989f, 1);
+            artMask.gameObject.AddComponent<Mask>().showMaskGraphic = false;
+            var art = artMask.rectTransform;
+            Graphic("Story Sky", art, 0, 0, 1, .054f, Sprite("StorySky"));
+            var story = Rect("Story Crop", art, 0, .051f, 1, .397f);
             story.gameObject.AddComponent<RectMask2D>();
             Cover("Story Banner", story, "Core02");
-            var decoration = Rect("Footer Crop", body, .014f, .813f, .986f, .989f);
+            var decoration = Rect("Footer Crop", art, 0, .820f, 1, 1);
             decoration.gameObject.AddComponent<RectMask2D>();
             Cover("Footer Decoration", decoration, "Core04");
             Picture("Header Artwork", body, "Core01", .071f, -.067f, .913f, .095f);
@@ -414,14 +430,14 @@ namespace IBM.Editor.UI
             window.otherSeason.gameObject.SetActive(false);
 
             var description = Panel("Description Panel", body, "C02", .017f, .385f, .983f, .458f, 1.6f).rectTransform;
-            Picture("Left Snowflake", description, "D02", .036f, .24f, .096f, .75f);
-            Picture("Right Snowflake", description, "D02", .904f, .24f, .964f, .75f);
+            Picture("Left Snowflake", description, "DescriptionFlake", .039f, .26f, .095f, .74f);
+            Picture("Right Snowflake", description, "DescriptionFlake", .905f, .26f, .961f, .74f);
             window.description = Label("Description", description, .105f, .09f, .895f, .90f, 32, Ink, false, true);
             window.description.textWrappingMode = TextWrappingModes.Normal;
 
             var parchment = Panel("Progress and Rewards", body, "C04", .021f, .468f, .979f, .822f, 1.2f).rectTransform;
             var progress = Panel("Progress Panel", parchment, "C03", .02f, .027f, .98f, .218f, 1.85f).rectTransform;
-            Picture("Progress Snowflake", progress, "D01", .026f, .056f, .125f, .92f);
+            Picture("Progress Snowflake", progress, "ProgressFlake", .023f, .016f, .136f, .935f);
             window.progressTitle = Label("Progress Title", progress, .153f, .054f, .623f, .46f, 40, Color.white, true);
             window.progressTitle.alignment = TextAlignmentOptions.MidlineLeft;
             window.progressValue = Label("Progress Value", progress, .627f, .054f, .956f, .46f, 40, Color.white, true, true);
@@ -457,7 +473,7 @@ namespace IBM.Editor.UI
                 highlightedSprite = Sprite("E01"), selectedSprite = Sprite("E01"),
                 pressedSprite = Sprite("E02"), disabledSprite = Sprite("E03")
             };
-            Picture("Swords", action.rectTransform, "D04", .059f, .10f, .205f, .87f);
+            Picture("Swords", action.rectTransform, "D04", .068f, .173f, .193f, .800f);
             window.startText = Label("Action Label", action.rectTransform, .217f, .08f, .955f, .865f,
                 50, new Color(.15f, .058f, .02f));
             window.startText.fontStyle = FontStyles.Bold;
@@ -479,7 +495,8 @@ namespace IBM.Editor.UI
             var group = item.cards.gameObject.AddComponent<HorizontalLayoutGroup>();
             group.childControlWidth = group.childControlHeight = true;
             group.childForceExpandWidth = group.childForceExpandHeight = true;
-            Picture("Connector", root, "B08", .467f, .592f, .533f, .816f).color = new Color(.97f, .90f, .80f, .68f);
+            item.connector = Picture("Connector", root, "B08", .467f, .592f, .533f, .816f);
+            item.connector.color = new Color(.97f, .90f, .80f, .68f);
             item.marker = Picture("Marker", root, "B03", .33f, .742f, .67f, .851f);
             item.incomplete = Sprite("B03");
             item.completed = Sprite("B04");
@@ -638,6 +655,7 @@ namespace IBM.Editor.UI
                 Vector4 border = key switch
                 {
                     "Core05" => new Vector4(34, 38, 34, 38),
+                    "RoundedEventArtMask" => new Vector4(44, 44, 44, 44),
                     "C01" => new Vector4(55, 23, 55, 23),
                     "C02" => new Vector4(51, 31, 51, 31),
                     "C03" => new Vector4(39, 31, 39, 31),
@@ -649,7 +667,7 @@ namespace IBM.Editor.UI
                     _ => Vector4.zero
                 };
                 int max = key is "Core01" or "Core02" or "Core04" or "Core05" ? 2048 :
-                    key.StartsWith("B") || key.StartsWith("D") || key is "RewardCrystals" or "Sparkle" or "StorySky" ? 256 : 1024;
+                    key.StartsWith("B") || key.StartsWith("D") || key is "RewardCrystals" or "Sparkle" or "StorySky" or "RoundedEventArtMask" or "ProgressFlake" or "DescriptionFlake" ? 256 : 1024;
                 if (importer.textureType == TextureImporterType.Sprite && importer.spriteBorder == border &&
                     importer.maxTextureSize == max && !importer.mipmapEnabled &&
                     importer.textureCompression == TextureImporterCompression.Uncompressed) continue;

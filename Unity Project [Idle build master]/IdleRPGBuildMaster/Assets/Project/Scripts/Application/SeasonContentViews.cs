@@ -29,6 +29,7 @@ namespace IBM.Application
         public int CurrentStage { get; }
         public int LocationCount { get; }
         public int GoalDepth { get; }
+        public IReadOnlyList<int> StageMilestones { get; }
         public DateTime? OpensUtc { get; }
         public DateTime? ClosesUtc { get; }
         internal SeasonContentView(RunRulesetDefinition rules,RunOptionView entry,SeasonRewardCatalog rewards,
@@ -43,13 +44,17 @@ namespace IBM.Application
             ClosesUtc = rules.EntryClosesUtc;
             CurrentRun = run.SeasonId == entry.SeasonId;
             var locations = new List<ContentId>();
+            var milestones = new List<int>();
             foreach (var stageId in RouteStageIds)
             {
-                var location = catalog.Stages[stageId].LocationId;
+                var stage = catalog.Stages[stageId];
+                var location = stage.LocationId;
+                if (rules.BattleProgress && stage.IsBossStage) milestones.Add(rules.DepthAt(catalog,stage,1,1));
                 if (locations.Count == 0 || locations[locations.Count - 1] != location) locations.Add(location);
                 if (CurrentRun && stageId == run.SelectedStageId) CurrentStage = locations.Count;
             }
             LocationCount = locations.Count;
+            StageMilestones = milestones.AsReadOnly();
             GoalDepth = rules.DepthAt(catalog, catalog.Stages[RouteStageIds[RouteStageIds.Count - 1]], 1, 1);
         }
     }

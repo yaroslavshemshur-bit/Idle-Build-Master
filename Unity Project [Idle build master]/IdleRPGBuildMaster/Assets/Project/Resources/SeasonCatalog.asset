@@ -15,10 +15,24 @@ MonoBehaviour:
   includeWinterCampaign: 1
   events:
   - eventId: event.winter
-    baseRevision: 1
+    baseRevision: 2
     maximumEntryDays: 41
     baseRouteStageIds: []
-    baseRewards: []
+    baseRewards:
+    - milestoneId: stage-04
+      rewardId: snowman
+      targetId: skin.snowman
+      requiredDepth: 40
+      kind: 1
+      amount: 0
+      duplicateSkinCrystals: 0
+    - milestoneId: stage-08
+      rewardId: santa
+      targetId: skin.christmas_defender
+      requiredDepth: 80
+      kind: 1
+      amount: 0
+      duplicateSkinCrystals: 0
     baseUseLocationMilestones: 1
     windows:
     - year: 2026

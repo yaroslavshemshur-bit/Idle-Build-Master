@@ -84,6 +84,7 @@
     {"key":"season.window.ends","text":"Event Ends In:"},
     {"key":"season.window.stage","text":"Stage {0} / {1}"},
     {"key":"season.window.route","text":"{0} stages"},
+    {"key":"season.window.battles","text":"Battles Won"},
     {"key":"season.window.progress","text":"Event Progress"},
     {"key":"season.window.start","text":"Reset & Start Event Run"},
     {"key":"season.window.destination","text":"Next run: Season Event"},

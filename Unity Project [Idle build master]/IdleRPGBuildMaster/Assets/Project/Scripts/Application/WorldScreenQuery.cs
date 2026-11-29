@@ -137,12 +137,16 @@ namespace IBM.Application
                     foreach (var item in facts.finds)
                         if (discoveredItems.Contains(item)) known.Add(item);
                     bool unknown = known.Count != facts.finds.Count;
-                    string reason=WorldStageReason(id);int index=IndexOf(location.StageIds,id);
+                    string reason=WorldStageReason(id);
+                    int index=route == null ? IndexOf(location.StageIds,id) : route.IndexOf(id);
+                    var sequence=route?.RouteStageIds ?? location.StageIds;
+                    string previous=index>0 && _catalog.Stages[sequence[index-1]].LocationId==location.Id
+                        ? sequence[index-1].Value : null;
                     _state.Run.StageRequiredClears.TryGetValue(id,out long clears);
                     stages.Add(WithRewards(new WorldStageData{Id=id.Value,LocationId=location.Id.Value,Number=stage.IsBossStage?ordinary+1:ordinary,
                         Boss=stage.IsBossStage,Current=id==_state.Run.SelectedStageId,Completed=_state.Run.CompletedStages.Contains(id),
                         EnablesAutoPush=reason==null&&id!=_state.Run.SelectedStageId&&IsFurthestWorldStage(_state.Run,id),
-                        Accessible=reason==null,Reason=reason,RequiredStageId=index>0?location.StageIds[index-1].Value:null,
+                        Accessible=reason==null,Reason=reason,RequiredStageId=previous,
                         Required=StageTraversal.Required(_state.Run,stage,_state.Account),Clears=clears,
                         Enemies=facts.enemies,KnownFinds=known.AsReadOnly(),UnknownFinds=unknown},stage));
                 }

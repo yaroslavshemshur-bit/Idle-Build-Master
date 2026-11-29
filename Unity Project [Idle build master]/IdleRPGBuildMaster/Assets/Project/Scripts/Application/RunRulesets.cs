@@ -19,13 +19,14 @@ namespace IBM.Application
         public string RewardHash { get; }
         public IReadOnlyList<ContentId> RouteStageIds { get; }
         public bool UseLocationMilestones { get; }
+        public bool BattleProgress { get; }
         public ContentId StartingStageId { get; }
         public DateTime? EntryOpensUtc { get; }
         public DateTime? EntryClosesUtc { get; }
 
         public RunRulesetDefinition(string id, string revision, string scope, ContentId startingStage,
             string seasonId = null, DateTime? opensUtc = null, DateTime? closesUtc = null,
-            IEnumerable<ContentId> routeStageIds = null,bool useLocationMilestones=false,string rewardHash=null)
+            IEnumerable<ContentId> routeStageIds = null,bool useLocationMilestones=false,string rewardHash=null,bool battleProgress=false)
         {
             if (string.IsNullOrWhiteSpace(id) || string.IsNullOrWhiteSpace(revision) ||
                 string.IsNullOrWhiteSpace(scope) || string.IsNullOrWhiteSpace(startingStage.Value) ||
@@ -40,6 +41,7 @@ namespace IBM.Application
             SeasonId = seasonId; EntryOpensUtc = opensUtc; EntryClosesUtc = closesUtc;
             UseLocationMilestones=useLocationMilestones;
             RewardHash=rewardHash;
+            BattleProgress=battleProgress;
             var route=new List<ContentId>(routeStageIds??new[]{startingStage});
             if(route.Count==0||route[0]!=startingStage)throw new ArgumentException("Run route must start at its starting stage.");
             var unique=new HashSet<ContentId>();
@@ -50,6 +52,7 @@ namespace IBM.Application
             var canonical=new StringBuilder(id).Append('\n').Append(revision).Append('\n').Append(scope).Append('\n')
                 .Append(seasonId??"").Append('\n').Append(useLocationMilestones?'1':'0').Append('\n')
                 .Append(rewardHash??"").Append('\n');
+            if (BattleProgress) canonical.Append("battle-progress-v1\n");
             foreach(var stage in route)canonical.Append(stage.Value).Append('\n');
             using(var sha=SHA256.Create())MechanicalHash=BitConverter.ToString(sha.ComputeHash(
                 Encoding.UTF8.GetBytes(canonical.ToString()))).Replace("-","").ToLowerInvariant();
@@ -78,6 +81,8 @@ namespace IBM.Application
                 throw new ArgumentOutOfRangeException(nameof(cleared));
             int target=IndexOf(stage.Id);
             if(target<0)throw new InvalidOperationException("Stage is not in the active run route.");
+            if (BattleProgress)
+                return Math.Min(target + 1, RouteStageIds.Count - 1);
             int locationIndex=0,stageIndex=0,stageCount=0;
             ContentId previousLocation=default;
             for(int i=0;i<RouteStageIds.Count;i++)

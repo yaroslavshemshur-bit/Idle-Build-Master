@@ -347,13 +347,14 @@ bloodBarrier = N(state.Combat.BloodBarrier), healBarrier = N(state.Combat.HealBa
             return dto;
         }
 
-        public GameState ToState(ContentCatalog catalog, VersionStamp expected)
+        public GameState ToState(ContentCatalog catalog, VersionStamp expected, SkinBonusCatalog skinBonuses = null)
         {
             if (schemaVersion != expected.Schema || rulesVersion != expected.Rules || numericVersion != expected.Numeric ||
                 rngVersion != expected.Rng || contentVersion != expected.Content || mechanicalHash != catalog.MechanicalHash)
                 throw new InvalidOperationException("Save requires explicit schema/content/rules compatibility handling.");
             var account = new AccountState(profileId){RestoredFromSave=true};
             account.SkinCatalogHash=skinCatalogHash;
+            account.SkinBonuses=skinBonuses??SkinBonusCatalog.Empty;
             if(gameplaySkinIds!=null)Add(account.Skins.Gameplay,gameplaySkinIds);
             if(paidSkinIds!=null)Add(account.Skins.Paid,paidSkinIds);
             if(unseenSkinIds!=null)Add(account.Skins.Unseen,unseenSkinIds);
