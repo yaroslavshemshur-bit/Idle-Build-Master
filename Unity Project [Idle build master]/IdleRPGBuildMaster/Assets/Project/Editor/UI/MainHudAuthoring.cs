@@ -32,6 +32,13 @@ namespace IBM.Editor.UI
             theme.hudEntryIcon = Sprite(9);
             EditorUtility.SetDirty(theme);
 
+            ApplyLayout();
+            EnsureAtlas();
+            AssetDatabase.SaveAssets();
+        }
+
+        public static void ApplyLayout()
+        {
             var root = PrefabUtility.LoadPrefabContents(RootPrefab);
             try
             {
@@ -43,7 +50,6 @@ namespace IBM.Editor.UI
             {
                 PrefabUtility.UnloadPrefabContents(root);
             }
-            EnsureAtlas();
             AssetDatabase.SaveAssets();
         }
 
@@ -125,7 +131,7 @@ namespace IBM.Editor.UI
             reward.activityIcon = Sprite(6);
             reward.icon.sprite = reward.activityIcon;
             reward.icon.rectTransform.localScale = Vector3.one;
-            Bounds(reward.icon.rectTransform, .20f, .37f, .80f, .94f);
+            Bounds(reward.icon.rectTransform, .16f, .36f, .84f, .98f);
             Bounds(reward.label.rectTransform, .05f, .07f, .95f, .41f);
             Text(reward.label, 16, 42, Ink);
             reward.label.text = "15:00";
@@ -162,6 +168,7 @@ namespace IBM.Editor.UI
             view.location.transform.SetParent(button.transform, false);
             Bounds(view.location.rectTransform, 0, .64f, 1, 1);
             Text(view.location, 31, 63, Color.white);
+            view.location.fontStyle |= FontStyles.Bold;
             view.location.fontSharedMaterial = Outline(view.location.font);
             RemoveBinding(view.location);
 
@@ -194,7 +201,8 @@ namespace IBM.Editor.UI
             view.stage.transform.SetParent(progress.transform, false);
             view.stage.gameObject.SetActive(true);
             Bounds(view.stage.rectTransform, .10f, .54f, .90f, .88f);
-            Text(view.stage, 27, 44, Color.white);
+            Text(view.stage, 24, 44, Color.white);
+            view.stage.fontStyle |= FontStyles.Bold;
             view.stage.fontSharedMaterial = Outline(view.location.font);
             RemoveBinding(view.stage);
             view.battles.transform.SetParent(progress.transform, false);
@@ -247,8 +255,11 @@ namespace IBM.Editor.UI
         static void ConfigureEventTitle(TMP_Text title, TMP_FontAsset font)
         {
             title.fontSharedMaterial = Outline(font);
-            title.fontSizeMin = 12;
-            title.textWrappingMode = TextWrappingModes.Normal;
+            title.fontSizeMin = 17;
+            title.fontSizeMax = 41;
+            title.fontStyle |= FontStyles.Bold;
+            title.color = new Color(1f, .96f, .84f);
+            title.textWrappingMode = TextWrappingModes.NoWrap;
             Bounds(title.rectTransform, .08f, .25f, .92f, .53f);
         }
 
@@ -306,7 +317,7 @@ namespace IBM.Editor.UI
             var icon = button.transform.Find("MainHudIcon")?.GetComponent<Image>() ??
                 AddImage("MainHudIcon", button.transform, null, true);
             icon.sprite = Sprite(id);
-            Bounds(icon.rectTransform, .17f, .14f, .83f, .87f);
+            Bounds(icon.rectTransform, .125f, .086f, .875f, .924f);
         }
 
         static void SetColors(Button button)
@@ -323,13 +334,14 @@ namespace IBM.Editor.UI
         static Material Outline(TMP_FontAsset font)
         {
             var material = AssetDatabase.LoadAssetAtPath<Material>(OutlineMaterial);
-            if (material) return material;
-            material = new Material(font.material);
+            bool create = !material;
+            if (create) material = new Material(font.material);
             material.EnableKeyword(ShaderUtilities.Keyword_Outline);
-            material.SetFloat(ShaderUtilities.ID_OutlineWidth, .27f);
+            material.SetFloat(ShaderUtilities.ID_OutlineWidth, .15f);
             material.SetFloat(ShaderUtilities.ID_FaceDilate, .04f);
             material.SetColor(ShaderUtilities.ID_OutlineColor, Ink);
-            AssetDatabase.CreateAsset(material, OutlineMaterial);
+            if (create) AssetDatabase.CreateAsset(material, OutlineMaterial);
+            else EditorUtility.SetDirty(material);
             return material;
         }
 

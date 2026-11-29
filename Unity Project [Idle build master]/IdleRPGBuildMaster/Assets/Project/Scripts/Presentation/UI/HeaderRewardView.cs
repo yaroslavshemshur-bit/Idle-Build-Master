@@ -96,8 +96,8 @@ namespace IBM.Presentation.UI
                 icon.sprite = showTime ? activityIcon : crystal;
                 icon.gameObject.SetActive(true);
                 icon.rectTransform.localScale = Vector3.one;
-                icon.rectTransform.anchorMin = showTime ? new Vector2(.20f,.37f) : new Vector2(.17f,.16f);
-                icon.rectTransform.anchorMax = showTime ? new Vector2(.80f,.94f) : new Vector2(.83f,.84f);
+                icon.rectTransform.anchorMin = showTime ? new Vector2(.16f,.36f) : new Vector2(.17f,.16f);
+                icon.rectTransform.anchorMax = showTime ? new Vector2(.84f,.98f) : new Vector2(.83f,.84f);
                 label.gameObject.SetActive(showTime);
                 if (showTime)
                 {

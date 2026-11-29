@@ -1,5 +1,6 @@
 {
   "entries": [
+    {"key":"season.hud.title","text":"Событие"},
     {"key":"wardrobe.title","text":"Скины"},
     {"key":"wardrobe.count","text":"Получено: {0} / {1}"},
     {"key":"wardrobe.totals","text":"Суммарные бонусы"},

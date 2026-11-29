@@ -674,7 +674,10 @@ namespace IBM.Presentation.UI
         {
             SyncMotionContext();
             int initialCount=0;foreach(var actor in model.Actors)if(!actor.Hero)initialCount++;
+            bool crowded = combatSlots.InitialEnemyCount >= 3;
             combatSlots.Begin(model.RunId,model.EncounterToken,initialCount);
+            if (crowded != (combatSlots.InitialEnemyCount >= 3))
+                view.GetComponent<UnifiedCombatHeaderLayout>()?.SetCrowded(combatSlots.InitialEnemyCount >= 3);
             removals.Clear();foreach(var pair in actors){bool found=false;foreach(var a in model.Actors)if(a.Id==pair.Key){found=true;break;}if(!found)removals.Add(pair.Key);}
             foreach(var id in removals){combatFeedback?.FlushActor(id);var a=actors[id];ResetMotion(a);a.visual.gameObject.SetActive(false);a.hud.gameObject.SetActive(false);a.hud.inspect.onClick.RemoveAllListeners();pool.Push(a);actors.Remove(id);}
             foreach(var data in model.Actors)

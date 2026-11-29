@@ -86,7 +86,7 @@ namespace IBM.Presentation.UI
                 if (hudHasSeason)
                 {
                     var content = season.Content;
-                    var title = GameLocalization.Text(season.Theme.localizationPrefix + "title");
+                    var title = GameLocalization.Text("season.hud.title");
                     var timer = !utc.HasValue ? SeasonEventWindow.T("timeUnavailable")
                         : content.OpensUtc > utc ? SeasonEventWindow.T("opens") + "\n" + SeasonEventWindow.FormatTime(content.OpensUtc.Value - utc.Value)
                         : content.ClosesUtc > utc ? SeasonEventWindow.FormatTime(content.ClosesUtc.Value - utc.Value)

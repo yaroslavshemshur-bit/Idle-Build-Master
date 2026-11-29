@@ -1,5 +1,6 @@
 {
   "entries": [
+    {"key":"season.hud.title","text":"Event"},
     {"key":"wardrobe.title","text":"Skins"},
     {"key":"wardrobe.count","text":"Owned: {0} / {1}"},
     {"key":"wardrobe.totals","text":"Total Skin Bonuses"},
