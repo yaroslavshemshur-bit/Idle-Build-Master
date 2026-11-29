@@ -21,6 +21,8 @@ namespace IBM.Presentation.UI
         ISeasonContentPort port;
         SeasonEventPresentationCatalog catalog;
         Button shortcut;
+        SeasonHudButton hudButton;
+        bool hudHasSeason;
         SafeAreaRoot safeArea;
         SeasonEventPresentation shortcutTheme;
         SeasonEventWindow window;
@@ -37,11 +39,15 @@ namespace IBM.Presentation.UI
             port = source;
             catalog = Resources.Load<SeasonEventPresentationCatalog>("SeasonEventPresentations");
             safeArea = hero.view.GetComponentInParent<SafeAreaRoot>() ?? hero.view.GetComponentInChildren<SafeAreaRoot>(true);
+            var layout = hero.view.GetComponent<UnifiedCombatHeaderLayout>();
+            hudButton = layout && layout.season ? layout.season.GetComponent<SeasonHudButton>() : null;
+            if (hudButton) hudButton.button.onClick.AddListener(OpenDefault);
         }
 
         void Update()
         {
             if (catalog == null || port == null || safeArea == null) return;
+            if (hudButton) hudButton.SetVisible(hudHasSeason && hero.SeasonEntryVisible);
             if (Time.unscaledTime < nextRefresh) return;
             nextRefresh = Time.unscaledTime + 1;
             Refresh();
@@ -62,7 +68,7 @@ namespace IBM.Presentation.UI
             }
             var defaultSeason = seasons.FirstOrDefault(x => x.Content.Entry.Available) ??
                 seasons.FirstOrDefault(x => x.Content.CurrentRun) ?? seasons.FirstOrDefault();
-            RefreshShortcut(defaultSeason);
+            RefreshShortcut(defaultSeason, utc);
             if (!window || !window.isActiveAndEnabled) return;
             var selected = seasons.FirstOrDefault(x => x.Content.Entry.SeasonId == selectedId);
             if (selected == null) { window.Close(); return; }
@@ -71,8 +77,25 @@ namespace IBM.Presentation.UI
             window.otherSeason.gameObject.SetActive(seasons.Count > 1);
         }
 
-        void RefreshShortcut(Season season)
+        void RefreshShortcut(Season season, DateTime? utc)
         {
+            if (hudButton)
+            {
+                var emblem = season?.Theme.hudEntryIcon;
+                hudHasSeason = emblem;
+                if (hudHasSeason)
+                {
+                    var content = season.Content;
+                    var title = GameLocalization.Text(season.Theme.localizationPrefix + "title");
+                    var timer = !utc.HasValue ? SeasonEventWindow.T("timeUnavailable")
+                        : content.OpensUtc > utc ? SeasonEventWindow.T("opens") + "\n" + SeasonEventWindow.FormatTime(content.OpensUtc.Value - utc.Value)
+                        : content.ClosesUtc > utc ? SeasonEventWindow.FormatTime(content.ClosesUtc.Value - utc.Value)
+                        : SeasonEventWindow.T("closed");
+                    hudButton.Render(emblem, title, timer, hero.SeasonEntryVisible);
+                }
+                else hudButton.SetVisible(false);
+                return;
+            }
             if (season?.Theme.hudEntryIcon == null)
             {
                 if (shortcut != null) shortcut.gameObject.SetActive(false);

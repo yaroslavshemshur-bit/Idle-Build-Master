@@ -12,8 +12,11 @@ namespace IBM.Presentation.UI
         private void Awake()
         {
             LowerWindowLayout.Apply(this);
-            DisplayTypography.Apply(location,true);
-            DisplayTypography.Apply(stage,true);
+            if (!combatHeader || !combatHeader.stageProgress)
+            {
+                DisplayTypography.Apply(location,true);
+                DisplayTypography.Apply(stage,true);
+            }
             DisplayTypography.Apply(battles,true);
             DisplayTypography.Apply(panelExp,true);
             DisplayTypography.Apply(crystals,true);

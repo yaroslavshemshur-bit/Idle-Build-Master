@@ -385,6 +385,9 @@ namespace IBM.Presentation.UI
                 Cover(header.collections);
                 Cover(header.reward);
                 Cover(header.chest);
+                Cover(header.wardrobe);
+                Cover(header.pets);
+                Cover(header.season);
             }
             else
             {

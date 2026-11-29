@@ -34,7 +34,8 @@ namespace IBM.Presentation.UI
         public Button button;
         public Image icon;
         public Graphic completionIcon;
-        public Sprite clock,crystal;
+        public Sprite clock,crystal,activityIcon;
+        float nextRefresh;
         public TMP_Text label;
         IRewardsScreenPort port;HeroScreenView view;HeroScreenCatalog catalog;Func<bool> allowed;
         public static int ClaimKind(AccountRewards r)=>r.ActiveCompleted&&!r.ActivityRewardClaimed?3:0;
@@ -77,13 +78,34 @@ namespace IBM.Presentation.UI
             completionIcon.rectTransform.offsetMin=completionIcon.rectTransform.offsetMax=Vector2.zero;
             completionIcon.gameObject.SetActive(false);
         }
-        void Update()=>Refresh();
+        void Update()
+        {
+            if (Time.unscaledTime < nextRefresh) return;
+            nextRefresh = Time.unscaledTime + .2f;
+            Refresh();
+        }
         public void Refresh()
         {
             if(port==null)return;var r=port.ReadRewards();bool ready=ClaimKind(r)!=0,done=Done(r);
             RewardNotification.Set(button.transform,"OnlineRewardNotification",ready&&!port.RewardsBusy&&string.IsNullOrEmpty(port.RewardsError),22);
             if(!(completionIcon is RewardCompletionCheck))EnsureCompletionIcon();
             completionIcon.gameObject.SetActive(done);
+            if (activityIcon)
+            {
+                bool showTime = !ready && !done;
+                icon.sprite = showTime ? activityIcon : crystal;
+                icon.gameObject.SetActive(true);
+                icon.rectTransform.localScale = Vector3.one;
+                icon.rectTransform.anchorMin = showTime ? new Vector2(.20f,.37f) : new Vector2(.17f,.16f);
+                icon.rectTransform.anchorMax = showTime ? new Vector2(.80f,.94f) : new Vector2(.83f,.84f);
+                label.gameObject.SetActive(showTime);
+                if (showTime)
+                {
+                    var countdown = Countdown((port as IRewardsProgressPort)?.DisplayActiveTicks ?? r.ActiveTicks);
+                    if (label.text != countdown) label.text = countdown;
+                }
+                return;
+            }
             icon.rectTransform.localScale=Vector3.one*.8f;icon.gameObject.SetActive(true);icon.sprite=ready||done?crystal:clock;
             label.gameObject.SetActive(!ready&&!done);label.text=done?"":Countdown((port as IRewardsProgressPort)?.DisplayActiveTicks??r.ActiveTicks);
             label.fontSizeMax=done?72:40;

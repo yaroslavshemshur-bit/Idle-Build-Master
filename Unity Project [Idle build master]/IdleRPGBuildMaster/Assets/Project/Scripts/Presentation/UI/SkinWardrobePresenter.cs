@@ -26,8 +26,10 @@ namespace IBM.Presentation.UI
             presentation = Resources.Load<SkinWardrobePresentation>("SkinWardrobePresentation");
             safeArea = hero.view.GetComponentInParent<SafeAreaRoot>() ?? hero.view.GetComponentInChildren<SafeAreaRoot>(true);
             if (!presentation || !safeArea) return;
-            entry = Instantiate(presentation.entry, hero.view.transform);
-            badge = entry.transform.Find("New").gameObject;
+            var layout = hero.view.GetComponent<UnifiedCombatHeaderLayout>();
+            entry = layout && layout.wardrobe ? layout.wardrobe.GetComponent<Button>() :
+                Instantiate(presentation.entry, hero.view.transform);
+            badge = entry.transform.Find("New")?.gameObject;
             entry.onClick.AddListener(Open);
         }
 
@@ -37,7 +39,7 @@ namespace IBM.Presentation.UI
             entry.gameObject.SetActive(hero.SeasonEntryVisible && !SeasonEventWindow.BlocksCancel);
             if (Time.unscaledTime < nextRead) return;
             nextRead = Time.unscaledTime + .35f;
-            badge.SetActive(port.HasUnseenSkins);
+            RefreshBadge();
             if (window && window.isActiveAndEnabled) window.Refresh(Ordered(port.ReadWardrobe()));
         }
 
@@ -57,7 +59,13 @@ namespace IBM.Presentation.UI
             var result = command();
             window.ShowFeedback(result.Status == CommandStatus.Rejected ? result.Reason : null);
             window.Refresh(Ordered(port.ReadWardrobe()));
-            badge.SetActive(port.HasUnseenSkins);
+            RefreshBadge();
+        }
+
+        void RefreshBadge()
+        {
+            if (badge) badge.SetActive(port.HasUnseenSkins);
+            else RewardNotification.Set(entry.transform, "NewSkinNotification", port.HasUnseenSkins, 22);
         }
 
         static SkinWardrobeData Ordered(SkinWardrobeData data) => new(

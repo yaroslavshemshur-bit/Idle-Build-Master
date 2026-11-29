@@ -531,9 +531,14 @@ namespace IBM.Presentation.UI
             var resetWasActive=view.resetFlow?.Active==true;view.resetFlow?.RefreshFromPort();
             if(!resetWasActive&&view.resetFlow?.Phase==ResetFlowPhase.Result&&model.PowerOffer.Count==0)ShowPanel(GameplayPanel.Reset);
             UpdateTutorial();
-            view.location.text=catalog.Text(model.LocationId);
-            view.stage.text = CombatHeaderView.StageLabel(catalog.Text("stage"), model.LocationId, model.Stage);
-            if (view.locationButton != null && view.locationButton.image != null)
+            var stageProgress = view.combatHeader?.stageProgress;
+            string locationTitle = catalog.Text(model.LocationId);
+            if (view.location.text != locationTitle) view.location.text = locationTitle;
+            string stageTitle = CombatHeaderView.StageLabel(catalog.Text("stage"), model.LocationId, model.Stage);
+            if (view.stage.text != stageTitle) view.stage.text = stageTitle;
+            if (stageProgress)
+                stageProgress.Render(model.Required, model.HudClears, model.HasBossMarker, catalog.Sprite("stage-sign." + model.LocationId));
+            else if (view.locationButton != null && view.locationButton.image != null)
             {
                 if (standardLocationPlaque == null) standardLocationPlaque = view.locationButton.image.sprite;
                 var seasonalPlaque = catalog.Sprite("stage-sign." + model.LocationId);
@@ -551,7 +556,13 @@ namespace IBM.Presentation.UI
             view.autoPush.text=view.GetComponent<UnifiedCombatHeaderLayout>()!=null?"AUTO":catalog.Text("auto.title");view.autoPushState.text=view.GetComponent<UnifiedCombatHeaderLayout>()!=null?(model.AutoPush?"ON":"OFF"):catalog.Text(model.AutoPush?"on":"off");view.autoPushState.color=model.AutoPush?new Color(.04f,.60f,.07f):new Color(.60f,.14f,.1f);
             bool fortify=model.IsBoss&&model.BossPhase=="fortify";SlicedBarFill.SetTrackVisible(view.progress,fortify);view.stageTrack.SetActive(!fortify);
             for(int i=0;i<view.progressDots.Length;i++)view.progressDots[i].color=i<=model.Progress*4?new Color(.2f,.87f,.17f):new Color(.21f,.35f,.48f);
-            if(view.combatHeader!=null){view.stageTrack.SetActive(false);view.battles.gameObject.SetActive(model.IsBoss);view.combatHeader.Refresh(model.IsBoss?1:model.Required,model.Clears,model.AutoPush);}
+            if (view.combatHeader)
+            {
+                view.stageTrack.SetActive(false);
+                bool showBossPhase = model.IsBoss && (!stageProgress || !string.IsNullOrEmpty(model.BossPhase));
+                if (view.battles.gameObject.activeSelf != showBossPhase) view.battles.gameObject.SetActive(showBossPhase);
+                if (!stageProgress) view.combatHeader.Refresh(model.IsBoss ? 1 : model.Required, model.Clears, model.AutoPush);
+            }
             SlicedBarFill.Ensure(view.progress);
             view.progress.fillAmount=(float)model.Progress;
             if(model.IsBoss&&model.BossPhase=="fortify")view.progress.fillAmount=model.BossBreakRequired>0?(float)model.BossBreak/model.BossBreakRequired:0;

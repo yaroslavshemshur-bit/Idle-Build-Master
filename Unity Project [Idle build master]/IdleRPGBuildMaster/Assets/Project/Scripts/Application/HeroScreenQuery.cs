@@ -22,6 +22,8 @@ namespace IBM.Application
         public int StageCount { get; internal set; }
         public long Clears { get; internal set; }
         public int Required { get; internal set; }
+        public long HudClears { get; internal set; }
+        public bool HasBossMarker { get; internal set; }
         public double Progress { get; internal set; }
         public bool AutoPush { get; internal set; }
         public GameNumber Exp { get; internal set; }
@@ -138,6 +140,7 @@ namespace IBM.Application
             int index=0; for(int i=0;i<location.StageIds.Count;i++) if(location.StageIds[i]==stage.Id) index=i;
             run.StageRequiredClears.TryGetValue(stage.Id,out long clears);
             int required=StageTraversal.Required(run,stage,_state.Account);
+            bool endless = EndlessContent.IsStage(stage.Id);
             if (screenHeroStats == null || heroScreenBalance != balance)
             {
                 screenHeroStats = new CatalogHeroStatSnapshotProvider(_catalog, balance);
@@ -219,6 +222,8 @@ namespace IBM.Application
                 PowerOfferMilestoneId=run.ActivePowerOfferMilestoneId.Value,PowerOfferPoint=offerPoint,PowerCandidates=candidates.AsReadOnly(),
                 Appearance=0, Revision=_state.Revision, LocationId=stage.LocationId.Value,
                 Stage=EndlessContent.IsStage(stage.Id)?_state.Run.EndlessLevel:index+1, StageCount=location.ProgressStageCount, Clears=clears, Required=required,
+                HudClears = endless ? (run.EndlessCleared >= run.EndlessLevel ? 1 : 0) : clears,
+                HasBossMarker = stage.IsBossStage || (endless && EndlessProgression.IsBossFloor(run.EndlessLevel)),
                 Progress=Math.Min(1,(Math.Min(index,location.ProgressStageCount)+Math.Min(1,(double)clears/required))/location.ProgressStageCount),
                 AutoPush=run.AutoPush, Exp=run.Exp, ExpMultiplier=multiplier, Derived=derived,
                 PrimaryParameters=primaryData,StatSources=statSources,ExpSources=expSources,DerivedFormulas=derivedFormulas,

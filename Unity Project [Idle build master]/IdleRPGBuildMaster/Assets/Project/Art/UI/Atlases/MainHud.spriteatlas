@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: MainHud
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 0
+      compressionQuality: 0
+      maxTextureSize: 0
+      textureCompression: 0
+      filterMode: 1
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings:
+    - serializedVersion: 4
+      m_BuildTarget: DefaultTexturePlatform
+      m_MaxTextureSize: 2048
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: 4
+      m_TextureCompression: 0
+      m_CompressionQuality: 50
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 0
+      m_IgnorePlatformSupport: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    packingSettings:
+      serializedVersion: 2
+      padding: 4
+      blockOffset: 0
+      allowAlphaSplitting: 0
+      enableRotation: 0
+      enableTightPacking: 0
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 102900000, guid: 34a51a0691501d047b68a1f16502329a, type: 3}
+    bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+    packedSpriteRenderDataKeys:
+    - 1dfa7200d14544c49bed1ae3ef88335a: 21300000
+    - 2d5283a1c54dd0d4aafeb648facd7c3a: 21300000
+    - 75cfe9541931e4240974d641df67a03f: 21300000
+    - df207845a43b3d64d8aa6d4c72a01a39: 21300000
+    - 98ddf5f6d9231fa4a9e90b826fe39fe9: 21300000
+    - a88d4cb78729ba44892278a85bf40f68: 21300000
+    - 9f7059b961ac1bf4593034fd226c29b4: 21300000
+    - bce2e2e9d7a1c6145b4434ec3b2e20e8: 21300000
+    - ef50056bb7ff9354492ea3e69962c613: 21300000
+    - 12ab274cdfb5f154da806250f40b35c1: 21300000
+    - 6ec8145c5ed3ee742abbe450d63bbbbc: 21300000
+    - c2ef375db5287c145b4ca1e28b636e93: 21300000
+    - a8e9b8cd2a5a1ec4da5e2e79deb6ca41: 21300000
+    - bbcb277effceab747bdc2871b7c3e19c: 21300000
+    - 52a4633f097ca2a47ba9a39266392bf3: 21300000
+    - d1867b8f4f3c7a0429d6d75aafb34c2d: 21300000
+  m_MasterAtlas: {fileID: 0}
+  m_RenderDataMap: {}
+  m_Tag: MainHud
+  m_IsVariant: 0
+  m_Guid: 0ca74ba29f47e1e4c973736763cf800d

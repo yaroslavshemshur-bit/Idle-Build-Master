@@ -177,7 +177,7 @@ namespace IBM.Presentation.UI
             rect.anchorMax = new Vector2(Mathf.Clamp01(fraction), 1);
         }
 
-        static string FormatTime(TimeSpan left)
+        internal static string FormatTime(TimeSpan left)
         {
             if (left.TotalDays >= 1) return string.Format(T("time.days"), (int)left.TotalDays, left.Hours);
             if (left.TotalHours >= 1) return string.Format(T("time.hours"), (int)left.TotalHours, left.Minutes);
