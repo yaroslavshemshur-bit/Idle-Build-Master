@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ead2729bec72fd45acddea3c340a637, type: 3}
+  m_Name: SkinWardrobePresentation
+  m_EditorClassIdentifier: IBM.Presentation::IBM.Presentation.UI.SkinWardrobePresentation
+  window: {fileID: 7257963500215649168, guid: eae4f7e2fde4f6b44b4c6175d8da58d7, type: 3}
+  entry: {fileID: 2281407400320462622, guid: 29429007d2fd7e246b13ffa0417e8d07, type: 3}
+  art: {fileID: 11400000, guid: df7714eb70b08054a895366ee7663388, type: 2}

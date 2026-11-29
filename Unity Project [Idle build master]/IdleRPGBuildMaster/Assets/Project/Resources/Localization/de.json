@@ -1,5 +1,6 @@
 {
   "entries": [
+    {"key":"season.hud.title","text":"Event"},
     {"key":"r03.source.bundle","text":"Gekaufte Pakete"},
     {"key":"shop.bundle.retry","text":"Erneut versuchen"},
     {"key": "settings.hardreset.title", "text": "Spielfortschritt vollständig zurücksetzen"},

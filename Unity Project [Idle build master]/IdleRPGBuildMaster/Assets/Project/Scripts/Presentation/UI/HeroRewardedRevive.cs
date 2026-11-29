@@ -69,6 +69,18 @@ namespace IBM.Presentation.UI
             reviveHitTarget.pivot=new Vector2(.5f,.5f);reviveHitTarget.sizeDelta=new Vector2(180,164);
             // The health bar is offset 14 reference pixels from CompactHud's center.
             reviveHitTarget.anchoredPosition=new Vector2(14,140);
+            var header = view.GetComponent<UnifiedCombatHeaderLayout>();
+            if (header && header.wardrobe && header.chest && header.chest.gameObject.activeInHierarchy)
+            {
+                var chestCorner = parent.InverseTransformPoint(header.chest.TransformPoint(header.chest.rect.max));
+                var chestBottom = parent.InverseTransformPoint(header.chest.TransformPoint(header.chest.rect.min)).y;
+                var center = reviveHitTarget.localPosition;
+                if (center.y + reviveHitTarget.rect.yMax > chestBottom && center.y + reviveHitTarget.rect.yMin < chestCorner.y)
+                {
+                    float overlap = chestCorner.x - (center.x + reviveHitTarget.rect.xMin);
+                    if (overlap > 0) reviveHitTarget.anchoredPosition += Vector2.right * (overlap + 12);
+                }
+            }
             var label=reviveRecovery.rectTransform;label.anchorMin=label.anchorMax=new Vector2(.5f,1);
             label.pivot=new Vector2(.5f,.5f);label.sizeDelta=new Vector2(300,38);label.anchoredPosition=new Vector2(14,34);
             reviveRecovery.text=catalog.Text("recovering");reviveRecovery.gameObject.SetActive(true);

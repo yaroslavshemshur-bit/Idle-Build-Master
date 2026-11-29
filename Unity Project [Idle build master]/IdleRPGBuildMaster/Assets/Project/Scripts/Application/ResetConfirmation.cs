@@ -41,6 +41,7 @@ namespace IBM.Application
     public sealed class ResetPreparationData
     {
         public string RunId {get;}
+        public string SeasonId {get;}
         public string ContextId {get;}
         public GameNumber Balance {get;}
         public GameNumber Reward {get;}
@@ -55,7 +56,7 @@ namespace IBM.Application
         public IReadOnlyList<EquippedItemData> Equipment {get;}
         internal ResetPreparationData(GameState state,IReadOnlyList<PowerDescriptionData> powers,IReadOnlyList<EquippedItemData> equipment)
         {
-            RunId=state.Run.RunId;Balance=state.Account.ResetPoints;Reward=ResetRules.Reward(state);Capacity=ResetRules.Level(state.Account,"powers");
+            RunId=state.Run.RunId;SeasonId=state.Run.SeasonId;Balance=state.Account.ResetPoints;Reward=ResetRules.Reward(state);Capacity=ResetRules.Level(state.Account,"powers");
             Retention=ResetRules.Retention(state.Account);PendingDiscarded=state.Run.PendingEquipment.Count;
             CanPrepare=state.Account.ResetUnlocked&&!state.Offline.Suspended;CanReset=CanPrepare&&!state.Account.Advertisements.Pending&&state.Account.Advertisements.Offer==null;
             CarryCapacity=CarryoverRules.Capacity(state);TemporaryCarry=state.Run.TemporaryCarry;var carry=new List<ulong>(state.Run.CarrySelection);carry.Sort();CarrySelected=carry.AsReadOnly();
@@ -85,9 +86,14 @@ namespace IBM.Application
         public string NewRunId {get;}
         public ulong NewSeed {get;}
         public DateTime StartedAtUtc {get;}
+        public string NextRulesetId {get;}
+        public string NextRulesetRevision {get;}
         public IReadOnlyList<ContentId> SelectedPowers {get;}
-        public ConfirmResetCommand(string op,long revision,string run,string context,IEnumerable<ContentId> powers,string next,ulong seed,DateTime utc):base(op,revision)
-        {RunId=run;ContextId=context;NewRunId=next;NewSeed=seed;StartedAtUtc=utc.ToUniversalTime();SelectedPowers=new List<ContentId>(powers??throw new ArgumentNullException(nameof(powers))).AsReadOnly();}
+        public ConfirmResetCommand(string op,long revision,string run,string context,IEnumerable<ContentId> powers,string next,ulong seed,DateTime utc,
+            string nextRulesetId=RunRulesetDefinition.StandardId,string nextRulesetRevision="1"):base(op,revision)
+        {RunId=run;ContextId=context;NewRunId=next;NewSeed=seed;StartedAtUtc=utc.ToUniversalTime();
+            NextRulesetId=nextRulesetId;NextRulesetRevision=nextRulesetRevision;
+            SelectedPowers=new List<ContentId>(powers??throw new ArgumentNullException(nameof(powers))).AsReadOnly();}
     }
     public sealed class AcknowledgeResetResultCommand:GameCommand
     {
@@ -136,6 +142,20 @@ namespace IBM.Application
             if(string.IsNullOrWhiteSpace(command.NewRunId)||command.NewRunId==command.RunId)return "RunIdNotNew";
             if(draft.Account.CompletedRunCount==long.MaxValue)return "RunCountLimit";
             if(command.ContextId!=ReadResetPreparation(balance).ContextId)return "StaleResetSummary";
+            if(!_runRulesets.TryResolve(command.NextRulesetId,command.NextRulesetRevision,out var destination))return "UnknownRunRuleset";
+            DateTime startedAtUtc=command.StartedAtUtc;
+            if(destination.SeasonId!=null)
+            {
+                if(!_seasonRewards.TryGetValue(destination.SeasonId,out var destinationRewards)||
+                    destinationRewards.MechanicalHash!=destination.RewardHash)return "SeasonRewardsUnavailable";
+                if(draft.Account.CompletedRunCount==0)return "EventRequiresFirstReset";
+                var confirmed=_confirmedUtc?.Invoke();
+                if(!confirmed.HasValue || confirmed.Value.Kind!=DateTimeKind.Utc)return "EventTimeUnavailable";
+                if(!destination.EntryOpenAt(confirmed.Value))return "EventEntryClosed";
+                startedAtUtc=confirmed.Value;
+                if(draft.Account.Seasons.TryGetValue(destination.SeasonId,out var existingSeason) &&
+                    existingSeason.RulesetRevision!=destination.Revision)return "SeasonRevisionConflict";
+            }
             int capacity=ResetRules.Level(draft.Account,"powers");
             if(command.SelectedPowers.Count>capacity)return "PortableCapacityExceeded";
             var selected=new HashSet<ContentId>();
@@ -148,7 +168,9 @@ namespace IBM.Application
                 RandomSeeds.Derive(draft.Random.RootSeed,"reset.retention.sequence"));
             var outcomes=new List<ResetEquipmentOutcome>();var slots=new List<string>(draft.Run.EquippedItems.Keys);slots.Sort(StringComparer.Ordinal);
             if(slots.Count>6)return "InvalidEquippedSet";
-            var next=new RunState(command.NewRunId,_catalog.StartingStageId){NextItemSequence=draft.Run.NextItemSequence};
+            var next=new RunState(command.NewRunId,destination.StartingStageId){NextItemSequence=draft.Run.NextItemSequence,
+                RulesetId=destination.Id,RulesetRevision=destination.Revision,RulesetHash=destination.MechanicalHash,
+                ProgressScopeId=destination.ProgressScopeId,SeasonId=destination.SeasonId};
             next.OwnedPowers.UnionWith(selected);
             foreach(var slot in slots)
             {
@@ -165,14 +187,24 @@ namespace IBM.Application
             if(first&&!_catalog.Powers.ContainsKey(vitality))return "FirstResetPowerMissing";
             bool unlocked=first&&draft.Account.UnlockedPowers.Add(vitality);
             draft.Account.CompletedRunCount++;
-            draft.Account.HighestResetDepth=Math.Max(draft.Account.HighestResetDepth,draft.Run.HighestResetDepth);
+            if(destination.SeasonId!=null && !draft.Account.Seasons.ContainsKey(destination.SeasonId))
+                draft.Account.Seasons.Add(destination.SeasonId,new SeasonProgressState(destination.SeasonId,destination.Revision));
+            if(draft.Run.ProgressScopeId==RunRulesetDefinition.StandardScope)
+                draft.Account.HighestResetDepth=Math.Max(draft.Account.HighestResetDepth,draft.Run.HighestResetDepth);
             draft.Account.LastReset=new ResetReceipt(command.OperationId,command.RunId,command.NewRunId,reward,draft.Account.ResetPoints,chance,
                 command.SelectedPowers,outcomes,draft.Run.PendingEquipment.Count,unlocked);
-            draft.Account.DiscoveredStages.Add(_catalog.StartingStageId);
+            if(destination.ProgressScopeId==RunRulesetDefinition.StandardScope)
+                draft.Account.DiscoveredStages.Add(destination.StartingStageId);
             draft.Run=next;draft.Combat=new CombatState();draft.Random=SessionRandomState.Create(command.NewSeed);
-            next.StageEncounterRequirements[_catalog.StartingStageId]=StageTraversal.Required(next,_catalog.Stages[_catalog.StartingStageId],draft.Account);
+            if (destination.BattleProgress)
+                foreach (var id in destination.RouteStageIds)
+                {
+                    if (!_catalog.Stages[id].IsBossStage) next.StageEncounterRequirements[id] = 1;
+                }
+            else
+                next.StageEncounterRequirements[destination.StartingStageId]=StageTraversal.Required(next,_catalog.Stages[destination.StartingStageId],draft.Account);
             draft.Account.Advertisements.Offer=null;
-            draft.Offline=new OfflineAccountingState{AccountedThroughUtc=command.StartedAtUtc.ToString("O",CultureInfo.InvariantCulture)};
+            draft.Offline=new OfflineAccountingState{AccountedThroughUtc=startedAtUtc.ToString("O",CultureInfo.InvariantCulture)};
             return null;
         }
         string AcknowledgeReset(GameState draft,AcknowledgeResetResultCommand command)

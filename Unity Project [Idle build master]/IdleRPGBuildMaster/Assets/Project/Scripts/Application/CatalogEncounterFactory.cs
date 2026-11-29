@@ -30,7 +30,8 @@ namespace IBM.Application
             _balance = balance ?? throw new ArgumentNullException(nameof(balance));
             _attackPriority = attackPriority;
             _bossPriority = bossPriority;
-            _endlessModels = _content.Enemies.Keys.Where(id => !EndlessContent.IsEnemy(id)).OrderBy(id => id).ToArray();
+            _endlessModels = _content.Enemies.Values.Where(enemy => !EndlessContent.IsEnemy(enemy.Id) && string.IsNullOrEmpty(enemy.SeasonalSource.Value))
+                .Select(enemy => enemy.Id).OrderBy(id => id).ToArray();
         }
 
         public PreparedCatalogEncounter Prepare(GameState state)

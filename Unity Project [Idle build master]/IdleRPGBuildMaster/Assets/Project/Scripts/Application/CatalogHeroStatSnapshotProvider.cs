@@ -176,6 +176,16 @@ namespace IBM.Application
                 modifiers.Add(new StatModifier(CombatStat.Strength,StatModifierKind.Multiplier,account.Shop.BundleMultiplier));
                 Trace(sources,"bundle","",modifiers,modifiers.Count-1);
             }
+            if(account!=null)
+                foreach(CombatStat stat in (CombatStat[])Enum.GetValues(typeof(CombatStat)))
+                {
+                    if(stat==CombatStat.ExperienceMultiplier||stat==CombatStat.AttackFrequency)continue;
+                    var factor=account.SkinBonuses.Factor(account.Skins,stat);
+                    if(factor==GameNumber.One)continue;
+                    int start=modifiers.Count;
+                    modifiers.Add(new StatModifier(stat,StatModifierKind.Multiplier,factor));
+                    Trace(sources,"skins","owned",modifiers,start);
+                }
             foreach(var bonus in new[]{CollectionBonus.Strength,CollectionBonus.Vitality,CollectionBonus.Agility,CollectionBonus.Dexterity,CollectionBonus.Accuracy,CollectionBonus.Block,CollectionBonus.Regen,CollectionBonus.Evasion,CollectionBonus.MaxDamage})
             {
                 var stat=bonus==CollectionBonus.Regen?CombatStat.RegenPerSecond:(CombatStat)Enum.Parse(typeof(CombatStat),bonus.ToString());

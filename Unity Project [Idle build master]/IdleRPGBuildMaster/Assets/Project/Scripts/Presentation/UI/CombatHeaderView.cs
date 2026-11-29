@@ -12,9 +12,19 @@ namespace IBM.Presentation.UI
         public Sprite autoOn,autoOff,complete,pending;
         public RectTransform dotsRoot;
         public Image dotTemplate;
+        public StageProgressView stageProgress;
         readonly System.Collections.Generic.List<Image> dots=new System.Collections.Generic.List<Image>();
         public static string StageLabel(string prefix,string location,int stage)
-        {if(location=="location-09")return "e-"+stage;int number;return prefix+" "+(int.TryParse(location?.Replace("location-",""),out number)?number.ToString():location)+"-"+stage;}
+        {
+            if (location == "location-09") return "e-" + stage;
+            int number = LocationNumber(location);
+            return prefix + " " + (number > 0 ? number.ToString() : location) + "-" + stage;
+        }
+        static int LocationNumber(string id)
+        {
+            int index = id?.LastIndexOf("location-", System.StringComparison.Ordinal) ?? -1;
+            return int.TryParse(index < 0 ? id : id.Substring(index + "location-".Length), out int number) ? number : 0;
+        }
         public void Refresh(int required,long cleared,bool on)
         {
             autoIcon.sprite=on?autoOn:autoOff;

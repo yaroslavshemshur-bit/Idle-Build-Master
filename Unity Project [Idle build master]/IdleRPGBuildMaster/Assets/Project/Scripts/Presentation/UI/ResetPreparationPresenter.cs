@@ -20,10 +20,15 @@ namespace IBM.Presentation.UI
         CommandResult CloseResetResult(string receipt);
         void SetResetConfirmationPaused(bool paused);
     }
+    public interface IResetRunOptionsPort
+    {
+        IReadOnlyList<RunOptionView> ReadRunOptions();
+        CommandResult ConfirmReset(string run,string context,IReadOnlyList<string> powers,string rulesetId,string revision);
+    }
     public enum ResetFlowPhase{Closed,Preparation,Confirmation,Result}
     [Serializable] public sealed class ResetFlowViewState
     {
-        public string runId,infoId;
+        public string runId,infoId,nextRulesetId,nextRulesetRevision;
         public string[] selected=Array.Empty<string>();
         public int phase;
         public float position=1;
@@ -53,6 +58,9 @@ namespace IBM.Presentation.UI
         public bool Active=>Phase!=ResetFlowPhase.Closed;
         public bool BlocksInput=>busy;
         public IReadOnlyCollection<string> Selected=>selected;
+        public IReadOnlyList<RunOptionView> RunOptions{get;private set;}=Array.Empty<RunOptionView>();
+        public string NextRulesetId{get;private set;}=RunRulesetDefinition.StandardId;
+        public string NextRulesetRevision{get;private set;}="1";
         public IReadOnlyList<ResetPortablePowerRow> Rows=>rows;
         public bool EquipmentReturn {get;private set;}
         public string InfoId {get;private set;}
@@ -63,7 +71,7 @@ namespace IBM.Presentation.UI
         readonly HashSet<string> selected=new HashSet<string>(StringComparer.Ordinal);
         readonly List<ResetPortablePowerRow> rows=new List<ResetPortablePowerRow>();
         readonly HashSet<Button> wired=new HashSet<Button>();
-        bool busy,details,openResultAtTop,dirty=true;string signature,problem;Vector2 lastSize;
+        bool busy,details,openResultAtTop,dirty=true,destinationTouched;string signature,problem;Vector2 lastSize;
         int lastCancelFrame=-1;
         void Awake()=>Wire();
         void Wire()
@@ -79,7 +87,7 @@ namespace IBM.Presentation.UI
         }
         public void BindPort(IResetPreparationScreenPort value)
         {
-            port?.SetResetConfirmationPaused(false);port=value;if(value is ICarryScreenPort)BindCarryControls();selected.Clear();Data=null;Result=null;Phase=ResetFlowPhase.Closed;
+            port?.SetResetConfirmationPaused(false);port=value;if(value is ICarryScreenPort)BindCarryControls();selected.Clear();Data=null;Result=null;Phase=ResetFlowPhase.Closed;destinationTouched=false;
             InfoId=null;signature=null;problem=null;EquipmentReturn=false;busy=false;
             gameObject.SetActive(false);
             RefreshFromPort();
@@ -96,8 +104,9 @@ namespace IBM.Presentation.UI
         {
             if(port==null)return;
             var fresh=port.ReadResetPreparation();var receipt=port.ReadResetResult();
+            bool firstRead=Data==null;
             bool newRun=Data!=null&&Data.RunId!=fresh.RunId;
-            if(newRun){selected.Clear();InfoId=null;EquipmentReturn=false;port.SetResetConfirmationPaused(false);Phase=ResetFlowPhase.Closed;}
+            if(newRun){selected.Clear();InfoId=null;EquipmentReturn=false;port.SetResetConfirmationPaused(false);Phase=ResetFlowPhase.Closed;destinationTouched=false;}
             if(receipt!=null&&(Result==null||Result.Receipt.OperationId!=receipt.Receipt.OperationId))
             {Result=receipt;Phase=ResetFlowPhase.Result;details=false;signature=null;scroll.StopMovement();openResultAtTop=true;}
             else if(receipt==null&&Phase==ResetFlowPhase.Result){Result=null;Phase=ResetFlowPhase.Closed;signature=null;}
@@ -105,6 +114,13 @@ namespace IBM.Presentation.UI
             if(Phase==ResetFlowPhase.Confirmation)
             {port.SetResetConfirmationPaused(false);Phase=ResetFlowPhase.Preparation;signature=null;}
             Data=fresh;selected.RemoveWhere(id=>!fresh.Powers.Any(p=>p.Id==id));
+            RunOptions=(port as IResetRunOptionsPort)?.ReadRunOptions()??Array.Empty<RunOptionView>();
+            if(newRun||firstRead||!destinationTouched||string.IsNullOrEmpty(NextRulesetId))
+            {
+                var fallback=RunOptions.FirstOrDefault(x=>x.RulesetId==RunRulesetDefinition.StandardId&&x.Available);
+                NextRulesetId=fallback?.RulesetId??RunRulesetDefinition.StandardId;
+                NextRulesetRevision=fallback?.Revision??"1";
+            }
             if(selected.Count>fresh.Capacity){selected.Clear();problem="reset.flow.stale";}
             Render();
         }
@@ -120,6 +136,13 @@ namespace IBM.Presentation.UI
             if(Data==null||!Data.Powers.Any(p=>p.Id==id))return;
             if(!selected.Remove(id)&&selected.Count<Data.Capacity)selected.Add(id);
             problem=null;signature=null;Render();
+        }
+        public bool SelectNextRuleset(string id,string revision)
+        {
+            if(Phase!=ResetFlowPhase.Preparation||busy)return false;
+            RefreshFromPort();
+            if(!RunOptions.Any(x=>x.RulesetId==id&&x.Revision==revision&&x.Available))return false;
+            NextRulesetId=id;NextRulesetRevision=revision;destinationTouched=true;signature=null;Render();Changed?.Invoke();return true;
         }
         void ShowPowerInfo(string id)
         {
@@ -137,7 +160,12 @@ namespace IBM.Presentation.UI
             busy=true;InfoId=null;problem=null;signature=null;Render();
             try
             {
-                var result=port.ConfirmReset(Data.RunId,Data.ContextId,selected.OrderBy(x=>x,StringComparer.Ordinal).ToArray());
+                var chosen=RunOptions.FirstOrDefault(x=>x.RulesetId==NextRulesetId&&x.Revision==NextRulesetRevision&&x.Available);
+                if(port is IResetRunOptionsPort&&chosen==null){problem="reset.flow.stale";RefreshFromPort();return;}
+                var powers=selected.OrderBy(x=>x,StringComparer.Ordinal).ToArray();
+                var result=port is IResetRunOptionsPort options
+                    ?options.ConfirmReset(Data.RunId,Data.ContextId,powers,NextRulesetId,NextRulesetRevision)
+                    :port.ConfirmReset(Data.RunId,Data.ContextId,powers);
                 if(result.Status==CommandStatus.Applied||result.Status==CommandStatus.AlreadyApplied)
                 {port.SetResetConfirmationPaused(false);selected.Clear();InfoId=null;RefreshFromPort();Committed?.Invoke();}
                 else{problem="reset.flow.stale";RefreshFromPort();}
@@ -163,7 +191,7 @@ namespace IBM.Presentation.UI
                 catch(UnauthorizedAccessException){problem="reset.flow.save.failure";signature=null;Render();}
             }
         }
-        public void OnCancel(BaseEventData data){if(InformationPopup.BlocksCancel||lastCancelFrame==Time.frameCount)return;lastCancelFrame=Time.frameCount;Back();}
+        public void OnCancel(BaseEventData data){if(InformationPopup.BlocksCancel||SeasonEventWindow.BlocksCancel||SkinWardrobeWindow.BlocksCancel||lastCancelFrame==Time.frameCount)return;lastCancelFrame=Time.frameCount;Back();}
         void OnEnable(){GameLocalization.Changed-=LanguageChanged;GameLocalization.Changed+=LanguageChanged;signature=null;Render();}
         void OnDisable(){GameLocalization.Changed-=LanguageChanged;port?.SetResetConfirmationPaused(false);if(Phase==ResetFlowPhase.Confirmation){Phase=ResetFlowPhase.Preparation;signature=null;}}
         void OnDestroy()=>port?.SetResetConfirmationPaused(false);
@@ -177,7 +205,7 @@ namespace IBM.Presentation.UI
         public void Render()
         {
             Wire();if(catalog==null||Data==null)return;RenderCarryControls();
-            string key=Data.ContextId+":"+Phase+":"+Result?.Receipt.OperationId+":"+GameLocalization.Language+":"+string.Join(",",selected.OrderBy(x=>x,StringComparer.Ordinal))+":"+busy+":"+problem;
+            string key=Data.ContextId+":"+Phase+":"+Result?.Receipt.OperationId+":"+GameLocalization.Language+":"+string.Join(",",selected.OrderBy(x=>x,StringComparer.Ordinal))+":"+busy+":"+problem+":"+NextRulesetId+":"+NextRulesetRevision;
             if(key==signature)return;signature=key;
             title.text=T(Phase==ResetFlowPhase.Result?"reset.flow.result.title":"reset.flow.prepare.title");
             int free=Math.Max(0,Data.Capacity-selected.Count);
@@ -186,6 +214,8 @@ namespace IBM.Presentation.UI
             if(resultRoot!=null)resultRoot.gameObject.SetActive(showingResult);
             summary.text=F("r06.reward",UiNumber.Format(Data.Reward));
             if(preparing&&Data.Reward.IsZero)summary.text+="\n"+T("r06.zero.reward");
+            if (preparing && NextRulesetId != RunRulesetDefinition.StandardId)
+                summary.text += "\n" + T("season.window.destination");
             powersHeading.text=F("r06.transfer",selected.Count,Data.Capacity);powersHeading.gameObject.SetActive(preparing);
             if(selectionHint!=null){selectionHint.text=T(Data.Capacity==0?"r06.zero.capacity":Data.Powers.Count==0?"r06.no.powers":free>0?"r06.free":"r06.full");selectionHint.gameObject.SetActive(preparing);}
             if(unlockRewardRoot!=null)unlockRewardRoot.gameObject.SetActive(preparing&&Data.UnlocksIronConstitution||showingResult&&Result.Receipt.IronConstitutionUnlocked);
@@ -239,11 +269,14 @@ namespace IBM.Presentation.UI
                 .Add(T("r06.pending"),Data.PendingDiscarded.ToString());
         }
         public ResetFlowViewState CaptureView()=>Data==null?null:new ResetFlowViewState{runId=Data.RunId,phase=(int)Phase,selected=selected.OrderBy(x=>x).ToArray(),
-            position=scroll.verticalNormalizedPosition,equipmentReturn=EquipmentReturn,details=details,infoId=InfoId};
+            position=scroll.verticalNormalizedPosition,equipmentReturn=EquipmentReturn,details=details,infoId=InfoId,
+            nextRulesetId=NextRulesetId,nextRulesetRevision=NextRulesetRevision};
         public void RestoreView(ResetFlowViewState state)
         {
             if(state==null||Data==null||state.runId!=Data.RunId)return;
             selected.Clear();foreach(string id in state.selected??Array.Empty<string>())if(Data.Powers.Any(p=>p.Id==id)&&selected.Count<Data.Capacity)selected.Add(id);
+            if(RunOptions.Any(x=>x.RulesetId==state.nextRulesetId&&x.Revision==state.nextRulesetRevision&&x.Available))
+            {NextRulesetId=state.nextRulesetId;NextRulesetRevision=state.nextRulesetRevision;destinationTouched=true;}
             if(Phase!=ResetFlowPhase.Result)Phase=state.phase==(int)ResetFlowPhase.Preparation||state.phase==(int)ResetFlowPhase.Confirmation?ResetFlowPhase.Preparation:ResetFlowPhase.Closed;
             port?.SetResetConfirmationPaused(false);EquipmentReturn=state.equipmentReturn;details=state.details;signature=null;Render();Reflow();
             scroll.verticalNormalizedPosition=float.IsNaN(state.position)||float.IsInfinity(state.position)?1:Mathf.Clamp01(state.position);

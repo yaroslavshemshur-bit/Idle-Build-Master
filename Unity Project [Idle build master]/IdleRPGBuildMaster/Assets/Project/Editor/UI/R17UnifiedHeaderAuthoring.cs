@@ -41,6 +41,7 @@ namespace IBM.Editor.UI
         public static void Configure(HeroScreenView v)
         {
             var h=v.combatHeader; if(h==null)throw new System.InvalidOperationException("Apply base R16/R17 composition first.");
+            if (h.stageProgress) return;
             var layout=v.GetComponent<UnifiedCombatHeaderLayout>()??v.gameObject.AddComponent<UnifiedCombatHeaderLayout>();
             layout.plaque=(RectTransform)v.locationButton.transform;layout.settings=(RectTransform)v.settingsButton.transform;layout.collections=(RectTransform)h.collections.transform;layout.auto=(RectTransform)v.autoPushButton.transform;
             Skin(v.locationButton,"location_01_plaque",false);

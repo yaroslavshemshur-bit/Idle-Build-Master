@@ -22,9 +22,17 @@ namespace IBM.Infrastructure
         private const int MaxPayloadBytes = 16 * 1024 * 1024;
         private readonly ISaveCompatibilityHandler _compatibility;
         private readonly string _expectedResetTuningHash;
+        private readonly ContentCatalog _additiveContentBase;
+        private readonly string _additiveContentTarget;
+        private readonly SkinBonusCatalog _skinBonuses;
 
-        public UnityJsonSaveCodec(ISaveCompatibilityHandler compatibility = null, string expectedResetTuningHash = null)
-        { _compatibility = compatibility; _expectedResetTuningHash = expectedResetTuningHash; }
+        public UnityJsonSaveCodec(ISaveCompatibilityHandler compatibility = null, string expectedResetTuningHash = null,
+            ContentCatalog additiveContentBase = null, string additiveContentTarget = null, SkinBonusCatalog skinBonuses = null)
+        {
+            _compatibility = compatibility; _expectedResetTuningHash = expectedResetTuningHash;
+            _additiveContentBase = additiveContentBase; _additiveContentTarget = additiveContentTarget;
+            _skinBonuses = skinBonuses;
+        }
 
         public byte[] Encode(GameState snapshot, ContentCatalog catalog)
         {
@@ -60,12 +68,17 @@ namespace IBM.Infrastructure
             bool needsTransform = dto.schemaVersion != expectedVersions.Schema || dto.rulesVersion != expectedVersions.Rules ||
                 dto.numericVersion != expectedVersions.Numeric || dto.rngVersion != expectedVersions.Rng ||
                 dto.contentVersion != expectedVersions.Content || dto.mechanicalHash != catalog.MechanicalHash;
+            // The winter expansion only appends definitions. Historic transitions still validate
+            // against their exact campaign successor before the full state is read on the new catalog.
+            bool additive = _additiveContentBase != null && catalog.MechanicalHash == _additiveContentTarget &&
+                dto.mechanicalHash != catalog.MechanicalHash;
+            var comparison = additive ? _additiveContentBase : catalog;
             // The 100-Power catalog adds definitions and gates while retaining all previous IDs.
             // Permit only this verified predecessor/successor pair; ToState still validates every field.
             bool addedPowers = dto.mechanicalHash == "e1240a0c241452eed1ed5b60b2a3a4ebbc244387a67bc190c772bf7a5051acf2"
-                && (catalog.MechanicalHash == "479aac5ddf105c13e6d096eec0736d22adea2a70dd0c4aaf40fe414efbbf3f23" ||
-                    catalog.MechanicalHash == "c066f417fcb648bef4a787fd130e172be38765ad76bf7d95ab55b121da5e39f7" ||
-                    catalog.LegacyAffixMechanicalHash == "c066f417fcb648bef4a787fd130e172be38765ad76bf7d95ab55b121da5e39f7")
+                && (comparison.MechanicalHash == "479aac5ddf105c13e6d096eec0736d22adea2a70dd0c4aaf40fe414efbbf3f23" ||
+                    comparison.MechanicalHash == "c066f417fcb648bef4a787fd130e172be38765ad76bf7d95ab55b121da5e39f7" ||
+                    comparison.LegacyAffixMechanicalHash == "c066f417fcb648bef4a787fd130e172be38765ad76bf7d95ab55b121da5e39f7")
                 && dto.contentVersion == "content-expansion-v1" && dto.schemaVersion == 7 && dto.rulesVersion == 4
                 && dto.numericVersion == expectedVersions.Numeric && dto.rngVersion == expectedVersions.Rng;
             // Only the audited 404-encounter predecessor is accepted. Enemy
@@ -73,14 +86,14 @@ namespace IBM.Infrastructure
             // active combat snapshot, including its 4..6 actors and clocks.
             // The next factory-created encounter uses the new catalog's 1..3.
             bool threeEnemyFormation = dto.mechanicalHash == "479aac5ddf105c13e6d096eec0736d22adea2a70dd0c4aaf40fe414efbbf3f23"
-                && (catalog.MechanicalHash == "c066f417fcb648bef4a787fd130e172be38765ad76bf7d95ab55b121da5e39f7" ||
-                    catalog.LegacyAffixMechanicalHash == "c066f417fcb648bef4a787fd130e172be38765ad76bf7d95ab55b121da5e39f7")
+                && (comparison.MechanicalHash == "c066f417fcb648bef4a787fd130e172be38765ad76bf7d95ab55b121da5e39f7" ||
+                    comparison.LegacyAffixMechanicalHash == "c066f417fcb648bef4a787fd130e172be38765ad76bf7d95ab55b121da5e39f7")
                 && dto.contentVersion == expectedVersions.Content && dto.contentVersion == "content-expansion-v1"
                 && dto.schemaVersion == expectedVersions.Schema && dto.schemaVersion == 7
                 && dto.rulesVersion == expectedVersions.Rules && dto.rulesVersion == 4
                 && dto.numericVersion == expectedVersions.Numeric && dto.rngVersion == expectedVersions.Rng;
-            bool addedMultiplierAffixes = !string.IsNullOrEmpty(catalog.LegacyAffixMechanicalHash)
-                && dto.mechanicalHash == catalog.LegacyAffixMechanicalHash
+            bool addedMultiplierAffixes = !string.IsNullOrEmpty(comparison.LegacyAffixMechanicalHash)
+                && dto.mechanicalHash == comparison.LegacyAffixMechanicalHash
                 && dto.contentVersion == expectedVersions.Content
                 && dto.schemaVersion == expectedVersions.Schema
                 && dto.rulesVersion == expectedVersions.Rules
@@ -88,7 +101,7 @@ namespace IBM.Infrastructure
             // November loot/recovery update retains every saved content ID and item.
             // Only this exact predecessor is accepted; old pending rewards remain payable.
             bool lootRecovery = dto.mechanicalHash == "c464c305b8d063a61fd881bac7a520a6e0ba452ecd31456a58c72c860f74a327"
-                && catalog.MechanicalHash == "4563b5d8657f8684c8a8f585fc68e378cc464e2c21819e10145b8205c6358f6d"
+                && comparison.MechanicalHash == "4563b5d8657f8684c8a8f585fc68e378cc464e2c21819e10145b8205c6358f6d"
                 && dto.contentVersion == expectedVersions.Content && dto.contentVersion == "content-expansion-v1"
                 && dto.schemaVersion == expectedVersions.Schema && dto.schemaVersion == 8
                 && dto.rulesVersion == expectedVersions.Rules && dto.rulesVersion == 4
@@ -105,20 +118,21 @@ namespace IBM.Infrastructure
                 && dto.numericVersion == expectedVersions.Numeric && dto.rngVersion == expectedVersions.Rng;
             bool deftHandUpdate = sameVersions
                 && dto.mechanicalHash == "12d96eaa2278969a1a95e2dfbc0018feae4eda1ded25a9b23b22fc7e88472ee9"
-                && (catalog.MechanicalHash == deftHandCatalog || catalog.MechanicalHash == kineticCatalog || catalog.MechanicalHash == earlyBalanceCatalog);
+                && (comparison.MechanicalHash == deftHandCatalog || comparison.MechanicalHash == kineticCatalog || comparison.MechanicalHash == earlyBalanceCatalog);
             bool kineticUpdate = sameVersions && dto.mechanicalHash == deftHandCatalog
-                && (catalog.MechanicalHash == kineticCatalog || catalog.MechanicalHash == earlyBalanceCatalog);
-            bool earlyBalanceUpdate = sameVersions && catalog.MechanicalHash == earlyBalanceCatalog
+                && (comparison.MechanicalHash == kineticCatalog || comparison.MechanicalHash == earlyBalanceCatalog);
+            bool earlyBalanceUpdate = sameVersions && comparison.MechanicalHash == earlyBalanceCatalog
                 && (dto.mechanicalHash == kineticCatalog || dto.mechanicalHash == earlyBalanceWithoutAgility);
-            bool powerReviewUpdate = sameVersions && catalog.MechanicalHash == powerReviewCatalog
+            bool powerReviewUpdate = sameVersions && comparison.MechanicalHash == powerReviewCatalog
                 && dto.mechanicalHash == beforePowerReview;
             bool agilityPowersUpdate = sameVersions
                 && dto.mechanicalHash == "0aaea3d4adba3f012c030bca7e59ff3191566feca07d806d0d096133491fb98b"
-                && catalog.MechanicalHash == "dc43257f119a72fff7a91da937c9d842248132e3ce787f6c949df95668ca337a";
+                && comparison.MechanicalHash == "dc43257f119a72fff7a91da937c9d842248132e3ce787f6c949df95668ca337a";
             // 0.1.7 catalog -> P101 addition. Every existing ID and saved field is retained.
             bool bullseyeUpdate = sameVersions
                 && dto.mechanicalHash == "dc43257f119a72fff7a91da937c9d842248132e3ce787f6c949df95668ca337a"
-                && catalog.MechanicalHash == "ae045582171e29d8dbe6adf55749bf1b772f2b590490871e78c7a1596250e6db";
+                && comparison.MechanicalHash == "ae045582171e29d8dbe6adf55749bf1b772f2b590490871e78c7a1596250e6db";
+            bool addedWinter = additive && sameVersions && dto.mechanicalHash == comparison.MechanicalHash;
             if (deftHandUpdate && dto.actors != null)
                 foreach (var actor in dto.actors)
                     if (actor?.sealedPassive == "N68.minimum")
@@ -126,7 +140,7 @@ namespace IBM.Infrastructure
                         actor.sealedPassive = null;
                         actor.sealHits = 0;
                     }
-            if(lootRecovery||addedPowers||threeEnemyFormation||addedMultiplierAffixes||deftHandUpdate||kineticUpdate||earlyBalanceUpdate||powerReviewUpdate||agilityPowersUpdate||bullseyeUpdate)dto.mechanicalHash=catalog.MechanicalHash;
+            if(addedWinter||lootRecovery||addedPowers||threeEnemyFormation||addedMultiplierAffixes||deftHandUpdate||kineticUpdate||earlyBalanceUpdate||powerReviewUpdate||agilityPowersUpdate||bullseyeUpdate)dto.mechanicalHash=catalog.MechanicalHash;
             else if (needsTransform)
             {
                 if (expectedVersions.Content == "content-expansion-v1" ||
@@ -134,7 +148,7 @@ namespace IBM.Infrastructure
                     throw new IncompatibleSaveException("Save requires a content/rules/schema migration before activation.");
                 dto = _compatibility.Transform(dto, expectedVersions, catalog.MechanicalHash);
             }
-            var state=dto.ToState(catalog, expectedVersions);state.RequiresVerifiedMigration=needsTransform||expRebalance;return state;
+            var state=dto.ToState(catalog, expectedVersions, _skinBonuses);state.RequiresVerifiedMigration=needsTransform||expRebalance;return state;
         }
 
         private static string Sha256(byte[] bytes)

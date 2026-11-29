@@ -17,24 +17,38 @@ namespace IBM.Presentation
         public ISaveCodec Codec { get; }
         public ResetTuning ResetTuning { get; }
         public StatAchievementUnlockPolicy Achievements { get; }
+        public SkinBonusCatalog Skins { get; }
+        public RunRulesetCatalog RunRulesets { get; }
+        public IReadOnlyList<SeasonRewardCatalog> SeasonRewards { get; }
 
-        public ProductionCatalogBinding(GameContentAsset content, BalanceTuningAsset balance, ResetTuning resetTuning = null)
+        public ProductionCatalogBinding(GameContentAsset content, BalanceTuningAsset balance, ResetTuning resetTuning = null,
+            SkinCatalogAsset skins = null,SeasonCatalogAsset seasons=null)
         {
             if (content == null || balance == null) throw new ArgumentNullException();
             if (content.contentVersion != ContentVersion)
                 throw new InvalidOperationException("Production requires the expansion catalog.");
             Balance = balance.Compile();
-            Content = content.Compile(new HashSet<EffectOperation>(
+            var campaign = content.Compile(new HashSet<EffectOperation>(
                 (EffectOperation[])Enum.GetValues(typeof(EffectOperation))), Balance);
+            IReadOnlyList<ContentId> winterRoute = null;
+            Content = seasons?.includeWinterCampaign == true ? WinterCampaign.Extend(campaign, out winterRoute) : campaign;
             Versions = new VersionStamp(GameSnapshotDto.CurrentSchemaVersion, ResetRules.RulesVersion,
                 GameNumber.NumericVersion, Pcg32.AlgorithmVersion, content.contentVersion);
             ResetTuning = resetTuning ?? ResetTuning.Baseline;
-            Codec = new UnityJsonSaveCodec(expectedResetTuningHash: ResetTuning.Hash);
+            Skins=skins==null?SkinBonusCatalog.Empty:skins.Compile();
+            var compiledSeasons=seasons==null?new CompiledSeasonContent(
+                new List<RunRulesetDefinition>(),new List<SeasonRewardCatalog>()):seasons.Compile(Content,Skins,winterRoute);
+            RunRulesets=new RunRulesetCatalog(Content,compiledSeasons.Rulesets);
+            SeasonRewards=compiledSeasons.Rewards;
+            Codec = new UnityJsonSaveCodec(expectedResetTuningHash: ResetTuning.Hash,
+                additiveContentBase: winterRoute == null ? null : campaign,
+                additiveContentTarget: winterRoute == null ? null : Content.MechanicalHash, skinBonuses: Skins);
             Achievements = new StatAchievementUnlockPolicy(Content,Balance,true);
         }
 
-        public GameSession CreateSession(GameState state,ShopCatalog shop=null) =>
-            new GameSession(state,Content,ResetTuning,shop,Achievements,progressExpAwards:true,expandedStarterPool:true);
+        public GameSession CreateSession(GameState state,ShopCatalog shop=null,Func<DateTime?> confirmedUtc=null) =>
+            new GameSession(state,Content,ResetTuning,shop,Achievements,progressExpAwards:true,expandedStarterPool:true,
+                skinBonuses:Skins,confirmedUtc:confirmedUtc,runRulesets:RunRulesets,seasonRewards:SeasonRewards);
 
         public SaveCoordinator CreateSaves(ISaveStore store) =>
             new SaveCoordinator(Codec, store, Content, Versions);

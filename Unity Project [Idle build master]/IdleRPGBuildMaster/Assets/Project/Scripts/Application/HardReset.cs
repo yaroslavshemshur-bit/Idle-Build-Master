@@ -81,6 +81,12 @@ namespace IBM.Application
             account.ResetTuningHash=previous.ResetTuningHash;
             account.ShopCatalog=previous.ShopCatalog;
             account.Shop=previous.Shop.KeepRealMoneyPurchases();
+            account.SkinBonuses=previous.SkinBonuses;
+            account.SkinCatalogHash=previous.SkinCatalogHash;
+            account.Skins.Paid.UnionWith(previous.Skins.Paid);
+            account.Skins.Unseen.UnionWith(previous.Skins.Unseen);
+            account.Skins.Unseen.RemoveWhere(id=>!account.Skins.Paid.Contains(id));
+            if(account.Skins.Paid.Contains(previous.Skins.Equipped))account.Skins.Equip(previous.Skins.Equipped);
             // Keep calendar and one-time claim receipts so resetting cannot reopen rewards.
             var rewards=previous.Rewards;
             account.Rewards=new AccountRewards
@@ -119,7 +125,8 @@ namespace IBM.Application
             if(firstOffer.HasValue)
                 foreach(var power in firstOffer.Value.FixedOfferOptions)
                     if(power.Value=="P001"||power.Value=="P002"||power.Value=="P003")account.UnlockedPowers.Add(power);
-            return new GameState(account,new RunState(Guid.NewGuid().ToString("N"),content.StartingStageId),
+            return new GameState(account,new RunState(Guid.NewGuid().ToString("N"),content.StartingStageId)
+                {RulesetHash=new RunRulesetCatalog(content).Standard.MechanicalHash},
                 new CombatState(),versions,SessionRandomState.Create(seed),
                 new OfflineAccountingState{AccountedThroughUtc=utcNow.ToUniversalTime().ToString("O")});
         }

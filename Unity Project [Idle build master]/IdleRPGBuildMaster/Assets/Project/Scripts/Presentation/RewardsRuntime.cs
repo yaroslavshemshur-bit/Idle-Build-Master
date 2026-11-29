@@ -11,11 +11,22 @@ namespace IBM.Presentation
         [SerializeField] public string endpoint=PublicHttpsTime.DefaultEndpoint;
         GameRoot root;
         readonly RewardTime clock=new RewardTime();
-        long startUtc,lastUtc,lastMono,lastSampleMono,nextSync;
+        long startUtc,lastUtc,lastMono,lastSampleMono,nextSync,lastHttpsMono;
         bool focused=true,paused,advertisement,busy,storageFailed,segmentActive;
         public string Error {get;private set;}="NetworkRequired";
         public bool Busy=>busy;
         public bool Active=>focused&&!paused&&!advertisement;
+        // New seasonal entry requires a recently persisted HTTPS anchor.
+        public DateTime? ConfirmedUtcNow
+        {
+            get
+            {
+                if(root==null||root.PersistenceRecoveryRequired||storageFailed||lastHttpsMono==0)return null;
+                long now=Mono();
+                if(now-lastHttpsMono>30*TimeSpan.TicksPerMinute||!clock.Unambiguous(now)||!clock.TryUtc(now,out long utc))return null;
+                return new DateTime(utc,DateTimeKind.Utc);
+            }
+        }
         static long Mono()=>checked((long)((decimal)Stopwatch.GetTimestamp()*TimeSpan.TicksPerSecond/Stopwatch.Frequency));
         public AccountRewards Read()=>root.ReadConfirmedRewards();
         // Visual interpolation only. Claim readiness still comes from the confirmed snapshot.
@@ -122,6 +133,7 @@ namespace IBM.Presentation
                     if(!clock.Unambiguous(Mono())){Error="MidnightUncertain";continue;}
                     // A stale/unavailable claim must not undo the accepted day or HTTPS high-water mark.
                     if(!Flush(server))yield break;
+                    lastHttpsMono=Mono();
                     if(claim!=0)
                     {
                         Pump();if(storageFailed)yield break;

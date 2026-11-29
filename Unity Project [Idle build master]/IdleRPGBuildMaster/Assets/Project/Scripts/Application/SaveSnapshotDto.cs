@@ -29,6 +29,14 @@ namespace IBM.Application
     }
     [Serializable] public sealed class PowerAmountDto {public string id;public NumberDto amount;}
     [Serializable] public sealed class BossPowerRollDto {public string enemyId;public string[] powers;}
+    [Serializable] public sealed class SeasonProgressDto
+    {
+        public string seasonId, rulesetRevision;
+        public int highestOnlineDepth;
+        public CountDto[] onlineSourceFrontier;
+        public SeasonRewardReceiptDto[] processedRewards;
+    }
+    [Serializable] public sealed class SeasonRewardReceiptDto { public string key; public int outcome; }
     [Serializable] public sealed class ActorDto
     {
         public string instanceId, definitionId, hpCoefficient, hpExponent, maxHpCoefficient, maxHpExponent;
@@ -75,6 +83,13 @@ namespace IBM.Application
         public RewardsDto rewards;
         public string[] pendingEquipment;
         public string profileId, runId, stateRevision, contentVersion, mechanicalHash;
+        public string runRulesetId, runRulesetRevision, progressScopeId, seasonId;
+        public string runRulesetHash;
+        public string[] gameplaySkinIds, paidSkinIds, unseenSkinIds;
+        public string skinCatalogHash;
+        public CountDto[] onlineStageSourceFrontier;
+        public string equippedSkinId;
+        public SeasonProgressDto[] seasons;
         public int endlessLevel = 1, endlessCleared, endlessBest;
         public string[] seenEnemyModels;
         public BossPowerRollDto[] bossPowerRolls;
@@ -202,6 +217,18 @@ namespace IBM.Application
                 rewards = RewardsDto.From(state.Account.Rewards),
                 shop=ShopSaveDto.From(state),carry=CarrySaveDto.From(state),
                 profileId = state.Account.ProfileId, runId = state.Run.RunId,
+                runRulesetId=state.Run.RulesetId,runRulesetRevision=state.Run.RulesetRevision,
+                runRulesetHash=state.Run.RulesetHash,
+                progressScopeId=state.Run.ProgressScopeId,seasonId=state.Run.SeasonId,
+                gameplaySkinIds=Ids(state.Account.Skins.Gameplay),paidSkinIds=Ids(state.Account.Skins.Paid),
+                skinCatalogHash=state.Account.SkinCatalogHash,
+                onlineStageSourceFrontier=Counts(state.Account.OnlineStageSourceFrontier),
+                unseenSkinIds=Ids(state.Account.Skins.Unseen),equippedSkinId=state.Account.Skins.Equipped.Value,
+                seasons=state.Account.Seasons.Values.OrderBy(x=>x.SeasonId,StringComparer.Ordinal).Select(x=>
+                    new SeasonProgressDto{seasonId=x.SeasonId,rulesetRevision=x.RulesetRevision,
+                        highestOnlineDepth=x.HighestOnlineDepth,onlineSourceFrontier=Counts(x.OnlineSourceFrontier),
+                        processedRewards=x.ProcessedRewards.OrderBy(y=>y.Key,StringComparer.Ordinal)
+                            .Select(y=>new SeasonRewardReceiptDto{key=y.Key,outcome=(int)y.Value}).ToArray()}).ToArray(),
                 completedRunCount = S(state.Account.CompletedRunCount),
                 tutorialProgress = (int)state.Account.Tutorial,
                 cumulativeDamageTaken=state.Versions.Schema>=7?N(state.Account.CumulativeDamageTaken):null,
@@ -320,12 +347,43 @@ bloodBarrier = N(state.Combat.BloodBarrier), healBarrier = N(state.Combat.HealBa
             return dto;
         }
 
-        public GameState ToState(ContentCatalog catalog, VersionStamp expected)
+        public GameState ToState(ContentCatalog catalog, VersionStamp expected, SkinBonusCatalog skinBonuses = null)
         {
             if (schemaVersion != expected.Schema || rulesVersion != expected.Rules || numericVersion != expected.Numeric ||
                 rngVersion != expected.Rng || contentVersion != expected.Content || mechanicalHash != catalog.MechanicalHash)
                 throw new InvalidOperationException("Save requires explicit schema/content/rules compatibility handling.");
-            var account = new AccountState(profileId);
+            var account = new AccountState(profileId){RestoredFromSave=true};
+            account.SkinCatalogHash=skinCatalogHash;
+            account.SkinBonuses=skinBonuses??SkinBonusCatalog.Empty;
+            if(gameplaySkinIds!=null)Add(account.Skins.Gameplay,gameplaySkinIds);
+            if(paidSkinIds!=null)Add(account.Skins.Paid,paidSkinIds);
+            if(unseenSkinIds!=null)Add(account.Skins.Unseen,unseenSkinIds);
+            if(onlineStageSourceFrontier!=null)Add(account.OnlineStageSourceFrontier,onlineStageSourceFrontier);
+            foreach(var frontier in account.OnlineStageSourceFrontier)
+                if(frontier.Value<1 || !catalog.Stages.TryGetValue(frontier.Key,out var frontierDefinition) ||
+                    frontierDefinition.IsBossStage || frontier.Value>frontierDefinition.EncounterIds.Count)
+                    throw new IncompatibleSaveException("Invalid online stage frontier.");
+            if(!string.IsNullOrEmpty(equippedSkinId) && !account.Skins.Equip(new ContentId(equippedSkinId)))
+                throw new IncompatibleSaveException("Equipped skin is not owned.");
+            account.Skins.Validate();
+            if(seasons!=null)foreach(var entry in seasons)
+            {
+                if(entry==null)throw new IncompatibleSaveException("Missing season progress entry.");
+                var season=new SeasonProgressState(entry.seasonId,entry.rulesetRevision);
+                season.RestoreOnlineDepth(entry.highestOnlineDepth);
+                if(entry.onlineSourceFrontier!=null)
+                {
+                    var sources=new Dictionary<ContentId,long>();Add(sources,entry.onlineSourceFrontier);
+                    foreach(var source in sources)season.RecordOnlineSource(source.Key,source.Value);
+                }
+                if(entry.processedRewards!=null)foreach(var reward in entry.processedRewards)
+                {
+                    if(reward==null)throw new IncompatibleSaveException("Invalid season reward receipt.");
+                    season.RestoreReward(reward.key,(SeasonRewardOutcome)reward.outcome);
+                }
+                if(account.Seasons.ContainsKey(entry.seasonId))throw new IncompatibleSaveException("Duplicate season progress.");
+                account.Seasons.Add(entry.seasonId,season);
+            }
             if(schemaVersion>=4)account.Rewards=(rewards??throw new InvalidOperationException("Missing rewards state.")).ToState();
             if(schemaVersion>=2&&collectionRulesVersion!=CollectionRules.Version)throw new IncompatibleSaveException("Collection rules version requires explicit migration.");
             account.CompletedRunCount = string.IsNullOrEmpty(completedRunCount) ? 0 : L(completedRunCount);
@@ -358,6 +416,11 @@ bloodBarrier = N(state.Combat.BloodBarrier), healBarrier = N(state.Combat.HealBa
             if(schemaVersion>=4){long tiers=0;foreach(var pair in account.CollectionClaims)tiers=checked(tiers+(pair.Key.Value=="END"?Math.Min(10,pair.Value):pair.Value));if(tiers!=account.Rewards.CollectionTiers)throw new InvalidOperationException("Collection reward boundary mismatch.");}
             var run = new RunState(runId, new ContentId(selectedStageId)) { OfflineTargetStageId = Optional(offlineTargetStageId),
                 AutoPush = autoPush, Exp = V(exp) };
+            run.RulesetId=string.IsNullOrEmpty(runRulesetId)?RunRulesetDefinition.StandardId:runRulesetId;
+            run.RulesetRevision=string.IsNullOrEmpty(runRulesetRevision)?"1":runRulesetRevision;
+            run.RulesetHash=runRulesetHash;
+            run.ProgressScopeId=string.IsNullOrEmpty(progressScopeId)?RunRulesetDefinition.StandardScope:progressScopeId;
+            run.SeasonId=string.IsNullOrEmpty(seasonId)?null:seasonId;
             run.HealedBars = healedBars == null ? GameNumber.Zero : V(healedBars); run.BlockedStrikes = blockedStrikes;
             run.BossWeaponInstance = string.IsNullOrEmpty(bossWeaponInstance) ? 0 : U(bossWeaponInstance);
             run.BossWeaponStage = Optional(bossWeaponStage);
@@ -370,6 +433,16 @@ bloodBarrier = N(state.Combat.BloodBarrier), healBarrier = N(state.Combat.HealBa
             if (stageRequiredClears != null) Add(run.StageRequiredClears, stageRequiredClears);
             if (firstRunStageDrops != null) Add(run.FirstRunStageDrops, firstRunStageDrops);
             if(stageEncounterRequirements!=null)Add(run.StageEncounterRequirements,stageEncounterRequirements);
+            // Before this field existed, offline never advanced the world. Current-run counters
+            // are therefore trustworthy online evidence; historical reset depth is not exact.
+            if(onlineStageSourceFrontier==null && run.ProgressScopeId==RunRulesetDefinition.StandardScope)
+                foreach(var entry in run.StageRequiredClears)
+                    if(entry.Value>0 && catalog.Stages.TryGetValue(entry.Key,out var frontierStage) && !frontierStage.IsBossStage)
+                    {
+                        int required=StageTraversal.Required(run,frontierStage,account);
+                        account.OnlineStageSourceFrontier[entry.Key]=StageTraversal.SourceIndex(frontierStage,required,
+                            Math.Min(entry.Value,required)-1)+1L;
+                    }
             if(bossPowerRolls!=null)foreach(var roll in bossPowerRolls){var id=new ContentId(roll.enemyId);var powers=ParseIds(roll.powers);EnemyPowerRules.ValidateRoll(catalog,id,powers);run.BossPowerRolls.Add(id,powers);}
             run.EndlessLevel=endlessLevel;run.EndlessCleared=endlessCleared;
             run.HighestResetDepth=highestResetDepth;

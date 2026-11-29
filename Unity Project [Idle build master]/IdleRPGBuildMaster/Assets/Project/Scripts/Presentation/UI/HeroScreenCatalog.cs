@@ -44,7 +44,25 @@ namespace IBM.Presentation.UI
         [Range(0,1)] public float navigationHeight=.095f;
         [Range(0,0.03f)] public float enemyJitter=0f;
         public float refreshSeconds=.1f, holdDelay=.45f, holdInterval=.12f;
-        public string Text(string id) { foreach(var e in entries) if(e.id==id) return GameLocalization.Text(id,e.text); return GameLocalization.Text(id); }
-        public Sprite Sprite(string id) { foreach(var e in entries) if(e.id==id) return e.sprite; return null; }
+        public string Text(string id)
+        {
+            id = PresentationId(id);
+            foreach (var e in entries) if (e.id == id) return GameLocalization.Text(id, e.text);
+            return GameLocalization.Text(id);
+        }
+        public Sprite Sprite(string id)
+        {
+            id = PresentationId(id);
+            foreach (var e in entries) if (e.id == id) return e.sprite;
+            return null;
+        }
+
+        internal static string PresentationId(string id)
+        {
+            if (id == null) return null;
+            int separator = id.IndexOf(':');
+            return separator > 0 && id.IndexOf(IBM.Authoring.WinterCampaign.ActorPrefix, StringComparison.Ordinal) >= 0
+                ? id.Substring(0, separator) : id;
+        }
     }
 }

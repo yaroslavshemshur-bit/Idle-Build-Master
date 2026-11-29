@@ -21,7 +21,7 @@ namespace IBM.Application
             Powers(catalog, actor).Where(power => power != actor.SealedPassive).ToArray();
 
         public static ContentId[] Roll(ContentCatalog catalog, EnemyDefinition enemy, IRandomStream random) =>
-            RollDistinct(catalog, enemy.PowerIds, 2, random);
+            RollDistinct(catalog, enemy.PowerIds, enemy.BossRollCount, random);
 
         internal static ContentId[] RollEndless(ContentCatalog catalog, int level, IRandomStream random) =>
             RollDistinct(catalog, Array.Empty<ContentId>(), EndlessProgression.RollPowerCount(level, random), random);
@@ -49,7 +49,13 @@ namespace IBM.Application
                 powers.Any(id => !catalog.Powers.ContainsKey(id) || ReviewPowers.IsHeroOnly(id)))
                 throw new InvalidOperationException("Invalid saved Endless power roll.");
         }
-        public static void ValidateRoll(ContentCatalog catalog,ContentId enemy,IReadOnlyList<ContentId> powers){if(!catalog.Enemies.ContainsKey(enemy)||powers==null||powers.Count!=2||powers.Distinct().Count()!=2||powers.Any(p=>!catalog.Powers.ContainsKey(p)||ReviewPowers.IsHeroOnly(p)||catalog.Enemies[enemy].PowerIds.Contains(p)))throw new InvalidOperationException("Invalid saved boss Power roll.");}
+        public static void ValidateRoll(ContentCatalog catalog, ContentId enemy, IReadOnlyList<ContentId> powers)
+        {
+            if (!catalog.Enemies.TryGetValue(enemy, out var definition) || powers == null ||
+                powers.Count != definition.BossRollCount || powers.Distinct().Count() != powers.Count ||
+                powers.Any(p => !catalog.Powers.ContainsKey(p) || ReviewPowers.IsHeroOnly(p) || definition.PowerIds.Contains(p)))
+                throw new InvalidOperationException("Invalid saved boss Power roll.");
+        }
         public static void Record(ContentCatalog catalog,RunState run,CombatState combat)
         {
             foreach (var actor in combat.Actors)

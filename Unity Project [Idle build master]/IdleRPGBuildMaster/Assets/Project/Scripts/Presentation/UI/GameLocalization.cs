@@ -81,6 +81,15 @@ namespace IBM.Presentation.UI
             if(changed)Changed?.Invoke();
         }
 
+#if UNITY_EDITOR
+        public static void SetPreviewLanguage(string value)
+        {
+            language = Normalize(value);
+            LocalizationFontFallback.Ensure(language);
+            Changed?.Invoke();
+        }
+#endif
+
         public static Dictionary<string, string> ReadTable(string code)
         {
             var asset = Resources.Load<TextAsset>("Localization/" + code);
@@ -106,6 +115,7 @@ namespace IBM.Presentation.UI
         public static string Text(string key, string fallback = null)
         {
             if (key == null) return fallback ?? "";
+            key = HeroScreenCatalog.PresentationId(key);
             if (GetTable(Language).TryGetValue(key, out var text)) return text;
             if (Language != "en" && GetTable("en").TryGetValue(key, out text)) return text;
             return fallback ?? key;

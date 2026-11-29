@@ -48,15 +48,18 @@ namespace IBM.Application
         {
             if(s.Account.CompletedRunCount>0)s.Account.ResetUnlocked=true;
             foreach(var id in s.Run.CompletedStages)
-                if(catalog.Stages.TryGetValue(id,out var stage)&&stage.IsBossStage){s.Account.DefeatedBosses.Add(id);Credit(s,catalog,stage,1,1);}
+                if(catalog.Stages.TryGetValue(id,out var stage)&&stage.IsBossStage)
+                {if(s.Run.ProgressScopeId==RunRulesetDefinition.StandardScope)s.Account.DefeatedBosses.Add(id);Credit(s,catalog,stage,1,1);}
             foreach(var p in s.Run.StageRequiredClears)
                 if(p.Value>0&&catalog.Stages.TryGetValue(p.Key,out var stage)&&!stage.IsBossStage)
                     Credit(s,catalog,stage,StageTraversal.Required(s.Run,stage,s.Account),p.Value);
             foreach(var actor in s.Combat.Actors)if(actor.IsHero&&actor.Life==ActorLifeState.Downed)s.Account.HeroWasDowned=true;
-            s.Account.HighestResetDepth=Math.Max(s.Account.HighestResetDepth,s.Run.HighestResetDepth);
+            if(s.Run.ProgressScopeId==RunRulesetDefinition.StandardScope)
+                s.Account.HighestResetDepth=Math.Max(s.Account.HighestResetDepth,s.Run.HighestResetDepth);
         }
         internal static void Credit(GameState s,ContentCatalog catalog,StageDefinition stage,int required,long cleared)
         {
+            if(s.Run.ProgressScopeId!=RunRulesetDefinition.StandardScope)return;
             var location=catalog.Locations[stage.LocationId];
             int locationIndex=0;
             // World content uses explicit stable location-01..08 IDs; absence is not a free unlock.
@@ -69,8 +72,11 @@ namespace IBM.Application
             double progress=100d*(index+fraction)/location.ProgressStageCount;
             int depth=70*(locationIndex-1)+(int)Math.Floor(1+69*Math.Min(100,progress)/100);
             s.Run.HighestResetDepth=Math.Max(s.Run.HighestResetDepth,depth);
-            s.Account.HighestResetDepth=Math.Max(s.Account.HighestResetDepth,s.Run.HighestResetDepth);
-            if(locationIndex==1&&progress>=70)s.Account.ResetUnlocked=true;
+            if(s.Run.ProgressScopeId==RunRulesetDefinition.StandardScope)
+            {
+                s.Account.HighestResetDepth=Math.Max(s.Account.HighestResetDepth,s.Run.HighestResetDepth);
+                if(locationIndex==1&&progress>=70)s.Account.ResetUnlocked=true;
+            }
         }
     }
 }

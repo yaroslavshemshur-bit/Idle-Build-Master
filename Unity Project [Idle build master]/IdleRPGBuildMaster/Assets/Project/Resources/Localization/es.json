@@ -1,5 +1,6 @@
 {
   "entries": [
+    {"key":"season.hud.title","text":"Evento"},
     {"key":"r03.source.bundle","text":"Paquetes comprados"},
     {"key":"shop.bundle.retry","text":"Reintentar"},
     {"key": "settings.hardreset.title", "text": "Reinicio total del progreso"},

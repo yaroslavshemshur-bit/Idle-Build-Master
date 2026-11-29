@@ -1,5 +1,6 @@
 {
   "entries": [
+    {"key":"season.hud.title","text":"イベント"},
     {"key":"r03.source.bundle","text":"購入済みパック"},
     {"key":"shop.bundle.retry","text":"再試行"},
     {"key": "settings.hardreset.title", "text": "進行状況を完全にリセット"},
