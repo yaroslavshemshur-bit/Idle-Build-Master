@@ -42,7 +42,7 @@ namespace IBM.Presentation
                 analyticsHost=GetComponent<AnalyticsHost>()??gameObject.AddComponent<AnalyticsHost>();
                 manager=new AnalyticsManager(new SystemAnalyticsClock(),new FileAnalyticsStateStore(AnalyticsDirectory),Content,
                     AnalyticsManager.StableId(Session.ReadTelemetryBalanceKey()),AnalyticsEnvironment,()=>Session.ReadTelemetryFrame(),
-                    localAnalyticsOptIn?new JsonlAnalyticsArchive(AnalyticsDirectory,true):null,IsAdMobTestPlacement);
+                    localAnalyticsOptIn?new JsonlAnalyticsArchive(AnalyticsDirectory,true):null,IsAdMobPlacement);
 #if IBM_FIREBASE
                 if(FirebaseAnalyticsAllowed)
                 {

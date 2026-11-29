@@ -22,8 +22,9 @@ namespace IBM.Application
         bool video,request;
         public string Error {get;private set;}
         public bool Available=>ownsNoAds() || provider.Available;
-        public bool AvailableFor(string placement)=>ownsNoAds() || provider.Available &&
-            (!(provider is IPlacementAdvertisementProvider scoped) || scoped.SupportsPlacement(placement));
+        public bool AvailableFor(string placement)=>ownsNoAds() ||
+            (provider is IPlacementAdvertisementAvailability ready ? ready.AvailableFor(placement) :
+                provider.Available && (!(provider is IPlacementAdvertisementProvider scoped) || scoped.SupportsPlacement(placement)));
         public bool Busy=>video||request;
         public bool ShowingReviveVideo=>video&&read().Attempt?.Placement=="combat.revive";
         public AdvertisementRuntime(Func<AdvertisementRewards> read,Func<GameCommand,CommandResult> execute,Func<long> revision,
