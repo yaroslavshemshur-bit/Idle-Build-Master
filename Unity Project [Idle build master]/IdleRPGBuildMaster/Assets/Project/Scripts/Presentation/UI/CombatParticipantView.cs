@@ -84,7 +84,7 @@ namespace IBM.Presentation.UI
             Data=data;var a=data.Actor;var d=a.Participant;
             title.text=T("title");okay.GetComponentInChildren<TMP_Text>().text=GameLocalization.Text("info.okay");
             nameLabel.text=catalog.Text(a.Hero?"hero":a.DefinitionId);
-            portrait.sprite=a.Hero?Icon("hero.portrait")??Icon("hero"):world?.EnemyPortrait(a.DefinitionId)??Icon(a.DefinitionId)??Icon("goblin");
+            portrait.sprite=a.Hero?Icon(a.EquippedSkinId)??Icon("hero.portrait")??Icon("hero"):world?.EnemyPortrait(a.DefinitionId)??Icon(a.DefinitionId)??Icon("goblin");
             typeLabel.text=T(a.Hero?"hero":a.EndlessBoss||d?.Boss!=null?"boss":"enemy");
             targetLabel.text=T("target");targetLabel.transform.parent.gameObject.SetActive(a.Target&&!data.Terminal);
             status.text=a.Life==ActorLifeState.Dead?T("defeated"):data.EncounterChanged?T("changed"):data.EncounterEnded?T("ended"):GameLocalization.Text("info.life."+a.Life);

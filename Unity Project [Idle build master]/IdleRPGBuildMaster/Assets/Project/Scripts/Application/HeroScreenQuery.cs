@@ -107,13 +107,14 @@ namespace IBM.Application
         public readonly ulong Id;
         public readonly string DefinitionId;
         public readonly bool Hero, Target, EndlessBoss;
+        public readonly string EquippedSkinId;
         public readonly GameNumber Hp, MaxHp, Barrier;
         public readonly ActorLifeState Life;
         public readonly float Readiness;
         public readonly IReadOnlyList<EffectData> Effects;
         public readonly CombatParticipantData Participant;
-        public ActorData(ActorState actor, bool target, float readiness, List<EffectData> effects,CombatParticipantData participant=null,GameNumber barrier=default)
-        { Id=actor.InstanceId; DefinitionId=string.IsNullOrEmpty(actor.VisualDefinitionId.Value)?actor.DefinitionId.Value:actor.VisualDefinitionId.Value; Hero=actor.IsHero; Target=target; EndlessBoss=EndlessProgression.IsBoss(actor);
+        public ActorData(ActorState actor, bool target, float readiness, List<EffectData> effects,CombatParticipantData participant=null,GameNumber barrier=default,string equippedSkinId=null)
+        { Id=actor.InstanceId; DefinitionId=string.IsNullOrEmpty(actor.VisualDefinitionId.Value)?actor.DefinitionId.Value:actor.VisualDefinitionId.Value; Hero=actor.IsHero; EquippedSkinId=equippedSkinId; Target=target; EndlessBoss=EndlessProgression.IsBoss(actor);
           Hp=actor.Hp; MaxHp=actor.MaxHp; Barrier=barrier; Life=actor.Life; Readiness=readiness; Effects=effects.AsReadOnly(); Participant=participant; }
     }
     public sealed partial class GameSession
@@ -183,7 +184,7 @@ namespace IBM.Application
                     else foreach (var effect in effects)
                         if (effect.Kind == ActiveStateKind.Barrier) barrier = barrier.Add(effect.Amount);
                 }
-                actors.Add(new ActorData(actor,target!=null&&target.InstanceId==actor.InstanceId,ready,effects,inspections?[actor.InstanceId],barrier));
+                actors.Add(new ActorData(actor,target!=null&&target.InstanceId==actor.InstanceId,ready,effects,inspections?[actor.InstanceId],barrier,actor.IsHero?_state.Account.Skins.Equipped.Value:null));
             }
             var expSources=new List<HeroStatSource>();
             void ExpSource(string category,string id,GameNumber factor){if(factor!=GameNumber.One)expSources.Add(new HeroStatSource(category,id,new StatModifier(CombatStat.Strength,StatModifierKind.Multiplier,factor)));}

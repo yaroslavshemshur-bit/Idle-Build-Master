@@ -191,7 +191,7 @@ namespace IBM.Presentation.UI
                 catch(UnauthorizedAccessException){problem="reset.flow.save.failure";signature=null;Render();}
             }
         }
-        public void OnCancel(BaseEventData data){if(InformationPopup.BlocksCancel||SeasonEventWindow.BlocksCancel||lastCancelFrame==Time.frameCount)return;lastCancelFrame=Time.frameCount;Back();}
+        public void OnCancel(BaseEventData data){if(InformationPopup.BlocksCancel||SeasonEventWindow.BlocksCancel||SkinWardrobeWindow.BlocksCancel||lastCancelFrame==Time.frameCount)return;lastCancelFrame=Time.frameCount;Back();}
         void OnEnable(){GameLocalization.Changed-=LanguageChanged;GameLocalization.Changed+=LanguageChanged;signature=null;Render();}
         void OnDisable(){GameLocalization.Changed-=LanguageChanged;port?.SetResetConfirmationPaused(false);if(Phase==ResetFlowPhase.Confirmation){Phase=ResetFlowPhase.Preparation;signature=null;}}
         void OnDestroy()=>port?.SetResetConfirmationPaused(false);

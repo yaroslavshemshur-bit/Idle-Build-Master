@@ -158,7 +158,7 @@ namespace IBM.Editor.UI
             initialFrame = Time.frameCount;
         }
 
-        static void SetGameViewSize(int width, int height)
+        internal static void SetGameViewSize(int width, int height)
         {
             const System.Reflection.BindingFlags flags = System.Reflection.BindingFlags.Public |
                 System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance;

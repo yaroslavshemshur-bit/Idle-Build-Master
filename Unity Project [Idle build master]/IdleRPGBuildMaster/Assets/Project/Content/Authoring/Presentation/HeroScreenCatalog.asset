@@ -57,6 +57,18 @@ MonoBehaviour:
       m_RotationOrder: 4
   m_EditorClassIdentifier: IBM.Presentation::IBM.Presentation.UI.HeroScreenCatalog
   entries:
+  - id: wardrobe.damage
+    text:
+    sprite: {fileID: 21300000, guid: 92609ee998a24ce46a0183f960963eeb, type: 3}
+  - id: wardrobe.heart
+    text:
+    sprite: {fileID: 21300000, guid: e1ffca0ed61a49db903d6cd07bc8f078, type: 3}
+  - id: wardrobe.exp
+    text:
+    sprite: {fileID: 21300000, guid: 06123450439f9484ca3cd48523beec44, type: 3}
+  - id: wardrobe.stat
+    text:
+    sprite: {fileID: 21300000, guid: 963d7c9c54309a5478a79ea38caad1d2, type: 3}
   - id: stage-sign.event.winter.location-01
     text:
     sprite: {fileID: 21300000, guid: bfbcceb0b4d3418c8aa1b58640c1daa0, type: 3}

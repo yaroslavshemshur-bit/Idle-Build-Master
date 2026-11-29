@@ -16,7 +16,15 @@ namespace IBM.Presentation.UI
     public interface IStatBatchPurchasePort{CommandResult BuyBatch(PrimaryStatKind stat,int batch);PrimaryStatKind? PendingStatPurchase{get;}}
     public interface IContextualPowerChoicePort{CommandResult Choose(string contextId,string id);}
     public interface IPowersBrowserScreenPort{PowersBrowserScreenData ReadPowersBrowser();}
-    public interface ISkinContentPort{System.Collections.Generic.IReadOnlyList<SkinContentView> ReadSkinContent();SkinOwnershipView ReadSkins();}
+    public interface ISkinContentPort
+    {
+        System.Collections.Generic.IReadOnlyList<SkinContentView> ReadSkinContent();
+        SkinOwnershipView ReadSkins();
+        SkinWardrobeData ReadWardrobe();
+        bool HasUnseenSkins { get; }
+        CommandResult EquipSkin(ContentId id);
+        CommandResult MarkSkinViewed(ContentId id);
+    }
     public interface ISeasonContentPort
     {
         System.Collections.Generic.IReadOnlyList<SeasonContentView> ReadSeasonContent();
@@ -94,6 +102,10 @@ namespace IBM.Presentation.UI
         public System.Collections.Generic.IReadOnlyList<SkinContentView> ReadSkinContent()=>root.Session.ReadSkinContent();
         public DateTime? ConfirmedSeasonUtc => root.Rewards?.ConfirmedUtcNow;
         public SkinOwnershipView ReadSkins()=>root.Session.ReadSkins();
+        public SkinWardrobeData ReadWardrobe() => root.Session.ReadSkinWardrobe();
+        public bool HasUnseenSkins => root.Session.HasUnseenSkins;
+        public CommandResult EquipSkin(ContentId id) => Execute(new EquipSkinCommand(Guid.NewGuid().ToString("N"),root.CommandRevision,id));
+        public CommandResult MarkSkinViewed(ContentId id) => Execute(new MarkSkinViewedCommand(Guid.NewGuid().ToString("N"),root.CommandRevision,id));
         public System.Collections.Generic.IReadOnlyList<SeasonContentView> ReadSeasonContent()=>root.Session.ReadSeasonContent();
         public ResetScreenSnapshot ReadResetScreen()=>root.Session.ReadResetScreen();
         public ResetPreparationData ReadResetPreparation()=>root.Session.ReadResetPreparation(root.Balance);

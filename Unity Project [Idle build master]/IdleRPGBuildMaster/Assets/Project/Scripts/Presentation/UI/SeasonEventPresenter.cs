@@ -100,7 +100,7 @@ namespace IBM.Presentation.UI
 
         void OpenDefault()
         {
-            if (!hero.SeasonEntryVisible) return;
+            if (!hero.SeasonEntryVisible || SkinWardrobeWindow.BlocksCancel) return;
             Refresh();
             var season = seasons.FirstOrDefault(x => x.Content.Entry.Available) ??
                 seasons.FirstOrDefault(x => x.Content.CurrentRun) ?? seasons.FirstOrDefault();
