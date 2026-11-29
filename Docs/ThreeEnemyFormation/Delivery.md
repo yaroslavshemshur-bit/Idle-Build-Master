@@ -9,7 +9,7 @@
 - `View-ThreeEnemies.cmd 3 boss` — босс Перевала; `1 group` — тройка Полей. Поддерживаются локации 1–4 и single/pair/group/boss.
 - `Builds/IdleBuildMaster-ThreeEnemyFormation-Windows.zip` — переносимая папка целиком; Gallery и Reports внутри. Каждый демонстрационный запуск использует временную копию профиля. Высокая живучесть в демонстрации нужна только для осмотра; кампании начинались без выдачи ресурсов.
 
-ZIP: 144 060 957 байт, SHA-256 `409ad03f95b00b01426fdf9124832a5f3c37fca6c347a4067557a4ac173cbb22`. Все 308 файлов распакованной копии совпали с manifest. Из неё отдельно успешно запущены тройка и босс Перевала: sessionReady=true, recoveryRequired=false, errorCount=0. [Проверка архива](Verification/Unpacked.json), [кадры распакованной копии](WindowsUnpacked). Папка: `Builds/ThreeEnemyFormation-Unpacked-b55c9bd/IdleBuildMaster`.
+ZIP: 144 060 957 байт, SHA-256 `409ad03f95b00b01426fdf9124832a5f3c37fca6c347a4067557a4ac173cbb22`. Все 308 файлов распакованной копии совпали с manifest. Из неё отдельно успешно запущены тройка и босс Перевала: sessionReady=true, recoveryRequired=false, errorCount=0. [Проверка архива](Verification/Unpacked.json), [кадры распакованной копии](WindowsUnpacked). `Tools/Codex/Verify-ThreePackage.py` заново распаковывает ZIP во временную папку `Builds/ThreeEnemyFormation-Unpacked-b55c9bd/`.
 
 ## Что изменено и проверено
 
