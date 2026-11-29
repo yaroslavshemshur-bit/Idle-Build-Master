@@ -54,7 +54,9 @@ namespace IBM.Application
             bool granted=false;
             foreach(var id in draft.Account.DefeatedBosses)
                 if(_catalog.Stages.TryGetValue(id,out var stage))granted|=GrantBossBaseSkin(draft,stage);
-            granted|=GrantEndlessBaseSkin(draft);
+            if (!string.IsNullOrEmpty(skins.Endless500SkinId.Value) && draft.Account.EndlessBest >= 500)
+                granted |= draft.Account.Skins.GrantGameplay(skins.Endless500SkinId);
+            granted |= GrantEndlessBaseSkin(draft);
             draft.Account.SkinCatalogHash=skins.MechanicalHash;
             if(granted)ReconcileSkinBuild(before,draft);
             draft.Revision=checked(draft.Revision+1);

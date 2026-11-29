@@ -128,7 +128,8 @@ namespace IBM.Presentation
             bool externalAdvertisement = command is StartAdvertisementCommand start && (!start.WithoutVideo||start.Placement==CombatBoostRules.Placement||start.Placement==RefundResetUpgradesCommand.AdPlacement) ||
                 command is AdvertisementCommand ad && ad.Action == AdvertisementAction.Resolve &&
                 ad.Outcome == AdvertisementOutcome.VerifiedSuccess;
-            return ExecuteCommand(command, externalAdvertisement || command is ClaimDeveloperGiftCommand || command is RefundResetUpgradesCommand || command is CreditVerifiedCrystalPurchaseCommand);
+            return ExecuteCommand(command, externalAdvertisement || command is ClaimDeveloperGiftCommand || command is RefundResetUpgradesCommand || command is CreditVerifiedCrystalPurchaseCommand ||
+                command is EquipSkinCommand || command is MarkSkinViewedCommand);
         }
 
         private CommandResult ExecuteCommand(GameCommand command, bool externalTransaction)

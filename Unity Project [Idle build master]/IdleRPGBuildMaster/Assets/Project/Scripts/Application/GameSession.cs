@@ -686,9 +686,11 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
             bool unissuedSkinCatalog = string.IsNullOrEmpty(savedSkinHash) ||
                 (savedSkinHash == SkinBonusCatalog.Empty.MechanicalHash && _state.Account.Skins.Gameplay.Count == 0 &&
                  _state.Account.Skins.Paid.Count == 0);
-            if (!unissuedSkinCatalog && savedSkinHash != _state.Account.SkinBonuses.MechanicalHash)
+            bool enabledOrdinarySkinMilestones = savedSkinHash == "6ae8d4fe83ce06b60b085e08a9a4e7094e883b78926f36693b4878b9ce4c64d8" &&
+                _state.Account.SkinBonuses.MechanicalHash == "3b636ad9836bb438cf56205a306b12cf72ddfe70ff75d49783a6aba8a53c37d1";
+            if (!unissuedSkinCatalog && !enabledOrdinarySkinMilestones && savedSkinHash != _state.Account.SkinBonuses.MechanicalHash)
                 throw new IncompatibleSaveException("Skin bonus catalog changed; explicit compatibility handling is required.");
-            _skinMigrationPending = _state.Account.RestoredFromSave && unissuedSkinCatalog &&
+            _skinMigrationPending = _state.Account.RestoredFromSave && (unissuedSkinCatalog || enabledOrdinarySkinMilestones) &&
                 _state.Account.SkinBonuses.MechanicalHash != SkinBonusCatalog.Empty.MechanicalHash;
             if(!_skinMigrationPending)_state.Account.SkinCatalogHash=_state.Account.SkinBonuses.MechanicalHash;
             foreach(var id in _state.Account.Skins.Gameplay)

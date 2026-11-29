@@ -23,6 +23,6 @@ MonoBehaviour:
     bonuses: []
   - id: skin.christmas_defender
     bonuses: []
-  bossFourSkinId:
-  campaignFinalSkinId:
-  endless500SkinId:
+  bossFourSkinId: skin.battle_veteran
+  campaignFinalSkinId: skin.royal_champion
+  endless500SkinId: skin.astral_champion
