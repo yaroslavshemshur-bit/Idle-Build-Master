@@ -93,19 +93,23 @@ namespace IBM.Application
         }
 
         public IReadOnlyList<HitTakenAction> Resolve(ActorState attacker, ActorState defender,
-            DamageResolution directDamage, IRandomStream random)
+            DamageResolution directDamage, IRandomStream random) => Resolve(attacker,defender,directDamage,random,default);
+
+        internal IReadOnlyList<HitTakenAction> Resolve(ActorState attacker, ActorState defender,
+            DamageResolution directDamage, IRandomStream random, SimTime now)
         {
             if (attacker == null || defender == null || random == null) throw new ArgumentNullException();
             if (attacker.InstanceId == defender.InstanceId || attacker.IsHero == defender.IsHero) return Array.Empty<HitTakenAction>();
             if (!defender.IsHero)
             {
-                if (!_enemyPolicies.TryGetValue(defender.DefinitionId, out var policy) || defender.ExtraPowers.Length>0 ||
-                    !string.IsNullOrEmpty(defender.SealedPassive.Value))
+                bool contextual = defender.ExtraPowers.Length > 0 || !string.IsNullOrEmpty(defender.SealedPassive.Value) ||
+                    ReviewPowers.HasPowerLocks(defender, now);
+                if (!_enemyPolicies.TryGetValue(defender.DefinitionId, out var policy) || contextual)
                 {
                     var run = new RunState("enemy-policy", EndlessContent.StageId);
-                    run.OwnedPowers.UnionWith(EnemyPowerRules.ActivePowers(_catalog,defender));
+                    run.OwnedPowers.UnionWith(EnemyPowerRules.TriggerPowers(_catalog,defender,now));
                     policy = new CatalogHitTakenActionPolicy(_catalog, run);
-                    if (defender.ExtraPowers.Length == 0 && string.IsNullOrEmpty(defender.SealedPassive.Value))
+                    if (!contextual)
                         _enemyPolicies[defender.DefinitionId] = policy;
                 }
                 return policy.ResolveOwned(attacker, defender, directDamage, random);

@@ -1,9 +1,11 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using IBM.Domain;
 
 namespace IBM.Application
 {
-    internal static class ReviewPowers
+    public static class ReviewPowers
     {
         internal const string Cover = "N03.barrier";
         internal const string CoverUntil = "N03.until";
@@ -25,8 +27,43 @@ namespace IBM.Application
         internal static bool AfterLowStart(CombatState combat, ActorState hero) => combat.Active && Counter(hero, LowStartReady) != 0;
         internal static bool HasRhythm(CombatState combat, ActorState hero) => combat.Active && Counter(hero, RhythmActive) != 0;
 
+        public const string IceShield = "event.winter.power.ice-shield";
+        public const string ScorchingBarrier = "event.winter.power.scorching-barrier";
+        public const string IceSlow = IceShield + ".slow";
+        internal const string ScorchingLock = ScorchingBarrier + ".lock.";
+        internal static readonly SimDuration WinterDebuffDuration = SimDuration.FromSeconds(3);
+
+        internal static bool IsPowerBlocked(ActorState actor, ContentId power, SimTime now) =>
+            Counter(actor, ScorchingLock + power.Value) > now.Microseconds;
+
+        internal static bool HasPowerLocks(ActorState actor, SimTime now) =>
+            actor.PowerCounters.Any(entry => entry.Value > now.Microseconds &&
+                entry.Key.StartsWith(ScorchingLock, StringComparison.Ordinal));
+
+        internal static void ApplyPowerLock(ActorState actor, IReadOnlyList<ContentId> candidates,
+            SimTime now, IRandomStream random)
+        {
+            var available = new List<ContentId>();
+            ContentId earliest = default;
+            long firstExpiry = long.MaxValue;
+            foreach (var power in candidates)
+            {
+                long until = Counter(actor, ScorchingLock + power.Value);
+                if (until <= now.Microseconds) available.Add(power);
+                else if (until < firstExpiry)
+                {
+                    earliest = power;
+                    firstExpiry = until;
+                }
+            }
+            var selected = available.Count == 0 ? earliest :
+                available.Count == 1 ? available[0] : available[(int)random.NextBounded((uint)available.Count)];
+            if (!string.IsNullOrEmpty(selected.Value))
+                actor.PowerCounters[ScorchingLock + selected.Value] = now.Add(WinterDebuffDuration).Microseconds;
+        }
+
         // These powers describe the hero's equipment, victory rewards or combat state.
-        internal static bool IsHeroOnly(ContentId id) => RequiresEndless(id) || id.Value is "N85" or "N86" or "N87";
+        internal static bool IsHeroOnly(ContentId id) => RequiresEndless(id) || id.Value is "N85" or "N86" or "N87" or IceShield or ScorchingBarrier;
 
         private static bool RequiresEndless(ContentId id) => id.Value is "N70" or "N71" or "N72" or "N73" or
             "N74" or "N75" or "N76" or "N77" or "N78" or "N79" or "N80" or "N81" or "N82" or "N83" or "N84";

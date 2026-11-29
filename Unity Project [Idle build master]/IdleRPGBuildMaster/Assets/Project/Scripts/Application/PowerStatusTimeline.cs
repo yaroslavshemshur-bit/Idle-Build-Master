@@ -340,10 +340,12 @@ namespace IBM.Application
                 var damage = Mitigate(enemy,hero,hit.ResolvedDamage.Multiply(ratio),false);
                 var previous = hero.Hp;
                 var proposed = GameNumber.Max(GameNumber.Zero, hero.Hp.Subtract(damage));
-                hero.Hp = HasAnyBarrier(hero) && (Has("N72") || Has("N73"))
+                bool usesBarriers = HasAnyBarrier(hero) && (Has("N72") || Has("N73"));
+                hero.Hp = usesBarriers
                     ? ProtectHero(hero, new BasicAttackResult(true, 1, new DamageResolution(damage, proposed, proposed,
-                        GameNumber.Min(previous, damage), false), damage)).Damage.FinalHp
+                        GameNumber.Min(previous, damage), false), damage),source:enemy).Damage.FinalHp
                     : PreventDeath(hero, proposed);
+                if (!usesBarriers) ObserveWinterDamage(enemy,previous.CompareTo(hero.Hp)>0,false);
                 hero.RegenAnchorAt = _scheduler.Now; hero.RegenAnchorHp = hero.Hp;
                 if (previous.CompareTo(hero.Hp) > 0)
                     RecordVital(new CombatVitalFact(hero.InstanceId,previous.Subtract(hero.Hp),false,true,CombatEventOrigin.Reactive));

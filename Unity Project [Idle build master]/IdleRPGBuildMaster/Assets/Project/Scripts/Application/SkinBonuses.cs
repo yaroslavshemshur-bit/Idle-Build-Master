@@ -71,6 +71,25 @@ namespace IBM.Application
             using(var sha=SHA256.Create())MechanicalHash=BitConverter.ToString(sha.ComputeHash(
                 Encoding.UTF8.GetBytes(text.ToString()))).Replace("-","").ToLowerInvariant();
         }
+        // Previously published wardrobe catalogs carried the same IDs without bonuses.
+        // Rebuild the exact legacy catalog for combat validation and offline settlement.
+        public SkinBonusCatalog PriorUnbonused(string savedHash)
+        {
+            const string ordinaryMilestones = "3b636ad9836bb438cf56205a306b12cf72ddfe70ff75d49783a6aba8a53c37d1";
+            const string winterBonuses = "4e811476699213f8b0a1170c9dcfac84b63ed943c1803e8abd58909f3031d5fd";
+            if (MechanicalHash != ordinaryMilestones && MechanicalHash != winterBonuses) return null;
+            if ((savedHash != "6ae8d4fe83ce06b60b085e08a9a4e7094e883b78926f36693b4878b9ce4c64d8" &&
+                 savedHash != "3b636ad9836bb438cf56205a306b12cf72ddfe70ff75d49783a6aba8a53c37d1") ||
+                savedHash == MechanicalHash) return null;
+            var empty = new List<SkinBonusDefinition>();
+            foreach (var skin in definitions.Values)
+                empty.Add(new SkinBonusDefinition(skin.Id, new Dictionary<CombatStat, GameNumber>()));
+            var legacy = savedHash == "3b636ad9836bb438cf56205a306b12cf72ddfe70ff75d49783a6aba8a53c37d1"
+                ? new SkinBonusCatalog(empty, BossFourSkinId, CampaignFinalSkinId, Endless500SkinId)
+                : new SkinBonusCatalog(empty);
+            return legacy.MechanicalHash == savedHash ? legacy : null;
+        }
+
         public bool Contains(ContentId id)=>definitions.ContainsKey(id);
         public IReadOnlyList<SkinBonusDefinition> All
         {

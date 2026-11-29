@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using IBM.Application;
 using IBM.Authoring;
 using IBM.Domain;
@@ -31,7 +32,9 @@ namespace IBM.Presentation
             var campaign = content.Compile(new HashSet<EffectOperation>(
                 (EffectOperation[])Enum.GetValues(typeof(EffectOperation))), Balance);
             IReadOnlyList<ContentId> winterRoute = null;
-            Content = seasons?.includeWinterCampaign == true ? WinterCampaign.Extend(campaign, out winterRoute) : campaign;
+            var winter = seasons?.includeWinterCampaign == true ? WinterCampaign.Extend(campaign, out winterRoute) : null;
+            Content = winter == null ? campaign : WinterCampaign.AddRewardPowers(winter);
+            Balance = Content.Balance;
             Versions = new VersionStamp(GameSnapshotDto.CurrentSchemaVersion, ResetRules.RulesVersion,
                 GameNumber.NumericVersion, Pcg32.AlgorithmVersion, content.contentVersion);
             ResetTuning = resetTuning ?? ResetTuning.Baseline;
@@ -42,7 +45,8 @@ namespace IBM.Presentation
             SeasonRewards=compiledSeasons.Rewards;
             Codec = new UnityJsonSaveCodec(expectedResetTuningHash: ResetTuning.Hash,
                 additiveContentBase: winterRoute == null ? null : campaign,
-                additiveContentTarget: winterRoute == null ? null : Content.MechanicalHash, skinBonuses: Skins);
+                additiveContentTarget: winterRoute == null ? null : Content.MechanicalHash, skinBonuses: Skins,
+                winterRewardRules: compiledSeasons.Rulesets.FirstOrDefault(rule => rule.SeasonId == "event.winter.2026" && rule.Revision == "3"));
             Achievements = new StatAchievementUnlockPolicy(Content,Balance,true);
         }
 

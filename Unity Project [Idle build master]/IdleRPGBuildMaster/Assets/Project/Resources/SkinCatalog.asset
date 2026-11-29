@@ -14,15 +14,41 @@ MonoBehaviour:
   m_EditorClassIdentifier: IBM.Authoring::IBM.Authoring.SkinCatalogAsset
   skins:
   - id: skin.battle_veteran
-    bonuses: []
+    bonuses:
+    - target: 0
+      percent: 20
+    - target: 2
+      percent: 20
   - id: skin.royal_champion
-    bonuses: []
+    bonuses:
+    - target: 0
+      percent: 30
+    - target: 2
+      percent: 30
+    - target: 8
+      percent: 30
   - id: skin.astral_champion
-    bonuses: []
+    bonuses:
+    - target: 1
+      percent: 200
+    - target: 13
+      percent: 50
+    - target: 5
+      percent: 100
   - id: skin.snowman
-    bonuses: []
+    bonuses:
+    - target: 11
+      percent: 50
+    - target: 1
+      percent: 50
   - id: skin.christmas_defender
-    bonuses: []
+    bonuses:
+    - target: 8
+      percent: 50
+    - target: 3
+      percent: 50
+    - target: 13
+      percent: 50
   bossFourSkinId: skin.battle_veteran
   campaignFinalSkinId: skin.royal_champion
   endless500SkinId: skin.astral_champion

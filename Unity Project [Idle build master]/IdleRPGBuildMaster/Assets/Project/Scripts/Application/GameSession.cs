@@ -655,6 +655,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
         private readonly Dictionary<string,SeasonRewardCatalog> _seasonRewards=new Dictionary<string,SeasonRewardCatalog>(StringComparer.Ordinal);
         private readonly Func<DateTime?> _confirmedUtc;
         private bool _skinMigrationPending;
+        private readonly SkinBonusCatalog _skinCatalog;
         private readonly StatAchievementUnlockPolicy _achievements;
         private readonly bool _progressExpAwards;
         private readonly bool _expandedStarterPool;
@@ -681,18 +682,22 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                      authoredRewards.MechanicalHash!=definition.RewardHash))
                     throw new ArgumentException("Season route and reward revisions must resolve together.",nameof(seasonRewards));
             _confirmedUtc=confirmedUtc;
-            _state.Account.SkinBonuses=skinBonuses??SkinBonusCatalog.Empty;
+            _skinCatalog=skinBonuses??SkinBonusCatalog.Empty;
             string savedSkinHash = _state.Account.SkinCatalogHash;
+            var priorSkins = _skinCatalog.PriorUnbonused(savedSkinHash);
+            _state.Account.SkinBonuses = priorSkins ?? _skinCatalog;
             bool unissuedSkinCatalog = string.IsNullOrEmpty(savedSkinHash) ||
                 (savedSkinHash == SkinBonusCatalog.Empty.MechanicalHash && _state.Account.Skins.Gameplay.Count == 0 &&
                  _state.Account.Skins.Paid.Count == 0);
-            bool enabledOrdinarySkinMilestones = savedSkinHash == "6ae8d4fe83ce06b60b085e08a9a4e7094e883b78926f36693b4878b9ce4c64d8" &&
-                _state.Account.SkinBonuses.MechanicalHash == "3b636ad9836bb438cf56205a306b12cf72ddfe70ff75d49783a6aba8a53c37d1";
-            if (!unissuedSkinCatalog && !enabledOrdinarySkinMilestones && savedSkinHash != _state.Account.SkinBonuses.MechanicalHash)
+            if (!unissuedSkinCatalog && priorSkins == null && savedSkinHash != _skinCatalog.MechanicalHash)
                 throw new IncompatibleSaveException("Skin bonus catalog changed; explicit compatibility handling is required.");
-            _skinMigrationPending = _state.Account.RestoredFromSave && (unissuedSkinCatalog || enabledOrdinarySkinMilestones) &&
-                _state.Account.SkinBonuses.MechanicalHash != SkinBonusCatalog.Empty.MechanicalHash;
-            if(!_skinMigrationPending)_state.Account.SkinCatalogHash=_state.Account.SkinBonuses.MechanicalHash;
+            _skinMigrationPending = _state.Account.RestoredFromSave && (unissuedSkinCatalog || priorSkins != null) &&
+                _skinCatalog.MechanicalHash != SkinBonusCatalog.Empty.MechanicalHash;
+            if (!_skinMigrationPending)
+            {
+                _state.Account.SkinBonuses = _skinCatalog;
+                _state.Account.SkinCatalogHash = _skinCatalog.MechanicalHash;
+            }
             foreach(var id in _state.Account.Skins.Gameplay)
                 if(!_state.Account.SkinBonuses.Contains(id))throw new IncompatibleSaveException("Owned skin definition is unavailable: "+id);
             foreach(var id in _state.Account.Skins.Paid)

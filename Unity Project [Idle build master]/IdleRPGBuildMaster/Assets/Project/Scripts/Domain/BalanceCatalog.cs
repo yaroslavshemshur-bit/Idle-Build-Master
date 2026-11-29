@@ -77,6 +77,14 @@ namespace IBM.Domain
             }
         }
 
+        public BalanceCatalog WithAdditionalValues(IEnumerable<KeyValuePair<ContentId, BalanceValue>> values)
+        {
+            if (values == null) throw new ArgumentNullException(nameof(values));
+            var combined = new List<KeyValuePair<ContentId, BalanceValue>>(_values);
+            combined.AddRange(values);
+            return new BalanceCatalog(Revision, combined);
+        }
+
         public bool Contains(ContentId id)=>_values.ContainsKey(id);
 
         public BalanceValue Require(ContentId id, BalanceValueKind expectedKind)

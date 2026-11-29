@@ -15,15 +15,43 @@ MonoBehaviour:
   includeWinterCampaign: 1
   events:
   - eventId: event.winter
-    baseRevision: 2
+    baseRevision: 3
     maximumEntryDays: 41
     baseRouteStageIds: []
     baseRewards:
+    - milestoneId: stage-01
+      rewardId: crystals
+      targetId:
+      requiredDepth: 10
+      kind: 3
+      amount: 100
+      duplicateSkinCrystals: 0
+    - milestoneId: stage-03
+      rewardId: ice-shield
+      targetId: event.winter.power.ice-shield
+      requiredDepth: 30
+      kind: 2
+      amount: 0
+      duplicateSkinCrystals: 0
     - milestoneId: stage-04
       rewardId: snowman
       targetId: skin.snowman
       requiredDepth: 40
       kind: 1
+      amount: 0
+      duplicateSkinCrystals: 200
+    - milestoneId: stage-05
+      rewardId: crystals
+      targetId:
+      requiredDepth: 50
+      kind: 3
+      amount: 200
+      duplicateSkinCrystals: 0
+    - milestoneId: stage-07
+      rewardId: scorching-barrier
+      targetId: event.winter.power.scorching-barrier
+      requiredDepth: 70
+      kind: 2
       amount: 0
       duplicateSkinCrystals: 0
     - milestoneId: stage-08
@@ -32,7 +60,7 @@ MonoBehaviour:
       requiredDepth: 80
       kind: 1
       amount: 0
-      duplicateSkinCrystals: 0
+      duplicateSkinCrystals: 400
     baseUseLocationMilestones: 1
     windows:
     - year: 2026

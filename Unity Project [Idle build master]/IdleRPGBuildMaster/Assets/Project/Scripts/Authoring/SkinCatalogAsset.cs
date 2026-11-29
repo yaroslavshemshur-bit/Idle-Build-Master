@@ -37,7 +37,7 @@ namespace IBM.Authoring
                 {
                     if(bonus==null||double.IsNaN(bonus.percent)||double.IsInfinity(bonus.percent)||bonus.percent<0)
                         throw new InvalidOperationException("Skin percentage must be a finite nonnegative value.");
-                    bonuses.Add(bonus.target,ResetRules.FromDouble(bonus.percent/100d));
+                    bonuses.Add(bonus.target,ResetRules.FromDouble(bonus.percent).Multiply(GameNumber.Create(1,-2)));
                 }
                 compiled.Add(new SkinBonusDefinition(new ContentId(entry.id),bonuses));
             }
