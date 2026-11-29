@@ -56,7 +56,7 @@ namespace IBM.Presentation.UI
             Place(settings, right, rightTop, sideWidth, sideHeight);
             if (crowded)
             {
-                // Put the right rail in two rows above the upper enemy in the three-actor formation.
+                // Keep the right rail above the upper enemy in multi-enemy encounters.
                 float inner = right - sideWidth - gap;
                 Place(settings, inner, rightTop, sideWidth, sideHeight);
                 Place(collections, right, rightTop, sideWidth, sideHeight);
