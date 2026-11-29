@@ -101,7 +101,13 @@ namespace IBM.Presentation.UI
             ownedCount.text = string.Format(T("count"), data.Skins.Count(s => s.Owned), data.Skins.Count);
             emptyTotals.text = T("noTotals");
             emptyTotals.gameObject.SetActive(data.Totals.Count == 0);
-            BindBonuses(data.Totals, totalsScroll.content, totalPrefab, totals);
+            int bonusCount = BindBonuses(data.Totals, totalsScroll.content, totalPrefab, totals);
+            totalsScroll.horizontal = bonusCount > 3;
+            if (!totalsScroll.horizontal)
+            {
+                totalsScroll.StopMovement();
+                totalsScroll.horizontalNormalizedPosition = 0;
+            }
             Reflow();
             RenderSelection(true);
         }
@@ -162,7 +168,7 @@ namespace IBM.Presentation.UI
         static string Name(ContentId id) => id.Value == null ? T("default") : GameLocalization.Text("wardrobe.name." + id.Value,
             GameLocalization.Text(id.Value));
 
-        void BindBonuses(IReadOnlyDictionary<CombatStat, GameNumber> values, RectTransform parent,
+        int BindBonuses(IReadOnlyDictionary<CombatStat, GameNumber> values, RectTransform parent,
             SkinBonusTile prefab, List<SkinBonusTile> pool)
         {
             bool combined = values.TryGetValue(CombatStat.MinDamage, out var min) &&
@@ -177,11 +183,13 @@ namespace IBM.Presentation.UI
                 tile.gameObject.SetActive(true);
                 tile.icon.sprite = BonusIcon(key);
                 tile.icon.enabled = tile.icon.sprite != null;
+                tile.icon.rectTransform.localScale = Vector3.one * BonusIconScale(key, prefab == totalPrefab);
                 tile.title.text = T(combined && key == CombatStat.MinDamage ? "stat.damage" : "stat." + key);
                 tile.value.text = entry.Value.ToBoundedDouble().ToString("+0.##%;-0.##%;0%", UiNumber.Culture(GameLocalization.Language));
             }
             for (int i = count; i < pool.Count; i++) pool[i].gameObject.SetActive(false);
             LayoutRebuilder.MarkLayoutForRebuild(parent);
+            return count;
         }
 
         Sprite BonusIcon(CombatStat stat) => stat switch
@@ -194,6 +202,14 @@ namespace IBM.Presentation.UI
             CombatStat.Agility => art.Sprite("agi"),
             CombatStat.Dexterity => art.Sprite("dex"),
             _ => art.Sprite("wardrobe.stat")
+        };
+
+        static float BonusIconScale(CombatStat stat, bool total) => stat switch
+        {
+            CombatStat.MinDamage or CombatStat.MaxDamage => total ? .87f : .73f,
+            CombatStat.MaxHp or CombatStat.RegenPerSecond => total ? .92f : .84f,
+            CombatStat.ExperienceMultiplier => total ? 1.09f : 1.04f,
+            _ => .86f
         };
 
         static int Order(CombatStat stat) => stat is CombatStat.MinDamage or CombatStat.MaxDamage ? 0

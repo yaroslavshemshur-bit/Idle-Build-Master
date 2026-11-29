@@ -8,6 +8,7 @@ using IBM.Presentation.UI;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 namespace IBM.Editor.UI
 {
@@ -178,7 +179,12 @@ namespace IBM.Editor.UI
             {
                 case 0: SeasonEventPreview.SetGameViewSize(1206,2622);GameLocalization.SetPreviewLanguage("en");break;
                 case 1: Veteran(); RequireAction(visible: true, interactable: false); break;
-                case 2: Locked(); RequireAction(visible: false, interactable: false); break;
+                case 2:
+                    Locked();
+                    RequireAction(visible: false, interactable: false);
+                    if (window.totalsScroll.horizontal)
+                        throw new InvalidOperationException("Three bonus tiles must fit without scrolling.");
+                    break;
                 case 3: Owned(); RequireAction(visible: true, interactable: true); break;
                 case 4:
                     SeasonEventPreview.SetGameViewSize(1080,1920);GameLocalization.SetPreviewLanguage("ru");Owned();
@@ -190,11 +196,33 @@ namespace IBM.Editor.UI
                         throw new InvalidOperationException("Expected an overflowing skin grid.");
                     break;
                 case 6:
-                    window.totalsScroll.horizontalNormalizedPosition=1;
-                    if (window.totalsScroll.content.rect.width<=window.totalsScroll.viewport.rect.width)
-                        throw new InvalidOperationException("Expected an overflowing bonus list.");
+                    SwipeBonusList();
                     break;
             }
+        }
+
+        static void SwipeBonusList()
+        {
+            var scroll = window.totalsScroll;
+            if (!scroll.horizontal || scroll.vertical || scroll.content.rect.width <= scroll.viewport.rect.width)
+                throw new InvalidOperationException("Expected a horizontally scrolling bonus list.");
+
+            scroll.horizontalNormalizedPosition = 0;
+            var start = scroll.viewport.TransformPoint(scroll.viewport.rect.center);
+            var end = scroll.viewport.TransformPoint(scroll.viewport.rect.center - Vector2.right * scroll.viewport.rect.width);
+            var drag = new PointerEventData(EventSystem.current)
+            {
+                button = PointerEventData.InputButton.Left,
+                position = RectTransformUtility.WorldToScreenPoint(null, start)
+            };
+            scroll.OnBeginDrag(drag);
+            drag.position = RectTransformUtility.WorldToScreenPoint(null, end);
+            scroll.OnDrag(drag);
+            scroll.OnEndDrag(drag);
+            if (scroll.horizontalNormalizedPosition < .9f)
+                throw new InvalidOperationException("Swipe did not reveal the additional bonus tiles.");
+            scroll.StopMovement();
+            scroll.horizontalNormalizedPosition = 1;
         }
 
         static void RequireAction(bool visible, bool interactable)

@@ -30,8 +30,12 @@ namespace IBM.Editor.UI
             var settings = AssetDatabase.LoadAssetAtPath<SkinWardrobePresentation>(Presentation);
             var oldWindow = AssetDatabase.LoadAssetAtPath<GameObject>(Prefabs + "SkinWardrobeWindow.prefab");
             var oldCard = AssetDatabase.LoadAssetAtPath<SkinWardrobeCard>(Prefabs + "SkinCard.prefab");
-            var selectionBorder = Skin("WardrobeSelectionBorder");
-            bool revise = oldWindow && (!oldCard || !oldCard.nameBacking || oldCard.selection.sprite != selectionBorder);
+            var ownedBadge = Skin("WardrobeBadgeOwned");
+            var oldView = oldWindow ? oldWindow.GetComponent<SkinWardrobeWindow>() : null;
+            var oldRequirement = oldView && oldView.unlockTitle ? oldView.unlockTitle.transform.parent.GetComponent<Image>() : null;
+            bool revise = oldWindow && (!oldCard || oldCard.ownedStatus != ownedBadge ||
+                !oldCard.selection || oldCard.selection.type != Image.Type.Sliced ||
+                !oldRequirement || oldRequirement.sprite != Skin("WardrobeRequirementBadge"));
             if (settings && oldWindow && !revise) return;
 
             var card = Save("SkinCard", Card, revise);
@@ -91,6 +95,7 @@ namespace IBM.Editor.UI
             view.totalsHint = Text("Active regardless of appearance",totalArea,.07f,.332f,.93f,.494f,34,new Color(.33f,.27f,.22f));
             view.totalsHint.fontStyle = FontStyles.Italic;
             view.totalsScroll = Scroll("Total bonus list",totalArea,.027f,.514f,.973f,.875f,true);
+            view.totalsScroll.horizontal = false;
             var totalsLayout = view.totalsScroll.content.gameObject.AddComponent<HorizontalLayoutGroup>();
             totalsLayout.spacing = 8; totalsLayout.childControlHeight = totalsLayout.childControlWidth = true;
             totalsLayout.childForceExpandWidth = false;
@@ -98,28 +103,25 @@ namespace IBM.Editor.UI
             view.emptyTotals = Text("No total bonuses",totalArea,.05f,.55f,.95f,.92f,31,Ink);
 
             var overview = Rect("Selected skin",frame,.018f,.207f,.982f,.526f);
+            overview.gameObject.AddComponent<RectMask2D>();
+            var extension = Rect("Hall continuation",overview,.568f,0,1.136f,1);
+            Hall("Stone hall continuation",extension).localScale = new Vector3(-1,1,1);
             var crop = Rect("Hall crop",overview,0,0,.568f,1);
-            crop.gameObject.AddComponent<RectMask2D>();
-            var hall = Graphic("Stone hall",crop,0,0,1,1,Skin("SKUI01"));
-            hall.gameObject.SetActive(false);
-            var aspect = hall.gameObject.AddComponent<AspectRatioFitter>();
-            aspect.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
-            aspect.aspectRatio = 1;
-            hall.gameObject.SetActive(true);
-            view.hall = hall.rectTransform;
+            view.hall = Hall("Stone hall",crop);
             view.artwork = Picture("Hero artwork",view.hall,.50f,.867f,.50f,.867f,null);
             view.artwork.rectTransform.pivot=new Vector2(.5f,0);
             view.artwork.rectTransform.anchoredPosition=Vector2.zero;
             var info = Panel("Skin information",overview,.556f,.022f,.996f,.981f,Skin("WardrobeParchment"),.66f).rectTransform;
-            Graphic("Name ribbon",info,.043f,.044f,.957f,.198f,Skin("SKUI03"));
-            view.skinName = Text("Skin name",info,.089f,.053f,.911f,.170f,50,Color.white,true);
+            var ribbon = Graphic("Name ribbon",info,.031f,.035f,.969f,.202f,Skin("WardrobeNameRibbon")).rectTransform;
+            view.skinName = Text("Skin name",ribbon,.109f,.100f,.891f,.715f,48,Color.white,true);
+            view.skinName.fontSizeMin = 22;
             view.detailsScroll = Scroll("Individual bonuses",info,.062f,.205f,.938f,.679f,false);
             var detailLayout = view.detailsScroll.content.gameObject.AddComponent<VerticalLayoutGroup>();
             detailLayout.spacing=8; detailLayout.childControlHeight=detailLayout.childControlWidth=true;
             detailLayout.childForceExpandHeight=false;
             Fit(view.detailsScroll.content,false);
             view.emptyBonuses = Text("No skin bonuses",info,.071f,.235f,.929f,.617f,33,Ink,wrap:true);
-            var unlock = Panel("Locked subsection",info,.063f,.716f,.937f,.809f,Skin("SKUI07B"),1).rectTransform;
+            var unlock = Panel("Locked subsection",info,.063f,.724f,.937f,.805f,Skin("WardrobeRequirementBadge"),1).rectTransform;
             view.unlockTitle= Text("Requirement heading",unlock,.036f,.08f,.964f,.92f,34,Color.white);
             view.requirement = Text("Requirement",info,.068f,.818f,.932f,.954f,38,Ink,wrap:true);
             var action = Panel("Equip",info,.068f,.723f,.932f,.951f,Sprite(Event+"E01.png"),.95f);
@@ -149,6 +151,18 @@ namespace IBM.Editor.UI
             return view;
         }
 
+        static RectTransform Hall(string name, RectTransform crop)
+        {
+            crop.gameObject.AddComponent<RectMask2D>();
+            var hall = Graphic(name,crop,0,0,1,1,Skin("SKUI01"));
+            hall.gameObject.SetActive(false);
+            var aspect = hall.gameObject.AddComponent<AspectRatioFitter>();
+            aspect.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
+            aspect.aspectRatio = 1;
+            hall.gameObject.SetActive(true);
+            return hall.rectTransform;
+        }
+
         static SkinWardrobeCard Card()
         {
             var root=Rect("Card",null,0,0,1,1);
@@ -161,20 +175,23 @@ namespace IBM.Editor.UI
             crop.gameObject.AddComponent<RectMask2D>();
             card.portrait=Picture("Character",crop,.014f,.001f,.986f,1.13f,null);
             card.nameBacking=Panel("Name and status backing",root,.016f,.665f,.984f,.987f,Skin("WardrobeCardCaption"),1.5f);
-            card.selection=Graphic("Selection frame",root,-.011f,-.011f,1.011f,1.011f,Skin("WardrobeSelectionBorder"));
+            card.selection=Panel("Selection frame",root,0,0,1,1,Skin("WardrobeSelectionBorder"),1);
             card.skinName=Text("Name",root,.048f,.663f,.952f,.813f,39,new Color(.17f,.09f,.05f),wrap:true);
             card.skinName.fontSizeMin=19;
             card.normalName=card.skinName.fontSharedMaterial;
             card.lockedName=AssetDatabase.LoadAssetAtPath<Material>(Fonts+"NunitoSans-800-Outline.mat");
-            card.status=Panel("Status",root,.115f,.811f,.885f,.946f,Skin("SKUI06A"),1);
-            card.statusIcon=Picture("Status icon",card.status.rectTransform,.087f,.045f,.299f,.955f,null);
-            card.statusLabel=Text("Status text",card.status.rectTransform,.299f,.052f,.938f,.93f,35,Color.white);
+            card.status=Panel("Status",root,.115f,.814f,.885f,.964f,Skin("WardrobeBadgeOwned"),1);
+            card.statusIcon=Picture("Status icon",card.status.rectTransform,.129f,.142f,.285f,.858f,null);
+            card.statusLabel=Text("Status text",card.status.rectTransform,.284f,.058f,.917f,.936f,35,Color.white);
             card.equippedMark=Picture("Equipped check",root,.778f,.008f,.954f,.185f,Sprite(Event+"B04.png"));
             card.newMark=Picture("New dot",root,.866f,.008f,.986f,.135f,
                 Sprite(Artwork+"HeroScreen/Owner/Red_Notification.png"));
             card.normalPlate=Skin("WardrobeCardOwned");card.lockedPlate=Skin("WardrobeCardLocked");
-            card.ownedStatus=Skin("SKUI06A");card.equippedStatus=Skin("SKUI06B");card.lockedStatus=Skin("SKUI06C");
-            card.check=Sprite(Event+"B05.png");card.padlock=Sprite(Artwork+"ResetScreen/Owner/reset_lock_icon.png");
+            card.ownedStatus=Skin("WardrobeBadgeOwned");
+            card.equippedStatus=Skin("WardrobeBadgeEquipped");
+            card.lockedStatus=Skin("WardrobeBadgeLocked");
+            card.check=Skin("WardrobeBadgeCheck");
+            card.padlock=Skin("WardrobeBadgeLock");
             return card;
         }
 
@@ -184,7 +201,7 @@ namespace IBM.Editor.UI
             var tile=plate.gameObject.AddComponent<SkinBonusTile>();
             var layout=plate.gameObject.AddComponent<LayoutElement>();
             layout.preferredHeight=compact ? 66 : 54;
-            tile.icon=Picture("Stat icon",plate.rectTransform,.046f,.08f,.247f,.92f,null);
+            tile.icon=Picture("Stat icon",plate.rectTransform,.042f,.038f,.247f,.962f,null);
             tile.title=Text("Stat title",plate.rectTransform,.294f,.08f,.650f,.92f,compact?39:44,Ink);
             tile.title.alignment=TextAlignmentOptions.MidlineLeft;
             tile.value=Text("Percentage",plate.rectTransform,.688f,.07f,.935f,.93f,compact?45:51,Green);
