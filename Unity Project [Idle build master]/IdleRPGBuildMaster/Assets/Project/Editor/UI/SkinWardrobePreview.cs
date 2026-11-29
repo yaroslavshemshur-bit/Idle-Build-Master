@@ -122,15 +122,20 @@ namespace IBM.Editor.UI
                 if(!requested)
                 {
                     SetupShot();
+                    string pending = Path.Combine(Evidence, "pending-" + Names[step]);
+                    if (File.Exists(pending)) File.Delete(pending);
                     requested=true;
                     deadline=EditorApplication.timeSinceStartup+16;
                     WaitForFrame();
                     return;
                 }
                 string target=Path.Combine(Evidence,Names[step]);
+                string candidate=Path.Combine(Evidence,"pending-"+Names[step]);
                 var expected=step<=3?new Vector2Int(1206,2622):new Vector2Int(1080,1920);
-                if(File.Exists(target) && GoodImage(target,expected))
+                if(File.Exists(candidate) && GoodImage(candidate,expected))
                 {
+                    File.Copy(candidate,target,true);
+                    File.Delete(candidate);
                     step++;
                     requested=false;
                 }
@@ -138,8 +143,8 @@ namespace IBM.Editor.UI
                     throw new InvalidOperationException("Game View did not render "+Names[step]);
                 else if(Screen.width==expected.x && Screen.height==expected.y)
                 {
-                    if(File.Exists(target))File.Delete(target);
-                    ScreenCapture.CaptureScreenshot(target);
+                    if(File.Exists(candidate))File.Delete(candidate);
+                    ScreenCapture.CaptureScreenshot(candidate);
                 }
                 WaitForFrame();
             }
@@ -238,6 +243,9 @@ namespace IBM.Editor.UI
                 var bonus=i switch {0=>Bonus(4,2,2),2=>Bonus(4,3,2),3=>Bonus(1,1,1),_=>Bonus(2,2,1)};
                 list.Add(new WardrobeSkin(new ContentId(id),owned,owned&&(i==3||state==3&&i==4),condition,bonus));
             }
+            var snowman = list[4];
+            list.RemoveAt(4);
+            list.Insert(2, snowman);
             if(state==3)
                 for(int i=1;i<=12;i++)list.Add(new WardrobeSkin(new ContentId("preview.skin."+i),false,false,"unannounced",Bonus(2,1,1)));
             var totals=state==0?new Dictionary<CombatStat,GameNumber>():Bonus(8,5,4);

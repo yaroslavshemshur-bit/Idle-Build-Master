@@ -14,12 +14,12 @@ namespace IBM.Editor.UI
         const string Artwork = Root + "Art/UI/";
         const string Skins = Artwork + "SkinsUI/";
         const string Event = Artwork + "SeasonEvent/Christmas/";
-        const string Shop = Artwork + "R21_Shop/";
         const string Settings = Artwork + "Settings/Owner/";
         const string Prefabs = Root + "Prefabs/UI/Skins/";
         const string Presentation = Root + "Resources/SkinWardrobePresentation.asset";
         static readonly Color Ink = new(.058f,.117f,.255f);
-        static readonly Color Green = new(.075f,.37f,.095f);
+        static readonly Color Green = new(.052f,.37f,.055f);
+        const string Fonts = Artwork + "HeroScreen/Fonts/";
 
         [MenuItem("IBM/UI/Skins/Build Prefabs")]
         public static void Build()
@@ -27,25 +27,35 @@ namespace IBM.Editor.UI
             Directory.CreateDirectory(Prefabs);
             var art = AssetDatabase.LoadAssetAtPath<HeroScreenCatalog>(
                 Root + "Content/Authoring/Presentation/HeroScreenCatalog.asset");
-            var card = Save("SkinCard", Card);
-            var total = Save("SkinTotalBonusTile", () => Tile(true));
-            var detail = Save("SkinDetailBonusRow", () => Tile(false));
+            var settings = AssetDatabase.LoadAssetAtPath<SkinWardrobePresentation>(Presentation);
+            var oldWindow = AssetDatabase.LoadAssetAtPath<GameObject>(Prefabs + "SkinWardrobeWindow.prefab");
+            var oldCard = AssetDatabase.LoadAssetAtPath<SkinWardrobeCard>(Prefabs + "SkinCard.prefab");
+            var selectionBorder = Skin("WardrobeSelectionBorder");
+            bool revise = oldWindow && (!oldCard || !oldCard.nameBacking || oldCard.selection.sprite != selectionBorder);
+            if (settings && oldWindow && !revise) return;
+
+            var card = Save("SkinCard", Card, revise);
+            var total = Save("SkinTotalBonusTile", () => Tile(true), revise);
+            var detail = Save("SkinDetailBonusRow", () => Tile(false), revise);
             var entry = Save("SkinHudEntry", () => Entry(art));
-            var window = Save("SkinWardrobeWindow", () => Window(art, card, total, detail));
-            if (AssetDatabase.LoadAssetAtPath<SkinWardrobePresentation>(Presentation) != null) return;
-            var settings = ScriptableObject.CreateInstance<SkinWardrobePresentation>();
+            var window = Save("SkinWardrobeWindow", () => Window(art, card, total, detail), revise);
+            if (!settings)
+            {
+                settings = ScriptableObject.CreateInstance<SkinWardrobePresentation>();
+                AssetDatabase.CreateAsset(settings, Presentation);
+            }
             settings.window = window;
             settings.entry = entry;
             settings.art = art;
-            AssetDatabase.CreateAsset(settings, Presentation);
+            EditorUtility.SetDirty(settings);
             AssetDatabase.SaveAssets();
         }
 
-        static T Save<T>(string name, Func<T> create) where T : Component
+        static T Save<T>(string name, Func<T> create, bool revise = false) where T : Component
         {
             var path = Prefabs + name + ".prefab";
             var existing = AssetDatabase.LoadAssetAtPath<GameObject>(path);
-            if (existing != null) return existing.GetComponent<T>();
+            if (existing != null && !revise) return existing.GetComponent<T>();
             var root = create().gameObject;
             root.name = name;
             try { return PrefabUtility.SaveAsPrefabAsset(root, path).GetComponent<T>(); }
@@ -61,34 +71,34 @@ namespace IBM.Editor.UI
             shade.color = new Color(0,0,0,.71f);
             shade.raycastTarget = true;
             shade.gameObject.AddComponent<CanvasDimmer>();
-            var frame = Panel("Outer frame",root,.015f,.164f,.985f,.903f,Sprite(Settings + "settings_window_panel.png"),.9f).rectTransform;
-            Panel("Blue header",frame,.014f,.006f,.986f,.089f,Sprite(Settings+"settings_header_blue.png"),1);
-            Picture("Wardrobe icon",frame,.078f,-.018f,.222f,.078f,art.Sprite("skin.wardrobe"));
-            view.heading = Text("Title",frame,.226f,.014f,.521f,.066f,65,Color.white,true);
+            var frame = Panel("Outer frame",root,.015f,.164f,.985f,.903f,Skin("WardrobeFrame"),.64f).rectTransform;
+            Panel("Blue header",frame,.014f,.006f,.986f,.090f,Skin("WardrobeHeader"),.54f);
+            Picture("Wardrobe icon",frame,.077f,-.027f,.241f,.075f,art.Sprite("skin.wardrobe"));
+            view.heading = Text("Title",frame,.246f,.012f,.550f,.066f,88,Color.white,true);
             view.heading.alignment = TextAlignmentOptions.MidlineLeft;
-            var count = Panel("Owned counter",frame,.59f,.021f,.872f,.060f,Sprite(Event+"C01.png"),1.5f).rectTransform;
-            view.ownedCount = Text("Owned",count,.06f,.12f,.94f,.90f,38,Color.white);
+            var count = Panel("Owned counter",frame,.590f,.020f,.870f,.060f,Skin("WardrobeCounter"),1).rectTransform;
+            view.ownedCount = Text("Owned",count,.048f,.085f,.952f,.93f,43,Color.white);
             var closeSlot = Rect("Close slot",frame,.888f,.014f,.979f,.067f);
             var close = Picture("Close",closeSlot,0,0,1,1,Sprite(Settings+"settings_close_red_base.png"));
             view.closeButton = Button(close);
             Picture("Cross",close.rectTransform,.20f,.19f,.80f,.81f,Sprite(Settings+"settings_close_cross.png"));
 
-            var totalArea = Panel("Total bonuses",frame,.021f,.082f,.979f,.207f,Sprite(Artwork+"World/panel_cream.png"),.95f).rectTransform;
+            var totalArea = Panel("Total bonuses",frame,.018f,.077f,.982f,.209f,Skin("WardrobeParchment"),.7f).rectTransform;
             var sparkle = Sprite(Event+"Sparkle.png");
-            Picture("Left star",totalArea,.226f,.095f,.283f,.31f,sparkle);
-            Picture("Right star",totalArea,.717f,.095f,.774f,.31f,sparkle);
-            view.totalsTitle = Text("Total heading",totalArea,.286f,.07f,.714f,.30f,42,Ink);
-            view.totalsHint = Text("Active regardless of appearance",totalArea,.07f,.31f,.93f,.50f,29,new Color(.28f,.23f,.19f));
+            Picture("Left star",totalArea,.224f,.105f,.285f,.34f,sparkle);
+            Picture("Right star",totalArea,.715f,.105f,.776f,.34f,sparkle);
+            view.totalsTitle = Text("Total heading",totalArea,.278f,.070f,.722f,.33f,53,Ink);
+            view.totalsHint = Text("Active regardless of appearance",totalArea,.07f,.332f,.93f,.494f,34,new Color(.33f,.27f,.22f));
             view.totalsHint.fontStyle = FontStyles.Italic;
-            view.totalsScroll = Scroll("Total bonus list",totalArea,.027f,.55f,.973f,.91f,true);
+            view.totalsScroll = Scroll("Total bonus list",totalArea,.027f,.514f,.973f,.875f,true);
             var totalsLayout = view.totalsScroll.content.gameObject.AddComponent<HorizontalLayoutGroup>();
             totalsLayout.spacing = 8; totalsLayout.childControlHeight = totalsLayout.childControlWidth = true;
             totalsLayout.childForceExpandWidth = false;
             Fit(view.totalsScroll.content, true);
             view.emptyTotals = Text("No total bonuses",totalArea,.05f,.55f,.95f,.92f,31,Ink);
 
-            var overview = Rect("Selected skin",frame,.021f,.206f,.979f,.525f);
-            var crop = Rect("Hall crop",overview,0,0,.565f,1);
+            var overview = Rect("Selected skin",frame,.018f,.207f,.982f,.526f);
+            var crop = Rect("Hall crop",overview,0,0,.568f,1);
             crop.gameObject.AddComponent<RectMask2D>();
             var hall = Graphic("Stone hall",crop,0,0,1,1,Skin("SKUI01"));
             hall.gameObject.SetActive(false);
@@ -97,25 +107,22 @@ namespace IBM.Editor.UI
             aspect.aspectRatio = 1;
             hall.gameObject.SetActive(true);
             view.hall = hall.rectTransform;
-            view.artwork = Picture("Hero artwork",view.hall,.50f,.804f,.50f,.804f,null);
+            view.artwork = Picture("Hero artwork",view.hall,.50f,.867f,.50f,.867f,null);
             view.artwork.rectTransform.pivot=new Vector2(.5f,0);
             view.artwork.rectTransform.anchoredPosition=Vector2.zero;
-            var info = Panel("Skin information",overview,.547f,.013f,.996f,.99f,Skin("SKUI02"),1).rectTransform;
-            Picture("Name ribbon",info,.038f,.031f,.962f,.194f,Skin("SKUI03"));
-            view.skinName = Text("Skin name",info,.088f,.045f,.912f,.179f,41,Color.white,true);
-            view.description = Text("Description",info,.055f,.186f,.945f,.302f,26,Ink,wrap:true);
-            var detailHeading = Panel("Bonus subsection",info,.075f,.311f,.925f,.402f,Skin("SKUI07B"),1).rectTransform;
-            view.bonusTitle = Text("Bonus caption",detailHeading,.036f,.07f,.964f,.92f,27,Color.white);
-            view.detailsScroll = Scroll("Individual bonuses",info,.072f,.415f,.928f,.698f,false);
+            var info = Panel("Skin information",overview,.556f,.022f,.996f,.981f,Skin("WardrobeParchment"),.66f).rectTransform;
+            Graphic("Name ribbon",info,.043f,.044f,.957f,.198f,Skin("SKUI03"));
+            view.skinName = Text("Skin name",info,.089f,.053f,.911f,.170f,50,Color.white,true);
+            view.detailsScroll = Scroll("Individual bonuses",info,.062f,.205f,.938f,.679f,false);
             var detailLayout = view.detailsScroll.content.gameObject.AddComponent<VerticalLayoutGroup>();
-            detailLayout.spacing=5; detailLayout.childControlHeight=detailLayout.childControlWidth=true;
+            detailLayout.spacing=8; detailLayout.childControlHeight=detailLayout.childControlWidth=true;
             detailLayout.childForceExpandHeight=false;
             Fit(view.detailsScroll.content,false);
-            view.emptyBonuses = Text("No skin bonuses",info,.07f,.432f,.93f,.673f,28,Ink,wrap:true);
-            var unlock = Panel("Locked subsection",info,.075f,.735f,.925f,.824f,Skin("SKUI07B"),1).rectTransform;
-            view.unlockTitle= Text("Requirement heading",unlock,.036f,.08f,.964f,.92f,26,Color.white);
-            view.requirement = Text("Requirement",info,.070f,.830f,.930f,.974f,31,Ink,wrap:true);
-            var action = Panel("Equip",info,.080f,.742f,.920f,.945f,Sprite(Event+"E01.png"),1.27f);
+            view.emptyBonuses = Text("No skin bonuses",info,.071f,.235f,.929f,.617f,33,Ink,wrap:true);
+            var unlock = Panel("Locked subsection",info,.063f,.716f,.937f,.809f,Skin("SKUI07B"),1).rectTransform;
+            view.unlockTitle= Text("Requirement heading",unlock,.036f,.08f,.964f,.92f,34,Color.white);
+            view.requirement = Text("Requirement",info,.068f,.818f,.932f,.954f,38,Ink,wrap:true);
+            var action = Panel("Equip",info,.068f,.723f,.932f,.951f,Sprite(Event+"E01.png"),.95f);
             view.equipButton=Button(action);
             view.equipButton.transition=Selectable.Transition.SpriteSwap;
             view.equipButton.spriteState = new SpriteState
@@ -123,15 +130,15 @@ namespace IBM.Editor.UI
                 highlightedSprite = Sprite(Event+"E01.png"), selectedSprite = Sprite(Event+"E01.png"),
                 pressedSprite = Sprite(Event+"E02.png"), disabledSprite = Sprite(Event+"E03.png")
             };
-            view.equipLabel=Text("Equip caption",action.rectTransform,.055f,.12f,.945f,.86f,46,Color.white,true);
+            view.equipLabel=Text("Equip caption",action.rectTransform,.055f,.10f,.945f,.87f,57,Color.white,true);
             view.feedback=Text("Persist result",info,.045f,.950f,.955f,1,22,new Color(.57f,.13f,.07f),wrap:true);
             view.feedback.gameObject.SetActive(false);
 
-            var section = Panel("Collection",frame,.021f,.522f,.979f,.987f,Sprite(Artwork+"World/panel_cream.png"),1).rectTransform;
-            var bar = Panel("Collection blue header",section,.016f,.013f,.984f,.111f,Sprite(Settings+"settings_header_blue.png"),1).rectTransform;
-            view.collectionTitle = Text("Collection heading",bar,.030f,.050f,.956f,.92f,40,Color.white,true);
+            var section = Panel("Collection",frame,.019f,.522f,.981f,.985f,Skin("WardrobeParchment"),.72f).rectTransform;
+            var bar = Panel("Collection blue header",section,.016f,.014f,.984f,.105f,Skin("WardrobeSection"),.82f).rectTransform;
+            view.collectionTitle = Text("Collection heading",bar,.030f,.04f,.956f,.92f,54,Color.white,true);
             view.collectionTitle.alignment=TextAlignmentOptions.MidlineLeft;
-            view.collection=Scroll("Skin collection scroll",section,.023f,.135f,.977f,.983f,false);
+            view.collection=Scroll("Skin collection scroll",section,.019f,.112f,.981f,.981f,false);
             view.grid=view.collection.content.gameObject.AddComponent<GridLayoutGroup>();
             view.grid.constraint=GridLayoutGroup.Constraint.FixedColumnCount;
             view.grid.constraintCount=3;
@@ -146,37 +153,41 @@ namespace IBM.Editor.UI
         {
             var root=Rect("Card",null,0,0,1,1);
             var card=root.gameObject.AddComponent<SkinWardrobeCard>();
-            card.plate=Graphic("Card plate",root,0,0,1,1,Skin("SKUI04A"));
+            card.glow=Graphic("Gold selection halo",root,-.055f,-.05f,1.055f,1.05f,Skin("WardrobeSelectionGlow"));
+            card.plate=Panel("Card plate",root,0,0,1,1,Skin("WardrobeCardOwned"),1);
             card.button=Button(card.plate);
             card.button.transition=Selectable.Transition.None;
-            var crop=Rect("Portrait mask",root,.044f,.040f,.956f,.690f);
+            var crop=Rect("Portrait mask",root,.032f,.030f,.968f,.695f);
             crop.gameObject.AddComponent<RectMask2D>();
-            card.portrait=Picture("Character",crop,-.018f,-.013f,1.018f,1.28f,null);
-            card.selection=Graphic("Selection frame",root,0,0,1,1,Skin("SKUI05"));
-            card.skinName=Text("Name",root,.055f,.682f,.945f,.793f,32,new Color(.17f,.09f,.05f),wrap:true);
-            card.skinName.fontSizeMin=18;
-            card.status=Panel("Status",root,.135f,.812f,.865f,.946f,Skin("SKUI06A"),1);
-            card.statusIcon=Picture("Status icon",card.status.rectTransform,.085f,.17f,.29f,.84f,null);
-            card.statusLabel=Text("Status text",card.status.rectTransform,.30f,.06f,.94f,.92f,29,Color.white);
-            card.equippedMark=Picture("Equipped check",root,.735f,.035f,.898f,.207f,Sprite(Event+"B04.png"));
-            card.newMark=Picture("New dot",root,.902f,.039f,.985f,.14f,
+            card.portrait=Picture("Character",crop,.014f,.001f,.986f,1.13f,null);
+            card.nameBacking=Panel("Name and status backing",root,.016f,.665f,.984f,.987f,Skin("WardrobeCardCaption"),1.5f);
+            card.selection=Graphic("Selection frame",root,-.011f,-.011f,1.011f,1.011f,Skin("WardrobeSelectionBorder"));
+            card.skinName=Text("Name",root,.048f,.663f,.952f,.813f,39,new Color(.17f,.09f,.05f),wrap:true);
+            card.skinName.fontSizeMin=19;
+            card.normalName=card.skinName.fontSharedMaterial;
+            card.lockedName=AssetDatabase.LoadAssetAtPath<Material>(Fonts+"NunitoSans-800-Outline.mat");
+            card.status=Panel("Status",root,.115f,.811f,.885f,.946f,Skin("SKUI06A"),1);
+            card.statusIcon=Picture("Status icon",card.status.rectTransform,.087f,.045f,.299f,.955f,null);
+            card.statusLabel=Text("Status text",card.status.rectTransform,.299f,.052f,.938f,.93f,35,Color.white);
+            card.equippedMark=Picture("Equipped check",root,.778f,.008f,.954f,.185f,Sprite(Event+"B04.png"));
+            card.newMark=Picture("New dot",root,.866f,.008f,.986f,.135f,
                 Sprite(Artwork+"HeroScreen/Owner/Red_Notification.png"));
-            card.normalPlate=Skin("SKUI04A");card.lockedPlate=Skin("SKUI04B");
+            card.normalPlate=Skin("WardrobeCardOwned");card.lockedPlate=Skin("WardrobeCardLocked");
             card.ownedStatus=Skin("SKUI06A");card.equippedStatus=Skin("SKUI06B");card.lockedStatus=Skin("SKUI06C");
-            card.check=Sprite(Event+"B05.png");card.padlock=Sprite(Shop+"icon_lock.png");
+            card.check=Sprite(Event+"B05.png");card.padlock=Sprite(Artwork+"ResetScreen/Owner/reset_lock_icon.png");
             return card;
         }
 
         static SkinBonusTile Tile(bool compact)
         {
-            var plate=Panel("Bonus",null,0,0,1,1,Skin("SKUI07A"),2);
+            var plate=Panel("Bonus",null,0,0,1,1,Skin("WardrobeStat"),1);
             var tile=plate.gameObject.AddComponent<SkinBonusTile>();
             var layout=plate.gameObject.AddComponent<LayoutElement>();
             layout.preferredHeight=compact ? 66 : 54;
-            tile.icon=Picture("Stat icon",plate.rectTransform,.046f,.10f,.233f,.90f,null);
-            tile.title=Text("Stat title",plate.rectTransform,.247f,.09f,.667f,.91f,compact?31:30,Ink);
+            tile.icon=Picture("Stat icon",plate.rectTransform,.046f,.08f,.247f,.92f,null);
+            tile.title=Text("Stat title",plate.rectTransform,.294f,.08f,.650f,.92f,compact?39:44,Ink);
             tile.title.alignment=TextAlignmentOptions.MidlineLeft;
-            tile.value=Text("Percentage",plate.rectTransform,.670f,.08f,.948f,.91f,compact?34:32,Green);
+            tile.value=Text("Percentage",plate.rectTransform,.688f,.07f,.935f,.93f,compact?45:51,Green);
             tile.value.alignment=TextAlignmentOptions.MidlineRight;
             return tile;
         }
@@ -249,9 +260,8 @@ namespace IBM.Editor.UI
             bool outline=false,bool wrap=false)
         {
             var text=Rect(name,parent,x0,y0,x1,y1).gameObject.AddComponent<TextMeshProUGUI>();
-            const string fonts=Artwork+"HeroScreen/Fonts/";
-            text.font=AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(fonts+"NunitoSans-800.asset");
-            if(outline)text.fontSharedMaterial=AssetDatabase.LoadAssetAtPath<Material>(fonts+"NunitoSans-800-Outline.mat");
+            text.font=AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(Fonts+"NunitoSans-800.asset");
+            if(outline)text.fontSharedMaterial=AssetDatabase.LoadAssetAtPath<Material>(Fonts+"NunitoSans-800-Outline.mat");
             text.fontSize=text.fontSizeMax=size;text.fontSizeMin=size*.58f;text.enableAutoSizing=true;
             text.alignment=TextAlignmentOptions.Center;text.color=color;
             text.textWrappingMode=wrap?TextWrappingModes.Normal:TextWrappingModes.NoWrap;

@@ -67,9 +67,9 @@ namespace IBM.Presentation.UI
         {
             null => 0,
             "skin.battle_veteran" => 1,
-            "skin.royal_champion" => 2,
-            "skin.astral_champion" => 3,
-            "skin.snowman" => 4,
+            "skin.snowman" => 2,
+            "skin.royal_champion" => 3,
+            "skin.astral_champion" => 4,
             "skin.christmas_defender" => 5,
             _ => 6
         };

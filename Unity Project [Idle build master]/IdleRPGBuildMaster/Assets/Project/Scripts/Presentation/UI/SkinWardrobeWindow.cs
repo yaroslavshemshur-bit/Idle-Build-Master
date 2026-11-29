@@ -14,8 +14,8 @@ namespace IBM.Presentation.UI
     public sealed class SkinWardrobeWindow : MonoBehaviour, ICancelHandler
     {
         public Button closeButton, equipButton;
-        public TMP_Text heading, ownedCount, totalsTitle, totalsHint, emptyTotals, skinName, description,
-            bonusTitle, emptyBonuses, unlockTitle, requirement, equipLabel, collectionTitle, feedback;
+        public TMP_Text heading, ownedCount, totalsTitle, totalsHint, emptyTotals, skinName,
+            emptyBonuses, unlockTitle, requirement, equipLabel, collectionTitle, feedback;
         public Image artwork;
         public RectTransform hall;
         public ScrollRect collection, totalsScroll, detailsScroll;
@@ -145,9 +145,6 @@ namespace IBM.Presentation.UI
             artwork.sprite = Sprite(chosen.Id);
             FitHero();
             skinName.text = Name(chosen.Id);
-            description.text = GameLocalization.Text("wardrobe.description." + (chosen.Id.Value ?? "default"), "");
-            description.gameObject.SetActive(description.text.Length > 0);
-            bonusTitle.text = T(chosen.Owned ? "bonus" : "lockedBonus");
             emptyBonuses.text = T("noBonus");
             emptyBonuses.gameObject.SetActive(chosen.Bonuses.Count == 0);
             BindBonuses(chosen.Bonuses, detailsScroll.content, detailPrefab, details);
@@ -217,14 +214,14 @@ namespace IBM.Presentation.UI
             detailsHeight = detailsScroll.viewport.rect.height;
             if (gridWidth > 0)
             {
-                float gutter = gridWidth * .019f;
+                float gutter = gridWidth * .018f;
                 float width = (gridWidth - 2 * gutter) / 3;
                 grid.cellSize = new Vector2(width, width * 560 / 512);
-                grid.spacing = new Vector2(gutter, gutter * .8f);
+                grid.spacing = new Vector2(gutter, gutter * 1.10f);
             }
             foreach (var tile in totals)
                 tile.GetComponent<LayoutElement>().preferredWidth = Mathf.Max(1, (bonusWidth - 16) / 3);
-            float rowHeight = Mathf.Clamp((detailsHeight - 10) / 3, 34, 56);
+            float rowHeight = Mathf.Clamp((detailsHeight - 16) / 3, 38, 90);
             foreach (var tile in details) tile.GetComponent<LayoutElement>().preferredHeight = rowHeight;
         }
 
@@ -232,9 +229,14 @@ namespace IBM.Presentation.UI
         {
             if (artwork.sprite == null || hall.rect.width <= 0) return;
             var size = artwork.sprite.rect.size;
-            float visibleTop = (hall.rect.height + ((RectTransform)hall.parent).rect.height) * .5f;
-            float height = Mathf.Min(hall.rect.height * .78f, visibleTop - hall.rect.height * .223f);
-            float scale = Mathf.Min(hall.rect.width * .94f / size.x, height / size.y);
+            float cropHeight = ((RectTransform)hall.parent).rect.height;
+            float visibleTop = (hall.rect.height + cropHeight) * .5f;
+            float visibleBottom = (hall.rect.height - cropHeight) * .5f;
+            float foot = Mathf.Max(hall.rect.height * .113f, visibleBottom + hall.rect.height * .06f);
+            var rect = artwork.rectTransform;
+            rect.anchorMin = rect.anchorMax = new Vector2(.50f, foot / hall.rect.height);
+            float height = Mathf.Min(hall.rect.height * .828f, visibleTop - foot - hall.rect.height * .022f);
+            float scale = Mathf.Min(hall.rect.width * .92f / size.x, Mathf.Max(1, height) / size.y);
             var target = size * scale;
             if ((artwork.rectTransform.sizeDelta - target).sqrMagnitude > .01f)
                 artwork.rectTransform.sizeDelta = target;
