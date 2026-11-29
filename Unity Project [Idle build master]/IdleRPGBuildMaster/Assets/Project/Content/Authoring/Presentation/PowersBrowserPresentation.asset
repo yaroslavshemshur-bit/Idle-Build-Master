@@ -404,3 +404,11 @@ MonoBehaviour:
     icon: {fileID: 21300000, guid: fbead939c5ac42c48bfcae812f103619, type: 3}
     style: 1
     displayedLevel: 1
+  - powerId: event.winter.power.ice-shield
+    icon: {fileID: 21300000, guid: 074d2b0fc95380062e18a411cfebfaa3, type: 3}
+    style: 1
+    displayedLevel: 1
+  - powerId: event.winter.power.scorching-barrier
+    icon: {fileID: 21300000, guid: 8a652da65854eba14d6cb9fe8cde918b, type: 3}
+    style: 1
+    displayedLevel: 1
