@@ -25,16 +25,13 @@ namespace IBM.Infrastructure
         private readonly ContentCatalog _additiveContentBase;
         private readonly string _additiveContentTarget;
         private readonly SkinBonusCatalog _skinBonuses;
-        private readonly RunRulesetDefinition _winterRewardRules;
 
         public UnityJsonSaveCodec(ISaveCompatibilityHandler compatibility = null, string expectedResetTuningHash = null,
-            ContentCatalog additiveContentBase = null, string additiveContentTarget = null, SkinBonusCatalog skinBonuses = null,
-            RunRulesetDefinition winterRewardRules = null)
+            ContentCatalog additiveContentBase = null, string additiveContentTarget = null, SkinBonusCatalog skinBonuses = null)
         {
             _compatibility = compatibility; _expectedResetTuningHash = expectedResetTuningHash;
             _additiveContentBase = additiveContentBase; _additiveContentTarget = additiveContentTarget;
             _skinBonuses = skinBonuses;
-            _winterRewardRules = winterRewardRules;
         }
 
         public byte[] Encode(GameState snapshot, ContentCatalog catalog)
@@ -136,11 +133,9 @@ namespace IBM.Infrastructure
                 && dto.mechanicalHash == "dc43257f119a72fff7a91da937c9d842248132e3ce787f6c949df95668ca337a"
                 && comparison.MechanicalHash == "ae045582171e29d8dbe6adf55749bf1b772f2b590490871e78c7a1596250e6db";
             bool addedWinter = additive && sameVersions && dto.mechanicalHash == comparison.MechanicalHash;
-            bool addedWinterRewards = additive && sameVersions &&
-                _winterRewardRules?.MechanicalHash == "fd44db5181172d2b67eec4f7ac75e473b8532507d293470684cb5c8d61093442" &&
+            bool addedWinterRewards = additive && sameVersions && string.IsNullOrEmpty(dto.seasonId) &&
                 catalog.MechanicalHash == "fcee3e822d4fecd0b16516bbb7123fb1ec6110e14c169fd430576506a9721705" &&
                 dto.mechanicalHash == "c70a507ad559b63838928e25502aea3c2cc061db44d81045a16950943ac28c57";
-            if (addedWinterRewards) UpdateWinterRevision(dto);
             if (deftHandUpdate && dto.actors != null)
                 foreach (var actor in dto.actors)
                     if (actor?.sealedPassive == "N68.minimum")
@@ -157,22 +152,6 @@ namespace IBM.Infrastructure
                 dto = _compatibility.Transform(dto, expectedVersions, catalog.MechanicalHash);
             }
             var state=dto.ToState(catalog, expectedVersions, _skinBonuses?.PriorUnbonused(dto.skinCatalogHash) ?? _skinBonuses);state.RequiresVerifiedMigration=needsTransform||expRebalance;return state;
-        }
-
-        private void UpdateWinterRevision(GameSnapshotDto dto)
-        {
-            var winter = _winterRewardRules;
-            if (dto.seasonId == winter.SeasonId && dto.runRulesetRevision == "2")
-            {
-                if (dto.runRulesetId != winter.Id ||
-                    dto.runRulesetHash != "549ea082ada2799dfe816aa659b25885280202a2d2c21ac487ff6cd9a13a0fbb")
-                    throw new IncompatibleSaveException("Unrecognized previous winter run ruleset.");
-                dto.runRulesetRevision = winter.Revision;
-                dto.runRulesetHash = winter.MechanicalHash;
-            }
-            foreach (var entry in dto.seasons ?? Array.Empty<SeasonProgressDto>())
-                if (entry != null && entry.seasonId == winter.SeasonId && entry.rulesetRevision == "2")
-                    entry.rulesetRevision = winter.Revision;
         }
 
         private static string Sha256(byte[] bytes)

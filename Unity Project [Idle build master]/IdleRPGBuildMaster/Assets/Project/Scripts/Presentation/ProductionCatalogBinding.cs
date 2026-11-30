@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using IBM.Application;
 using IBM.Authoring;
 using IBM.Domain;
@@ -45,8 +44,7 @@ namespace IBM.Presentation
             SeasonRewards=compiledSeasons.Rewards;
             Codec = new UnityJsonSaveCodec(expectedResetTuningHash: ResetTuning.Hash,
                 additiveContentBase: winterRoute == null ? null : campaign,
-                additiveContentTarget: winterRoute == null ? null : Content.MechanicalHash, skinBonuses: Skins,
-                winterRewardRules: compiledSeasons.Rulesets.FirstOrDefault(rule => rule.SeasonId == "event.winter.2026" && rule.Revision == "3"));
+                additiveContentTarget: winterRoute == null ? null : Content.MechanicalHash, skinBonuses: Skins);
             Achievements = new StatAchievementUnlockPolicy(Content,Balance,true);
         }
 

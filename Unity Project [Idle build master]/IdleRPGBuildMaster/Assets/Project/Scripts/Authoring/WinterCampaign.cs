@@ -12,7 +12,7 @@ namespace IBM.Authoring
     {
         public const string EventId = "event.winter";
         public const int LocationCount = 8;
-        public const int BattlesPerLocation = 10;
+        public const int BossMilestoneInterval = 10;
         public const string LocationPrefix = EventId + ".location-";
         public const string ActorPrefix = EventId + ".actor.";
 

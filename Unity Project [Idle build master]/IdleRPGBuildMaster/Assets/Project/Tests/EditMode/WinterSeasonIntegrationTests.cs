@@ -16,6 +16,7 @@ namespace IBM.Tests.EditMode
     public sealed class WinterSeasonIntegrationTests
     {
         const string StoreHash = "dc43257f119a72fff7a91da937c9d842248132e3ce787f6c949df95668ca337a";
+        const string BeforeWinterRewardsHash = "c70a507ad559b63838928e25502aea3c2cc061db44d81045a16950943ac28c57";
         const string SeasonId = "event.winter.2026";
         static readonly DateTime Opens = new DateTime(2026, 11, 30, 0, 0, 0, DateTimeKind.Utc);
         static readonly DateTime Closes = new DateTime(2027, 1, 11, 0, 0, 0, DateTimeKind.Utc);
@@ -73,8 +74,8 @@ namespace IBM.Tests.EditMode
             foreach (var location in locations)
             {
                 var route = location.Stages.TakeWhile(stage => !stage.Boss).ToArray();
-                Assert.That(route.Length, Is.EqualTo(9));
-                Assert.That(route.All(stage => stage.Required == 1), Is.True);
+                Assert.That(route.Length, Is.EqualTo(10));
+                Assert.That(route.All(stage => stage.Required == 10), Is.True);
                 var boss = location.Stages.Single(stage => stage.Boss);
                 Assert.That(boss.Required, Is.EqualTo(1));
                 Assert.That(boss.RequiredStageId, Is.EqualTo(route.Last().Id));
@@ -86,6 +87,41 @@ namespace IBM.Tests.EditMode
             view = session.ReadSeasonContent().Single();
             Assert.That(view.CurrentRun, Is.True);
             Assert.That(view.Entry.Available, Is.False);
+        }
+
+        [TestCase(0)]
+        [TestCase(7)]
+        [TestCase(9)]
+        public void WinterStagesUseTheSameCompressionAndEncounterSlotsAsCampaign(int compression)
+        {
+            clock = Opens;
+            var session = Ready(compression);
+            var command = Reset(session, "compression", 123);
+            Assert.That(session.ExecutePersisted(command, _ => { }, winter.Balance).Status, Is.EqualTo(CommandStatus.Applied));
+            var state = session.CaptureAtSafePoint();
+            var winterStage = Content.Stages[state.Run.SelectedStageId];
+            var standardStage = Content.Stages[Content.StartingStageId];
+            int required = StageTraversal.Required(state.Run, standardStage, state.Account);
+            Assert.That(required, Is.EqualTo(10 - compression));
+            Assert.That(state.Run.StageEncounterRequirements[winterStage.Id], Is.EqualTo(required));
+
+            var rewards = new CatalogEncounterRewardPolicy(Content, new ProceduralGearGenerator(Content, winter.Balance));
+            for (int cleared = 0; cleared < required; cleared++)
+            {
+                var prepared = Prepare(session);
+                int expectedSlot = StageTraversal.SourceIndex(standardStage, required, cleared);
+                Assert.That(prepared.Combat.EncounterId, Is.EqualTo(winterStage.EncounterIds[expectedSlot]));
+                session.BeginEncounter(prepared.Combat, generationRandom: prepared.GenerationRandom);
+                var won = campaign.Cleared(session.CaptureAtSafePoint());
+                session = winter.CreateSession(won, confirmedUtc: () => clock);
+                var clear = session.ResolveEncounterClear(rewards);
+                Assert.That(clear.StageCompleted, Is.EqualTo(cleared + 1 == required));
+            }
+
+            var saved = RoundTrip(session.CaptureAtSafePoint());
+            var next = Content.Stages[saved.Run.SelectedStageId];
+            Assert.That(next.Id, Is.EqualTo(Content.Locations[winterStage.LocationId].StageIds[1]));
+            Assert.That(StageTraversal.Required(saved.Run, next, saved.Account), Is.EqualTo(required));
         }
 
         [Test]
@@ -148,7 +184,8 @@ namespace IBM.Tests.EditMode
             {
                 var location = Content.Locations[new ContentId(WinterCampaign.LocationId(n))];
                 var boss = location.StageIds.Single(id => Content.Stages[id].IsBossStage);
-                var beforeBoss = StartedAt(location.StageIds[8], 1492);
+                var lastStage = location.StageIds.Last(id => !Content.Stages[id].IsBossStage && !id.Value.EndsWith(".farm"));
+                var beforeBoss = StartedAt(lastStage, 1492, state => state.Run.StageRequiredClears[lastStage] = 9);
                 var preceding = Prepare(beforeBoss);
                 beforeBoss.BeginEncounter(preceding.Combat, generationRandom: preceding.GenerationRandom);
                 var preBossState = campaign.Cleared(beforeBoss.CaptureAtSafePoint());
@@ -191,7 +228,7 @@ namespace IBM.Tests.EditMode
             Assert.That(campaign.Binding.CreateSession(state).ReadWorldScreen().Locations.Count,
                 Is.EqualTo(Content.CampaignLocations.Count));
             TestContext.WriteLine($"campaign={campaign.Catalog.MechanicalHash} winter={Content.MechanicalHash} skins={winter.Skins.MechanicalHash}");
-            foreach (string hash in new[] { campaign.Catalog.MechanicalHash, StoreHash }.Distinct())
+            foreach (string hash in new[] { campaign.Catalog.MechanicalHash, StoreHash, BeforeWinterRewardsHash }.Distinct())
             {
                 var old = Envelope(state, hash);
                 var migrated = winter.Codec.Decode(old, Content, winter.Versions);
@@ -351,27 +388,16 @@ namespace IBM.Tests.EditMode
         }
 
         [Test]
-        public void PriorWinterRevisionRetainsProgressAndReceipts()
+        public void PriorWinterRunRevisionIsNotActivatedWithTheNewRoute()
         {
-            const string oldWinterHash = "c70a507ad559b63838928e25502aea3c2cc061db44d81045a16950943ac28c57";
-            const string oldRulesHash = "549ea082ada2799dfe816aa659b25885280202a2d2c21ac487ff6cd9a13a0fbb";
+            const string oldRulesHash = "fd44db5181172d2b67eec4f7ac75e473b8532507d293470684cb5c8d61093442";
             var session = StartedAt(new ContentId(WinterCampaign.LocationId(4) + ".boss"), 1492);
             var source = session.CaptureAtSafePoint();
-            CE12Fixture.Set(source.Run, "RulesetRevision", "2");
+            CE12Fixture.Set(source.Run, "RulesetRevision", "3");
             CE12Fixture.Set(source.Run, "RulesetHash", oldRulesHash);
-            var ledger = new SeasonProgressState(SeasonId, "2");
-            ledger.RecordOnlineDepth(40);
-            ledger.RecordReward("stage-04", "snowman", SeasonRewardOutcome.SkinGranted);
-            source.Account.Seasons[SeasonId] = ledger;
-            source.Account.Skins.GrantGameplay(new ContentId("skin.snowman"));
-            CE12Fixture.Set(source.Account, "SkinCatalogHash", "3b636ad9836bb438cf56205a306b12cf72ddfe70ff75d49783a6aba8a53c37d1");
-            var restored = winter.Codec.Decode(Envelope(source, oldWinterHash), Content, winter.Versions);
-            session = winter.CreateSession(restored, confirmedUtc: () => clock);
-            Assert.That(session.ReadSeasonContent().Single().HighestOnlineDepth, Is.EqualTo(40));
-            Assert.That(session.ReadSeasonContent().Single().ProcessedRewards.Values.Single(), Is.EqualTo(SeasonRewardOutcome.SkinGranted));
-            Assert.That(restored.Run.RulesetRevision, Is.EqualTo("3"));
-            Assert.That(session.MigrateLegacySkinsPersisted(_ => { }), Is.True);
-            Assert.That(RoundTrip(session.CaptureAtSafePoint()).Account.Seasons[SeasonId].ProcessedRewards.Count, Is.EqualTo(1));
+            source.Account.Seasons[SeasonId] = new SeasonProgressState(SeasonId, "3");
+            var restored = RoundTrip(source);
+            Assert.Throws<IncompatibleSaveException>(() => winter.CreateSession(restored, confirmedUtc: () => clock));
         }
 
         [Test]
@@ -401,11 +427,12 @@ namespace IBM.Tests.EditMode
             Assert.That(markers.Where(x => x.Threshold is 20 or 60).All(x => x.Rewards.Count == 0), Is.True);
         }
 
-        GameSession Ready()
+        GameSession Ready(int compression = 0)
         {
             var state = campaign.State();
             CE12Fixture.Set(state.Account, "ResetUnlocked", true);
             CE12Fixture.Set(state.Account, "CompletedRunCount", 1L);
+            if (compression > 0) state.Account.ResetUpgrades[new ContentId("compression")] = compression;
             return winter.CreateSession(state, confirmedUtc: () => clock);
         }
 
@@ -425,7 +452,7 @@ namespace IBM.Tests.EditMode
         {
             var ready = session.ReadResetPreparation(winter.Balance);
             return new ConfirmResetCommand(op, session.ReadView().Revision, ready.RunId, ready.ContextId,
-                Array.Empty<ContentId>(), "winter-" + op, seed, Opens.AddDays(-30), "run." + SeasonId, "3");
+                Array.Empty<ContentId>(), "winter-" + op, seed, Opens.AddDays(-30), "run." + SeasonId, "4");
         }
 
         PreparedCatalogEncounter Prepare(GameSession session) =>
