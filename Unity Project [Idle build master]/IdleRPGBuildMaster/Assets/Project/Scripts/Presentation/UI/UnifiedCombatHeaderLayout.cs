@@ -36,7 +36,7 @@ namespace IBM.Presentation.UI
         void ApplyMainHeader(float width, float height)
         {
             float edge = width * .024f;
-            const float buttonAspect = 325f / 414f;
+            const float widthBudgetAspect = 325f / 414f;
             float room = Mathf.InverseLerp(16f / 9f, 19.5f / 9f, height / width);
             float gap = width * Mathf.Lerp(.004f, .010f, room);
             float eventTop = width * Mathf.Lerp(.006f, .016f, room);
@@ -51,9 +51,9 @@ namespace IBM.Presentation.UI
             float rightSpace = height * .25f - rightTop - 3 * rightGap;
             float sideWidth = Mathf.Clamp(
                 Mathf.Min(width * (wrapRightRail ? .105f : Mathf.Lerp(.114f, .142f, room)),
-                    (leftSpace - eventReserve) / (2 * buttonAspect), rightSpace / (4 * buttonAspect)),
+                    (leftSpace - eventReserve) / (2 * widthBudgetAspect), rightSpace / (4 * widthBudgetAspect)),
                 width * .08f, width * .142f);
-            float sideHeight = sideWidth * buttonAspect;
+            float sideHeight = sideWidth * .87f;
             float step = sideHeight + gap;
             float rightStep = sideHeight + rightGap;
             float right = width - edge - sideWidth;

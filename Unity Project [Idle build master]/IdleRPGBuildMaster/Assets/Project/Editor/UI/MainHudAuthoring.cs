@@ -131,7 +131,7 @@ namespace IBM.Editor.UI
             reward.activityIcon = Sprite(6);
             reward.icon.sprite = reward.activityIcon;
             reward.icon.rectTransform.localScale = Vector3.one;
-            Bounds(reward.icon.rectTransform, .16f, .36f, .84f, .98f);
+            Bounds(reward.icon.rectTransform, .18f, .39f, .82f, .93f);
             Bounds(reward.label.rectTransform, .05f, .07f, .95f, .41f);
             Text(reward.label, 16, 42, Ink);
             reward.label.text = "15:00";
@@ -317,7 +317,7 @@ namespace IBM.Editor.UI
             var icon = button.transform.Find("MainHudIcon")?.GetComponent<Image>() ??
                 AddImage("MainHudIcon", button.transform, null, true);
             icon.sprite = Sprite(id);
-            Bounds(icon.rectTransform, .125f, .086f, .875f, .924f);
+            Bounds(icon.rectTransform, .16f, .15f, .84f, .85f);
         }
 
         static void SetColors(Button button)

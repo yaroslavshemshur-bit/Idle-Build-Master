@@ -40,7 +40,7 @@ namespace IBM.Tests.EditMode
                 foreach (var r in new[] { layout.settings, layout.collections, layout.wardrobe, layout.pets, layout.reward, layout.chest })
                 {
                     Assert.That(r.rect.width, Is.EqualTo(layout.settings.rect.width).Within(.01));
-                    Assert.That(r.rect.height / r.rect.width, Is.EqualTo(325f / 414f).Within(.001));
+                    Assert.That(r.rect.height / r.rect.width, Is.EqualTo(.87f).Within(.001));
                     Assert.That(-r.anchoredPosition.y + r.rect.height, Is.LessThan(shell.rect.height * .27f));
                 }
                 Assert.That(layout.plaque.anchoredPosition.x + layout.plaque.rect.width / 2,
