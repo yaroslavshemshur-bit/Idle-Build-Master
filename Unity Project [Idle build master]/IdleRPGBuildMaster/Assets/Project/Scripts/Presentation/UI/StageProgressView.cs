@@ -22,7 +22,7 @@ namespace IBM.Presentation.UI
             if (panel.sprite != background)
             {
                 panel.sprite = background;
-                panel.type = theme ? Image.Type.Simple : Image.Type.Sliced;
+                panel.type = background && background.border.sqrMagnitude > 0 ? Image.Type.Sliced : Image.Type.Simple;
             }
 
             required = bossStage ? 1 : Mathf.Max(0, required);

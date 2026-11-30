@@ -68,7 +68,7 @@ namespace IBM.Tests.EditMode
                 Assert.That(v.panel.localScale,Is.EqualTo(Vector3.one));
                 Assert.That(v.GetComponentsInChildren<UnityEngine.UI.Button>(true).Count(b=>b.name=="TopCollections"&&b.gameObject.activeSelf),Is.EqualTo(1));
                 Assert.That(v.locationButton.image.color.a, Is.Zero);
-                Assert.That(v.combatHeader.stageProgress.panel.sprite.name, Is.EqualTo("HUD12_Stage_Panel"));
+                Assert.That(v.combatHeader.stageProgress.panel.sprite.name, Is.EqualTo("location_01_plaque"));
                 Assert.That(v.multiplier.fontSizeMin,Is.GreaterThanOrEqualTo(40));
                 Assert.That(layout.auto.Find("PanelSeam").gameObject.activeSelf,Is.False);
                 Assert.That(layout.auto.GetComponent<UnityEngine.UI.Image>().color.a,Is.Zero);

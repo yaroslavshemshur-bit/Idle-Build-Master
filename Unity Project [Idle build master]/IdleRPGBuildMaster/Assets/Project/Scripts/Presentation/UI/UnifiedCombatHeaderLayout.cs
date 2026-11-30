@@ -88,7 +88,7 @@ namespace IBM.Presentation.UI
             float centerScale = wrapRightRail ? .85f : Mathf.Lerp(.90f, 1f, room);
             float centerWidth = .584f * width * centerScale;
             Place(plaque, (width - centerWidth) * .5f, Mathf.Lerp(.022f, .031f, room) * width,
-                centerWidth, .216f * width * centerScale);
+                centerWidth, centerWidth * (435f / 1536f));
         }
 
         void ApplyLegacyHeader(float w, float h, float s)
