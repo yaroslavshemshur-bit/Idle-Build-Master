@@ -26,7 +26,7 @@ namespace IBM.Tests.EditMode
         [TestCase(RefundResetUpgradesCommand.AdPlacement, "2985129591")]
         [TestCase("offline.exp", "6978159584")]
         [TestCase(CombatBoostRules.Placement, "3213194451")]
-        [TestCase("reset.carry", null)]
+        [TestCase("reset.carry", "6978159584")]
         public void AndroidPlacementUsesItsAssignedPublishedUnit(string placement, string unitSuffix)
         {
             var provider = typeof(IBM.Presentation.GameRoot).Assembly.GetType("IBM.Presentation.AdMobAdvertisementProvider", true);
