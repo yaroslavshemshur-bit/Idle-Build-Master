@@ -49,7 +49,9 @@ namespace IBM.Presentation.UI
         {public RectTransform root;public Image icon;public TMP_Text name,chance;[NonSerialized] public Image selectionBox,checkmark;}
         public RectTransform rewardsRoot,unlockRewardRoot,equipmentRoot;
         public TMP_Text selectionHint,equipmentHeading,unlockReward;
-        public Image actionCurrency;
+        public Image actionCurrency, actionEvent;
+        public Toggle eventToggle;
+        public TMP_Text eventLabel;
         public Sprite primaryButtonSprite;
         public EquipmentPreview[] equipmentSlots=Array.Empty<EquipmentPreview>();
         public ResetFlowPhase Phase {get;private set;}
@@ -73,10 +75,19 @@ namespace IBM.Presentation.UI
         readonly HashSet<Button> wired=new HashSet<Button>();
         bool busy,details,openResultAtTop,dirty=true,destinationTouched;string signature,problem;Vector2 lastSize;
         int lastCancelFrame=-1;
+        SeasonEventPresentationCatalog seasonThemes;
+
+        bool eventToggleWired;
+        float nextSeasonRefresh;
         void Awake()=>Wire();
         void Wire()
         {
             Hook(back,Back);Hook(action,Advance);
+            if(eventToggle&&!eventToggleWired)
+            {
+                eventToggle.onValueChanged.AddListener(ToggleEvent);
+                eventToggleWired=true;
+            }
             Hook(help,()=>{if(Phase==ResetFlowPhase.Preparation){InfoId=null;PreparationInspected?.Invoke();}});
         }
         void Hook(Button button,Action callback)
@@ -92,10 +103,22 @@ namespace IBM.Presentation.UI
             gameObject.SetActive(false);
             RefreshFromPort();
         }
-        public bool OpenPreparation()
+        public bool OpenPreparation() => OpenPreparation(null);
+
+        internal bool OpenPreparation(RunOptionView destination, Action beforeOpen = null)
         {
-            if(port==null)return false;RefreshFromPort();if(Data?.CanPrepare!=true)return false;
+            if(port==null||busy)return false;
+            RefreshFromPort();
+            if(Data?.CanPrepare!=true || destination!=null && !RunOptions.Any(x=>x.Available &&
+                x.RulesetId==destination.RulesetId && x.Revision==destination.Revision))return false;
             Phase=ResetFlowPhase.Preparation;EquipmentReturn=false;InfoId=null;problem=null;signature=null;
+            if(destination!=null)
+            {
+                NextRulesetId=destination.RulesetId;
+                NextRulesetRevision=destination.Revision;
+                destinationTouched=true;
+            }
+            beforeOpen?.Invoke();
             OpenRequested?.Invoke();Render();(port as IResetAnalyticsPort)?.ResetPreviewShown(Data,selected.OrderBy(x=>x,StringComparer.Ordinal).ToArray());return true;
         }
         public void ShowInResetTab(bool visible)
@@ -115,11 +138,13 @@ namespace IBM.Presentation.UI
             {port.SetResetConfirmationPaused(false);Phase=ResetFlowPhase.Preparation;signature=null;}
             Data=fresh;selected.RemoveWhere(id=>!fresh.Powers.Any(p=>p.Id==id));
             RunOptions=(port as IResetRunOptionsPort)?.ReadRunOptions()??Array.Empty<RunOptionView>();
-            if(newRun||firstRead||!destinationTouched||string.IsNullOrEmpty(NextRulesetId))
+            if(newRun||firstRead||!destinationTouched||!RunOptions.Any(IsSelected))
             {
-                var fallback=RunOptions.FirstOrDefault(x=>x.RulesetId==RunRulesetDefinition.StandardId&&x.Available);
-                NextRulesetId=fallback?.RulesetId??RunRulesetDefinition.StandardId;
-                NextRulesetRevision=fallback?.Revision??"1";
+                var next = !destinationTouched && fresh.SeasonId != null
+                    ? RunOptions.FirstOrDefault(x=>x.Available && x.SeasonId==fresh.SeasonId)
+                    : null;
+                NextRulesetId=next?.RulesetId??RunRulesetDefinition.StandardId;
+                NextRulesetRevision=next?.Revision??"1";
             }
             if(selected.Count>fresh.Capacity){selected.Clear();problem="reset.flow.stale";}
             Render();
@@ -144,6 +169,46 @@ namespace IBM.Presentation.UI
             if(!RunOptions.Any(x=>x.RulesetId==id&&x.Revision==revision&&x.Available))return false;
             NextRulesetId=id;NextRulesetRevision=revision;destinationTouched=true;signature=null;Render();Changed?.Invoke();return true;
         }
+        bool IsSelected(RunOptionView option) => option.Available &&
+            option.RulesetId==NextRulesetId && option.Revision==NextRulesetRevision;
+
+        RunOptionView EventOption() => RunOptions.FirstOrDefault(option => option.SeasonId!=null && IsSelected(option))
+            ?? RunOptions.FirstOrDefault(option => option.Available && option.SeasonId!=null && option.SeasonId==Data?.SeasonId)
+            ?? RunOptions.FirstOrDefault(option => option.Available && option.SeasonId!=null);
+
+        void ToggleEvent(bool enabled)
+        {
+            var option=enabled ? EventOption() : RunOptions.FirstOrDefault(x=>x.Available && x.RulesetId==RunRulesetDefinition.StandardId);
+            if(option==null||!SelectNextRuleset(option.RulesetId,option.Revision))
+            {
+                signature=null;
+                Render();
+            }
+        }
+
+        void RenderEventChoice(bool preparing, RunOptionView option)
+        {
+            bool visible=preparing && option!=null;
+            bool selected=visible && IsSelected(option);
+            if(eventToggle)
+            {
+                eventToggle.gameObject.SetActive(visible);
+                eventToggle.interactable=visible && !busy;
+                eventToggle.SetIsOnWithoutNotify(selected);
+            }
+            SeasonEventPresentation theme=null;
+            if(visible)
+            {
+                seasonThemes??=Resources.Load<SeasonEventPresentationCatalog>("SeasonEventPresentations");
+                theme=seasonThemes?.themes.FirstOrDefault(x=>x && option.SeasonId.StartsWith(x.eventId+".",StringComparison.Ordinal));
+                if(eventLabel)eventLabel.text=theme ? F("r06.season.named",T(theme.localizationPrefix+"title")) : T("r06.season");
+            }
+            if(actionEvent)
+            {
+                actionEvent.sprite=selected ? theme?.hudEntryIcon : null;
+                actionEvent.gameObject.SetActive(actionEvent.sprite!=null);
+            }
+        }
         void ShowPowerInfo(string id)
         {
             if(Phase!=ResetFlowPhase.Preparation)return;InfoId=id;
@@ -160,10 +225,11 @@ namespace IBM.Presentation.UI
             busy=true;InfoId=null;problem=null;signature=null;Render();
             try
             {
-                var chosen=RunOptions.FirstOrDefault(x=>x.RulesetId==NextRulesetId&&x.Revision==NextRulesetRevision&&x.Available);
-                if(port is IResetRunOptionsPort&&chosen==null){problem="reset.flow.stale";RefreshFromPort();return;}
+                var options=port as IResetRunOptionsPort;
+                if(options!=null&&!options.ReadRunOptions().Any(IsSelected))
+                {problem="reset.flow.stale";RefreshFromPort();return;}
                 var powers=selected.OrderBy(x=>x,StringComparer.Ordinal).ToArray();
-                var result=port is IResetRunOptionsPort options
+                var result=options!=null
                     ?options.ConfirmReset(Data.RunId,Data.ContextId,powers,NextRulesetId,NextRulesetRevision)
                     :port.ConfirmReset(Data.RunId,Data.ContextId,powers);
                 if(result.Status==CommandStatus.Applied||result.Status==CommandStatus.AlreadyApplied)
@@ -196,7 +262,15 @@ namespace IBM.Presentation.UI
         void OnDisable(){GameLocalization.Changed-=LanguageChanged;port?.SetResetConfirmationPaused(false);if(Phase==ResetFlowPhase.Confirmation){Phase=ResetFlowPhase.Preparation;signature=null;}}
         void OnDestroy()=>port?.SetResetConfirmationPaused(false);
         void OnApplicationPause(bool paused){if(paused&&Phase==ResetFlowPhase.Confirmation)Back();}
-        void Update(){if(Active&&Keyboard.current?.escapeKey.wasPressedThisFrame==true)OnCancel(null);}
+        void Update()
+        {
+            if(Phase==ResetFlowPhase.Preparation && !busy && port is IResetRunOptionsPort && Time.unscaledTime>=nextSeasonRefresh)
+            {
+                nextSeasonRefresh=Time.unscaledTime+1;
+                RefreshFromPort();
+            }
+            if(Active&&Keyboard.current?.escapeKey.wasPressedThisFrame==true)OnCancel(null);
+        }
         void LanguageChanged(){signature=null;Render();if(InfoId!=null&&gameObject.activeInHierarchy)ShowPowerInfo(InfoId);}
         string T(string key)=>GameLocalization.Text(key);
         string F(string key,params object[] values)=>string.Format(CultureInfo.InvariantCulture,T(key),values);
@@ -205,7 +279,8 @@ namespace IBM.Presentation.UI
         public void Render()
         {
             Wire();if(catalog==null||Data==null)return;RenderCarryControls();
-            string key=Data.ContextId+":"+Phase+":"+Result?.Receipt.OperationId+":"+GameLocalization.Language+":"+string.Join(",",selected.OrderBy(x=>x,StringComparer.Ordinal))+":"+busy+":"+problem+":"+NextRulesetId+":"+NextRulesetRevision;
+            var eventOption=EventOption();
+            string key=Data.ContextId+":"+Phase+":"+Result?.Receipt.OperationId+":"+GameLocalization.Language+":"+string.Join(",",selected.OrderBy(x=>x,StringComparer.Ordinal))+":"+busy+":"+problem+":"+NextRulesetId+":"+NextRulesetRevision+":"+eventOption?.SeasonId+":"+eventOption?.Revision;
             if(key==signature)return;signature=key;
             title.text=T(Phase==ResetFlowPhase.Result?"reset.flow.result.title":"reset.flow.prepare.title");
             int free=Math.Max(0,Data.Capacity-selected.Count);
@@ -214,8 +289,7 @@ namespace IBM.Presentation.UI
             if(resultRoot!=null)resultRoot.gameObject.SetActive(showingResult);
             summary.text=F("r06.reward",UiNumber.Format(Data.Reward));
             if(preparing&&Data.Reward.IsZero)summary.text+="\n"+T("r06.zero.reward");
-            if (preparing && NextRulesetId != RunRulesetDefinition.StandardId)
-                summary.text += "\n" + T("season.window.destination");
+            RenderEventChoice(preparing,eventOption);
             powersHeading.text=F("r06.transfer",selected.Count,Data.Capacity);powersHeading.gameObject.SetActive(preparing);
             if(selectionHint!=null){selectionHint.text=T(Data.Capacity==0?"r06.zero.capacity":Data.Powers.Count==0?"r06.no.powers":free>0?"r06.free":"r06.full");selectionHint.gameObject.SetActive(preparing);}
             if(unlockRewardRoot!=null)unlockRewardRoot.gameObject.SetActive(preparing&&Data.UnlocksIronConstitution||showingResult&&Result.Receipt.IronConstitutionUnlocked);
@@ -252,7 +326,7 @@ namespace IBM.Presentation.UI
             actionText.text=busy?T("reset.flow.busy"):preparing?F("r06.action",UiNumber.Format(Data.Reward)):T("reset.result.continue");
             action.image.sprite=preparing?primaryButtonSprite:catalog.shared.Sprite("owner.gold");
             action.image.color=preparing?new Color(.58f,.26f,.85f):Color.white;
-            if(actionCurrency!=null)actionCurrency.gameObject.SetActive(preparing);
+            if(actionCurrency!=null)actionCurrency.gameObject.SetActive(preparing&&!busy);
             action.interactable=!busy&&(Phase==ResetFlowPhase.Result||Data.CanReset);back.interactable=!busy;
             error.text=problem==null?"":T(problem);
             foreach(var button in wired){var guard=button.GetComponent<ResetPurchaseGuard>();guard.Bind(key);}
@@ -290,13 +364,18 @@ namespace IBM.Presentation.UI
             float headerHeight=LowerWindowLayout.Header(heading,title,catalog.shared,.84f);
             Top((RectTransform)help.transform,size.x-p-96,Mathf.Max(4,(headerHeight-96)/2),96,96);
             float warningHeight=Mathf.Max(32,consequences.GetPreferredValues(consequences.text,w,0).y+8);
-            float footerHeight=warningHeight+132;
+            bool hasEventRow=eventToggle && eventToggle.gameObject.activeSelf;
+            float eventHeight=hasEventRow?72:0;
+            float buttonsY=eventHeight+warningHeight+12;
+            float footerHeight=buttonsY+120;
             Top(footer,p,size.y-footerHeight-p,w,footerHeight);
-            Top(consequences.rectTransform,0,0,w,warningHeight);
-            Top((RectTransform)back.transform,0,warningHeight+12,w*.30f,116);
+            if(hasEventRow)Top((RectTransform)eventToggle.transform,0,0,w,64);
+            Top(consequences.rectTransform,0,eventHeight,w,warningHeight);
+            Top((RectTransform)back.transform,0,buttonsY,w*.30f,116);
             bool result=Phase==ResetFlowPhase.Result;
-            Top((RectTransform)action.transform,result?0:w*.32f,warningHeight+12,result?w:w*.68f,116);
-            LowerWindowLayout.Bounds(actionText.rectTransform,.04f,.06f,Phase==ResetFlowPhase.Preparation?.82f:.96f,.94f);
+            float buttonWidth=result?w:w*.68f;
+            Top((RectTransform)action.transform,result?0:w*.32f,buttonsY,buttonWidth,116);
+            ArrangeAction(buttonWidth);
             float h=Mathf.Max(40,size.y-headerHeight-footerHeight-p-24);Top((RectTransform)scroll.transform,p,headerHeight+12,w,h);Top(scroll.viewport,0,0,w-30,h);
             Top((RectTransform)scroll.verticalScrollbar.transform,w-36,0,48,h);
             foreach(var text in new[]{powersHeading,equipmentBody,error,selectionHint,equipmentHeading})
@@ -317,6 +396,26 @@ namespace IBM.Presentation.UI
                 row.GetComponent<LayoutElement>().preferredHeight=row.Arrange(w-58);
             ArrangeResultContent(w-58);
             LayoutRebuilder.ForceRebuildLayoutImmediate(scroll.content);Canvas.ForceUpdateCanvases();scroll.verticalNormalizedPosition=position;
+        }
+        void ArrangeAction(float width)
+        {
+            const float padding=22, iconSize=52, gap=8;
+            bool showCurrency=actionCurrency && actionCurrency.gameObject.activeSelf;
+            bool showEvent=actionEvent && actionEvent.gameObject.activeSelf;
+            float eventWidth=showEvent?Mathf.Min(100,width*.20f):0;
+            if(showEvent)Top(actionEvent.rectTransform,width-padding-eventWidth,20,eventWidth,76);
+            float available=Mathf.Max(1,width-2*padding-(showEvent?eventWidth+gap:0));
+            if(!showCurrency)
+            {
+                actionText.alignment=TextAlignmentOptions.Midline;
+                Top(actionText.rectTransform,padding,7,available,102);
+                return;
+            }
+            float labelWidth=Mathf.Min(actionText.GetPreferredValues(actionText.text).x+2,Mathf.Max(1,available-iconSize-gap));
+            float left=padding+Mathf.Max(0,(available-labelWidth-iconSize-gap)/2);
+            actionText.alignment=TextAlignmentOptions.MidlineRight;
+            Top(actionText.rectTransform,left,7,labelWidth,102);
+            Top(actionCurrency.rectTransform,left+labelWidth+gap,32,iconSize,iconSize);
         }
         static void Top(RectTransform r,float x,float y,float width,float height)
         {r.anchorMin=r.anchorMax=new Vector2(0,1);r.pivot=new Vector2(0,1);r.anchoredPosition=new Vector2(x,-y);r.sizeDelta=new Vector2(width,height);}

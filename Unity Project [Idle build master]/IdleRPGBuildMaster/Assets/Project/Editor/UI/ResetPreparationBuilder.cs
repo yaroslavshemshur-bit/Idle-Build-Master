@@ -20,6 +20,20 @@ namespace IBM.Editor.UI
             try{Attach(root.GetComponentInChildren<HeroScreenView>(true));PrefabUtility.SaveAsPrefabAsset(root,Root);}
             finally{PrefabUtility.UnloadPrefabContents(root);}
         }
+        [MenuItem("IBM/UI/Update Seasonal Reset Footer")]
+        public static void UpdateSeasonFooter()
+        {
+            const string path=Folder+"ResetPreparation.prefab";
+            var root=PrefabUtility.LoadPrefabContents(path);
+            try
+            {
+                var flow=root.GetComponent<ResetPreparationPresenter>();
+                style=flow.catalog;
+                AddSeasonFooter(flow);
+                PrefabUtility.SaveAsPrefabAsset(root,path);
+            }
+            finally{PrefabUtility.UnloadPrefabContents(root);}
+        }
         public static void Attach(HeroScreenView hero)
         {
             style=AssetDatabase.LoadAssetAtPath<ResetScreenCatalog>("Assets/Project/Content/Authoring/Presentation/ResetScreenCatalog.asset");
@@ -78,6 +92,7 @@ namespace IBM.Editor.UI
             flow.backText=Caption(flow.back.transform);flow.actionText=Caption(flow.action.transform);
             flow.actionCurrency=Skin(Node("ResetPointsIcon",flow.action.transform,.84f,.16f,.97f,.84f),style.points);
             flow.actionCurrency.type=Image.Type.Simple;flow.actionCurrency.preserveAspect=true;
+            AddSeasonFooter(flow);
             root.gameObject.SetActive(false);
             var prefab=PrefabUtility.SaveAsPrefabAsset(root.gameObject,Folder+"ResetPreparation.prefab");UnityEngine.Object.DestroyImmediate(root.gameObject);
             var previous=hero.transform.Find("ResetPreparation");int sibling=previous!=null?previous.GetSiblingIndex():hero.transform.childCount;
@@ -85,6 +100,39 @@ namespace IBM.Editor.UI
             var instance=(GameObject)PrefabUtility.InstantiatePrefab(prefab,hero.transform);instance.name="ResetPreparation";instance.SetActive(false);
             instance.transform.SetSiblingIndex(sibling);
             hero.resetFlow=instance.GetComponent<ResetPreparationPresenter>();
+        }
+        static void AddSeasonFooter(ResetPreparationPresenter flow)
+        {
+            if(flow.eventToggle)return;
+            var row=Node("Reset In Event",flow.footer);
+            var background=Skin(row,style.rowBackground);
+            background.raycastTarget=true;
+            var box=Node("Check Box",row,0,.13f,.068f,.87f);
+            box.offsetMin=new Vector2(16,0);
+            var boxArt=Skin(box,style.shared.button);
+            boxArt.color=new Color(.37f,.24f,.60f);
+            var check=Skin(Node("Check Mark",box,.06f,.06f,.94f,.94f),
+                AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Project/Art/UI/Settings/Owner/settings_connected_check.png"));
+            check.type=Image.Type.Simple;
+            check.preserveAspect=true;
+            flow.eventToggle=row.gameObject.AddComponent<Toggle>();
+            flow.eventToggle.targetGraphic=background;
+            flow.eventToggle.graphic=check;
+            flow.eventToggle.SetIsOnWithoutNotify(false);
+            flow.eventLabel=Label("Event Name",row,42,style.ink);
+            Fill(flow.eventLabel.rectTransform,.094f,.08f,.974f,.92f);
+            flow.eventLabel.alignment=TextAlignmentOptions.MidlineLeft;
+            flow.eventLabel.enableAutoSizing=true;
+            flow.eventLabel.fontSizeMin=26;
+            flow.eventLabel.fontSizeMax=42;
+            flow.eventLabel.textWrappingMode=TextWrappingModes.NoWrap;
+            row.gameObject.SetActive(false);
+            flow.actionText.textWrappingMode=TextWrappingModes.NoWrap;
+            flow.actionText.overflowMode=TextOverflowModes.Ellipsis;
+            flow.actionEvent=Skin(Node("Event Mini Icon",flow.action.transform),null);
+            flow.actionEvent.type=Image.Type.Simple;
+            flow.actionEvent.preserveAspect=true;
+            flow.actionEvent.gameObject.SetActive(false);
         }
         static ResetPortablePowerRow BuildRow()
         {

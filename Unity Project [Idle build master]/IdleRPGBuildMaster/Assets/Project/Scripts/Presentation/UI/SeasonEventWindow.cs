@@ -87,7 +87,7 @@ namespace IBM.Presentation.UI
             countdown.text = data.Remaining.HasValue ? FormatTime(data.Remaining.Value) : T(data.Status == "closedActive" ? "closed" : data.Status);
             progressTitle.text = T(data.CountsBattles ? "battles" : "progress");
             progressValue.text = $"{data.Depth} / {data.Goal}";
-            startText.text = hasStartAction ? T("start") : T(data.Status == "closedActive" ? "closed" : data.Status);
+            startText.text = hasStartAction && data.Status == "open" ? T("start") : T(data.Status == "closedActive" ? "closed" : data.Status);
             footer.text = T(data.Status == "open" ? (hasStartAction ? "hint" : "entryInfo") : data.Status);
             otherSeasonText.text = T("switch");
             startButton.interactable = hasStartAction && data.Status == "open";
