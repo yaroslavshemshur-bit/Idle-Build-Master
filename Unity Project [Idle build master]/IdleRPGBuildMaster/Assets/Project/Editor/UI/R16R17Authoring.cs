@@ -91,7 +91,7 @@ namespace IBM.Editor.UI
             var icons=new[]{Existing("Settings Icon"),Existing("Cards_Icon"),Existing("Map_Icon_nav"),NewArt("auto_on")};
             float[] top={.005f,.059f,.112f,.166f},bottom={.057f,.110f,.163f,.218f};
             for(int i=0;i<buttons.Length;i++){Anchors((RectTransform)buttons[i].transform,.86f,1-bottom[i],.976f,1-top[i]);Icon(buttons[i],icons[i]);}
-            if(header.collectionsBadge==null){var badge=Node("RewardBadge",header.collections.transform);Anchors(badge,.72f,.72f,1.06f,1.06f);var image=badge.gameObject.AddComponent<Image>();image.sprite=Existing("Red_Notification");image.raycastTarget=false;header.collectionsBadge=badge.gameObject;}header.collectionsBadge.SetActive(false);
+            if(header.collectionsBadge==null){var badge=Node("RewardBadge",header.collections.transform);Anchors(badge,.72f,.72f,1.06f,1.06f);var image=badge.gameObject.AddComponent<Image>();image.sprite=Existing("Red_Notification");image.preserveAspect=true;image.raycastTarget=false;header.collectionsBadge=badge.gameObject;}header.collectionsBadge.SetActive(false);
             header.autoIcon=view.autoPushButton.transform.Find("R17Icon").GetComponent<Image>();header.autoOn=NewArt("auto_on");header.autoOff=NewArt("auto_off");
             view.autoPush.gameObject.SetActive(false);view.autoPushState.gameObject.SetActive(false);
         }
