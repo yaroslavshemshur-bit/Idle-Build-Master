@@ -1,6 +1,8 @@
 # Per-project Firebase client configuration and its generated resources.
 /Assets/google-services.json
 /Assets/google-services.json.meta
+/Assets/Firebase config/
+/Assets/Firebase config.meta
 /Assets/StreamingAssets/google-services-desktop.json
 /Assets/StreamingAssets/google-services-desktop.json.meta
 /Assets/StreamingAssets.meta
