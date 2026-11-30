@@ -145,5 +145,39 @@ namespace IBM.Tests.EditMode
             Assert.That(after.Combat.Time,Is.EqualTo(s.Combat.Time));Assert.That(after.Combat.PendingEvents,Is.EqualTo(s.Combat.PendingEvents));Assert.That(after.Random.Combat.State,Is.EqualTo(s.Random.Combat.State));
             var bytes=f.Encode(after);Assert.That(session.SettleOfflineReturn(at.AddMinutes(5),f.Balance,f.Rewards).Applied,Is.False);Assert.That(f.Encode(session.CaptureAtSafePoint()),Is.EqualTo(bytes));
         }
+
+        [Test]
+        public void OfflineTraversalPreservesRunChargeClocksAndResumesCombat()
+        {
+            var state = f.State();
+            var stage = f.Catalog.Stages[state.Run.SelectedStageId];
+            var combatTime = new SimTime(60_000_000);
+            f.Strong(state);
+            CE12Fixture.Set(state.Run, "AutoPush", true);
+            CE12Fixture.Set(state.Combat, "Time", combatTime);
+            state.Account.OnlineStageSourceFrontier[stage.Id] = stage.EncounterIds.Count;
+            state.Run.RecentKills.Add(59_000_000);
+            state.Run.FeastExpiries.Add(64_000_000);
+            f.Prepare(state);
+
+            var departure = new DateTime(2026, 11, 30, 0, 0, 0, DateTimeKind.Utc);
+            var session = f.Binding.CreateSession(state);
+            session.MarkOfflineDeparture(departure);
+            session = f.Binding.CreateSession(f.Reload(session.CaptureAtSafePoint()));
+
+            GameState saved = null;
+            session.SettleOfflineReturn(departure.AddMinutes(5), f.Balance, f.Rewards,
+                persist: draft => saved = f.Reload(draft));
+
+            Assert.That(saved.Run.StageRequiredClears[stage.Id], Is.GreaterThan(0));
+            Assert.That(saved.Offline.Suspended, Is.False);
+            Assert.That(saved.Combat.Active, Is.False);
+            Assert.That(saved.Combat.Time, Is.EqualTo(combatTime));
+            Assert.That(saved.Run.RecentKills, Is.EqualTo(state.Run.RecentKills));
+            Assert.That(saved.Run.FeastExpiries, Is.EqualTo(state.Run.FeastExpiries));
+
+            f.Loop(session).Advance(SimDuration.FromSeconds(1));
+            Assert.That(session.CaptureAtSafePoint().Combat.Time.Microseconds, Is.GreaterThan(combatTime.Microseconds));
+        }
     }
 }

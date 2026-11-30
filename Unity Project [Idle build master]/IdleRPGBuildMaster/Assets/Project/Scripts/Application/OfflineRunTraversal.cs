@@ -158,11 +158,9 @@ namespace IBM.Application
                 }
             }
             var last=plan.CompletedCandidates[plan.CompletedCandidates.Count-1];
-            if(last.EndlessLevel>0)
-            {
-                draft.Combat=new CombatState();
-                return;
-            }
+            // Replace the encounter while preserving the clock used by run-level power charges.
+            draft.Combat=new CombatState { Time=draft.Combat.Time };
+            if(last.EndlessLevel>0)return;
             var completed=_catalog.Stages[last.StageId];
             if(last.CompletesStage)
             {
@@ -177,7 +175,6 @@ namespace IBM.Application
             else draft.Run.SelectedStageId=completed.Id;
             if(string.IsNullOrEmpty(draft.Run.SelectedStageId.Value))draft.Run.SelectedStageId=completed.Id;
             if(draft.Run.SeasonId==null)draft.Account.DiscoveredStages.Add(draft.Run.SelectedStageId);
-            draft.Combat=new CombatState();
         }
     }
 }
