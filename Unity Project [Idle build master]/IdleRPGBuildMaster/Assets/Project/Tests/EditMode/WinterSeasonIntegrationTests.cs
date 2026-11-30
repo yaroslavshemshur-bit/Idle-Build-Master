@@ -17,7 +17,7 @@ namespace IBM.Tests.EditMode
     {
         const string StoreHash = "dc43257f119a72fff7a91da937c9d842248132e3ce787f6c949df95668ca337a";
         const string SeasonId = "event.winter.2026";
-        static readonly DateTime Opens = new DateTime(2026, 12, 1, 0, 0, 0, DateTimeKind.Utc);
+        static readonly DateTime Opens = new DateTime(2026, 11, 30, 0, 0, 0, DateTimeKind.Utc);
         static readonly DateTime Closes = new DateTime(2027, 1, 11, 0, 0, 0, DateTimeKind.Utc);
         CE12Fixture campaign;
         ProductionCatalogBinding winter;

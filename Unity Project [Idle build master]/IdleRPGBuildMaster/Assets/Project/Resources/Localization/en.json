@@ -1800,6 +1800,8 @@
     {"key":"r06.unlock.reward","text":"Unlocks in the Skill Library: {0}"},
     {"key":"r06.chance","text":"Keep chance: {0}"},
     {"key":"r06.warning","text":"A new run resets your progress. Skills and items you leave behind will be lost."},
+    {"key":"r06.season","text":"Reset into event"},
+    {"key":"r06.season.named","text":"Reset into event · {0}"},
     {"key":"r06.action","text":"Reset · +{0}"},
     {"key":"r06.info","text":"Reset immediately starts a new run from the first Stage. You receive the displayed points and keep the checked skills. Other skills from this run, accumulated EXP and stat purchases are reset. Skill Library unlocks, Collections, permanent upgrades and your remaining points are kept.\n\nItems selected for guaranteed carryover are kept. Other equipped items roll independently with a chance up to 80%; at 0% they are lost. A successful reset consumes the temporary ad slot even with empty selection; permanent slots are kept. Found items still awaiting a decision will also be lost: check the Equipment tab before resetting. Combat continues while you prepare. The Reset button starts a new run immediately, with no additional confirmation."},
     {"key":"r06.reward.label","text":"Reset reward"},

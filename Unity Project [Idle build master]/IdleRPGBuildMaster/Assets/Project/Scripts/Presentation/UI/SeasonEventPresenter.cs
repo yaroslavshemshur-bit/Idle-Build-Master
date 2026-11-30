@@ -144,8 +144,17 @@ namespace IBM.Presentation.UI
             UpdateData(season, port.ConfirmedSeasonUtc);
             window.transform.SetAsLastSibling();
             EventSystem.current?.SetSelectedGameObject(null);
-            window.Open(data, null, Switch);
+            window.Open(data, OpenResetPreparation, Switch);
             window.otherSeason.gameObject.SetActive(seasons.Count > 1);
+        }
+
+        void OpenResetPreparation()
+        {
+            Refresh();
+            var entry=seasons.FirstOrDefault(x=>x.Content.Entry.SeasonId==selectedId)?.Content.Entry;
+            var flow=hero.view.resetFlow;
+            if(window && window.isActiveAndEnabled && entry?.Available==true && flow)
+                flow.OpenPreparation(entry,window.Close);
         }
 
         void Switch()

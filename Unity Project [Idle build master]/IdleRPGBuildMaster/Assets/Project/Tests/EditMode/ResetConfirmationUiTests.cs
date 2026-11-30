@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using IBM.Application;
+using IBM.Authoring;
 using IBM.Domain;
 using IBM.Infrastructure;
 using IBM.Presentation;
@@ -49,6 +50,103 @@ namespace IBM.Tests.EditMode
         }
         static ResetPreparationPresenter Open(HeroScreenPresenter hero)
         {hero.SelectTab(3);hero.view.reset.prepare.onClick.Invoke();Invoke(hero.view.resetFlow,"OnEnable");return hero.view.resetFlow;}
+        sealed class WinterResetPort : IResetPreparationScreenPort, IResetRunOptionsPort, ISeasonContentPort
+        {
+            readonly ProductionCatalogBinding binding;
+            public GameSession Session { get; }
+            public int Commits { get; private set; }
+            public DateTime? ConfirmedSeasonUtc { get; set; } = new DateTime(2026,12,10,0,0,0,DateTimeKind.Utc);
+
+            public WinterResetPort()
+            {
+                var fixture = new CE12Fixture();
+                binding = new ProductionCatalogBinding(fixture.Asset,
+                    AssetDatabase.LoadAssetAtPath<BalanceTuningAsset>(CE12PublicationTests.BalancePath),
+                    fixture.Binding.ResetTuning,Resources.Load<SkinCatalogAsset>("SkinCatalog"),
+                    Resources.Load<SeasonCatalogAsset>("SeasonCatalog"));
+                var state=fixture.State();
+                CE12Fixture.Set(state.Account,"ResetUnlocked",true);
+                CE12Fixture.Set(state.Account,"CompletedRunCount",1L);
+                Session=binding.CreateSession(state,confirmedUtc:()=>ConfirmedSeasonUtc);
+            }
+
+            public ResetPreparationData ReadResetPreparation()=>Session.ReadResetPreparation(binding.Balance);
+            public ResetResultData ReadResetResult()=>Session.ReadResetResult(binding.Balance);
+            public IReadOnlyList<RunOptionView> ReadRunOptions()=>Session.ReadRunOptions();
+            public IReadOnlyList<SeasonContentView> ReadSeasonContent()=>Session.ReadSeasonContent();
+            public CommandResult ConfirmReset(string run,string context,IReadOnlyList<string> powers)=>
+                ConfirmReset(run,context,powers,RunRulesetDefinition.StandardId,"1");
+            public CommandResult ConfirmReset(string run,string context,IReadOnlyList<string> powers,string rulesetId,string revision)=>
+                Session.ExecutePersisted(new ConfirmResetCommand("test-winter-reset",Session.ReadView().Revision,run,context,
+                    powers.Select(id=>new ContentId(id)).ToArray(),"winter-ui-next",17,
+                    ConfirmedSeasonUtc??new DateTime(2026,12,10,0,0,0,DateTimeKind.Utc),rulesetId,revision),
+                    _=>Commits++,binding.Balance);
+            public CommandResult CloseResetResult(string receipt)=>throw new NotSupportedException();
+            public void SetResetConfirmationPaused(bool paused){}
+        }
+
+        [Test]
+        public void WinterCheckboxShowsOnlyWhenAvailableAndExpiryDoesNotConfirmOrdinaryReset()
+        {
+            WithFlow((hero,game,store)=>
+            {
+                var port=new WinterResetPort { ConfirmedSeasonUtc=null };
+                var flow=hero.view.resetFlow;
+                flow.BindPort(port);
+                Assert.That(flow.OpenPreparation(),Is.True);
+                Assert.That(flow.eventToggle.gameObject.activeSelf,Is.False);
+                port.ConfirmedSeasonUtc=new DateTime(2026,12,10,0,0,0,DateTimeKind.Utc);
+                flow.RefreshFromPort();
+                Assert.That(flow.eventToggle.gameObject.activeSelf,Is.True);
+                Assert.That(flow.eventToggle.isOn,Is.False);
+                flow.eventToggle.isOn=true;
+                Assert.That(flow.NextRulesetId,Is.EqualTo("run.event.winter.2026"));
+                Assert.That(flow.actionEvent.sprite,Is.Not.Null);
+                flow.Reflow();
+                Assert.That(flow.actionCurrency.rectTransform.anchoredPosition.x,
+                    Is.GreaterThan(flow.actionText.rectTransform.anchoredPosition.x+flow.actionText.rectTransform.rect.width));
+                Assert.That(flow.actionEvent.rectTransform.anchoredPosition.x,
+                    Is.GreaterThan(flow.actionCurrency.rectTransform.anchoredPosition.x+flow.actionCurrency.rectTransform.rect.width));
+                flow.eventToggle.isOn=false;
+                Assert.That(flow.NextRulesetId,Is.EqualTo(RunRulesetDefinition.StandardId));
+                Assert.That(flow.actionEvent.gameObject.activeSelf,Is.False);
+                flow.eventToggle.isOn=true;
+                port.ConfirmedSeasonUtc=new DateTime(2027,1,11,0,0,0,DateTimeKind.Utc);
+                flow.Advance();
+                Assert.That(port.Commits,Is.Zero);
+                Assert.That(flow.eventToggle.gameObject.activeSelf,Is.False);
+                Assert.That(flow.NextRulesetId,Is.EqualTo(RunRulesetDefinition.StandardId));
+            });
+        }
+
+        [Test]
+        public void EventButtonOpensPreparedWinterResetAndOnlyConfirmationStartsTheRun()
+        {
+            WithFlow((hero,game,store)=>
+            {
+                var port=new WinterResetPort();
+                var flow=hero.view.resetFlow;
+                flow.BindPort(port);
+                var presenter=hero.gameObject.AddComponent<SeasonEventPresenter>();
+                typeof(SeasonEventPresenter).GetMethod("Initialize",BindingFlags.NonPublic|BindingFlags.Instance)
+                    .Invoke(presenter,new object[]{hero,port});
+                Invoke(presenter,"OpenDefault");
+                var window=hero.GetComponentInParent<SafeAreaRoot>().GetComponentInChildren<SeasonEventWindow>(true);
+                Assert.That(window.gameObject.activeSelf,Is.True);
+                Assert.That(window.startButton.interactable,Is.True);
+                window.startButton.onClick.Invoke();
+                Assert.That(window.gameObject.activeSelf,Is.False);
+                Assert.That(flow.gameObject.activeSelf,Is.True);
+                Assert.That(flow.eventToggle.isOn,Is.True);
+                Assert.That(port.Commits,Is.Zero);
+                flow.Advance();
+                Assert.That(port.Commits,Is.EqualTo(1));
+                Assert.That(port.Session.ReadSeasonContent().Single().CurrentRun,Is.True);
+                Assert.That(flow.eventToggle.gameObject.activeSelf,Is.False);
+                Assert.That(flow.actionEvent.gameObject.activeSelf,Is.False);
+            });
+        }
+
         [Test] public void RealPortPreparationSelectionAndR02DoNotMutateGameOrRng()
         {
             WithFlow((hero,game,store)=>{

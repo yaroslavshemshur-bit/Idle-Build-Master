@@ -16,7 +16,7 @@ MonoBehaviour:
   events:
   - eventId: event.winter
     baseRevision: 3
-    maximumEntryDays: 41
+    maximumEntryDays: 42
     baseRouteStageIds: []
     baseRewards:
     - milestoneId: stage-01
@@ -64,6 +64,6 @@ MonoBehaviour:
     baseUseLocationMilestones: 1
     windows:
     - year: 2026
-      opensUtc: 2026-12-01T00:00:00.0000000Z
+      opensUtc: 2026-11-30T00:00:00.0000000Z
       closesUtc: 2027-01-11T00:00:00.0000000Z
     yearlyOverrides: []
