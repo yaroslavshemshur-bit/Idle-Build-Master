@@ -139,14 +139,25 @@ namespace IBM.Application
                 scheduler.Schedule(carried.ExpiresAt, _expiryPriority, ScheduledEventKind.EffectExpire,
                     new InstanceId(carried.InstanceId), carried.Revision, carried.DefinitionId);
             }
-            if (draft.Active && (carriedReturningFury || ReviewPowers.HasRhythm(draft, hero)))
+            if (draft.Active && _catalog.Balance != null)
             {
                 var balance = _catalog.Balance;
                 var stats = new CatalogHeroStatSnapshotProvider(_catalog, balance);
-                int priority = checked((int)balance.Require(new ContentId("gameplay.priority.attack"),
-                    BalanceValueKind.Integer).Number.ToBoundedDouble());
-                RelativeCombatClockAdjustment.RescaleAttack(hero, scheduler,
-                    stats.Resolve(run, prepared, account), stats.Resolve(run, draft, account), priority);
+                var current = stats.Resolve(run, draft, account);
+                if (hero.MaxHp != current.MaxHp)
+                {
+                    hero.MaxHp = draft.StartHp = current.MaxHp;
+                    hero.Hp = GameNumber.Min(oldHero.Hp, hero.MaxHp);
+                    hero.RegenAnchorHp = hero.Hp;
+                    HeroBarrierPool.Clamp(draft, hero, draft.Time);
+                }
+                if (carriedReturningFury || ReviewPowers.HasRhythm(draft, hero))
+                {
+                    int priority = checked((int)balance.Require(new ContentId("gameplay.priority.attack"),
+                        BalanceValueKind.Integer).Number.ToBoundedDouble());
+                    RelativeCombatClockAdjustment.RescaleAttack(hero, scheduler,
+                        stats.Resolve(run, prepared, account), current, priority);
+                }
             }
             draft.NextScheduleSequence = scheduler.NextSequence;
             draft.PendingEvents.Clear();

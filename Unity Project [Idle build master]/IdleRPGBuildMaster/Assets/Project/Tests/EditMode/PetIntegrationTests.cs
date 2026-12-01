@@ -70,6 +70,30 @@ namespace IBM.Tests.EditMode
         }
 
         [Test]
+        public void NewEncounterRestoresMaxHpWithoutHealingAfterEnemyVitalityDebuff()
+        {
+            var state = Version(fixture.State(2));
+            state = binding.CreateSession(state).CaptureAtSafePoint();
+            var factory = new CatalogEncounterFactory(binding.Content, binding.Balance, 0, 3);
+            var provider = new CatalogHeroStatSnapshotProvider(binding.Content, binding.Balance);
+            var baseline = provider.Resolve(state).MaxHp;
+
+            var previous = factory.Prepare(state).Combat;
+            previous = new EffectLifetimeController(binding.Content, 2).Apply(previous, new ContentId("P020.debuff"), 2, 1);
+            CE12Fixture.Set(state, "Combat", previous);
+            var hero = previous.Actors.Single(actor => actor.IsHero);
+            hero.Hp = hero.MaxHp = provider.Resolve(state).MaxHp;
+            fixture.Cleared(state);
+
+            var next = factory.Prepare(state).Combat;
+            var nextHero = next.Actors.Single(actor => actor.IsHero);
+            Assert.That(hero.MaxHp, Is.LessThan(baseline));
+            Assert.That(nextHero.MaxHp, Is.EqualTo(baseline));
+            Assert.That(nextHero.Hp, Is.EqualTo(hero.Hp));
+            Assert.That(next.Effects, Is.Empty);
+        }
+
+        [Test]
         public void OverchargeUsesFourOrdinaryAttacksAndDoesNotRestartHeroClock()
         {
             var session = binding.CreateSession(WithPet(fixture.State(2), "pet_thunder_sprite", "overcharge", true));
