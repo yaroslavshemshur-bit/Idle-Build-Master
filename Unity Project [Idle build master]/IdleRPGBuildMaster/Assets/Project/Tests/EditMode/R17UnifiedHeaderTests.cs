@@ -100,10 +100,9 @@ namespace IBM.Tests.EditMode
                 var dots = progress.markersRoot.GetComponentsInChildren<Image>();
                 var lines = progress.connectorsRoot.GetComponentsInChildren<Image>();
                 Assert.That(dots.Length, Is.EqualTo(7));
-                Assert.That(lines.Length, Is.EqualTo(6));
+                Assert.That(lines, Is.Empty);
+                Assert.That(progress.connectorsRoot.gameObject.activeSelf, Is.False);
                 Assert.That(dots[2].sprite, Is.EqualTo(progress.inactive));
-                Assert.That(lines[0].sprite, Is.EqualTo(progress.completedConnector));
-                Assert.That(lines[1].sprite, Is.EqualTo(progress.inactiveConnector));
                 var geometry = dots[2].rectTransform.rect;
                 var anchor = dots[2].rectTransform.anchorMin;
                 progress.Render(7, 3, false, null);
@@ -113,7 +112,6 @@ namespace IBM.Tests.EditMode
                 progress.Render(1, 0, true, null);
                 Assert.That(dots[0].sprite, Is.EqualTo(progress.boss));
                 Assert.That(dots[1].gameObject.activeSelf, Is.False);
-                Assert.That(lines[0].gameObject.activeSelf, Is.False);
                 progress.Render(7, 0, false, null);
                 Assert.That(dots[6].sprite, Is.EqualTo(progress.inactive));
                 Assert.That(progress.markersRoot.childCount, Is.EqualTo(7));

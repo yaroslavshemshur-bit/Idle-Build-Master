@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Globalization;
 using IBM.Application;
 using TMPro;
@@ -60,6 +61,7 @@ namespace IBM.Presentation.UI
         }
         public static string RewardValue(CollectionDefinition d,int tier)
         {var reward=d.RewardAt(tier);
+            if(reward.Bonus==CollectionBonus.Egg)return PetsPopups.EggName(reward.Egg);
             if(reward.Bonus==CollectionBonus.Crystals)return reward.Crystals+" ♦";
             if(reward.Bonus==CollectionBonus.PowerUnlock)return GameLocalization.Text("N31");
             if(reward.Bonus==CollectionBonus.CarrySlot)return GameLocalization.Text("C025.slot");
@@ -67,6 +69,10 @@ namespace IBM.Presentation.UI
         public static string Reward(CollectionDefinition d,int tier)=>RewardValue(d,tier);
         public static string TrackValue(CollectionData r)
         {
+            if (r.Definition.Id == CollectionRules.BossEggTrackId && r.Claimed > 0)
+                return string.Join(" · ", Enumerable.Range(1, r.Claimed)
+                    .Select(i => r.Definition.RewardAt(i).Egg).GroupBy(egg => egg)
+                    .Select(group => PetsPopups.EggName(group.Key) + " ×" + group.Count()));
             var parts=new List<string>();long crystals=0;
             foreach(CollectionBonus bonus in Enum.GetValues(typeof(CollectionBonus)))
             {double factor=TrackFactor(r,bonus);if(factor>1)parts.Add(Bonus(bonus)+" "+Percent(factor));}

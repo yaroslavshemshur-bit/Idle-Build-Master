@@ -22,7 +22,7 @@ namespace IBM.Authoring
         public Track[] tracks=Array.Empty<Track>();
         public void Apply()
         {
-            if(rulesVersion!=CollectionRules.Version||tracks.Length!=CollectionRules.All.Count)
+            if(rulesVersion!=CollectionRules.Version||tracks.Length!=CollectionRules.All.Count-1)
                 throw new InvalidOperationException("Collection tuning version/count mismatch.");
             var definitions=new List<CollectionDefinition>();var ids=new HashSet<string>();
             foreach(var track in tracks)
@@ -50,6 +50,7 @@ namespace IBM.Authoring
                 }
                 definitions.Add(d);
             }
+            definitions.Add(CollectionRules.Find(CollectionRules.BossEggTrackId));
             CollectionRules.Configure(definitions);
         }
     }

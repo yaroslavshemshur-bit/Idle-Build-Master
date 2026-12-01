@@ -274,13 +274,13 @@
         "id": "event.winter.egg.2",
         "mode": "event.winter",
         "depth": 2,
-        "rarity": "Common"
+        "rarity": "Uncommon"
       },
       {
         "id": "event.winter.egg.6",
         "mode": "event.winter",
         "depth": 6,
-        "rarity": "Rare"
+        "rarity": "Epic"
       }
     ],
     "store": [

@@ -11,7 +11,6 @@ namespace IBM.Presentation.UI
         public Sprite standard, inactive, completed, boss, inactiveConnector, completedConnector;
 
         readonly List<Image> markers = new();
-        readonly List<Image> connectors = new();
         int count;
         long clears;
         bool isBoss;
@@ -33,7 +32,7 @@ namespace IBM.Presentation.UI
             clears = cleared;
             isBoss = bossStage;
             FillPool(markers, markerTemplate, markersRoot, count);
-            FillPool(connectors, connectorTemplate, connectorsRoot, Mathf.Max(0, count - 1));
+            if (connectorsRoot && connectorsRoot.gameObject.activeSelf) connectorsRoot.gameObject.SetActive(false);
 
             for (int i = 0; i < count; i++)
             {
@@ -41,11 +40,6 @@ namespace IBM.Presentation.UI
                 if (markers[i].sprite != sprite) markers[i].sprite = sprite;
                 var color = isBoss && clears > 0 ? new Color(.66f, 1f, .66f) : Color.white;
                 if (markers[i].color != color) markers[i].color = color;
-                if (i > 0)
-                {
-                    var connector = i < clears ? completedConnector : inactiveConnector;
-                    if (connectors[i - 1].sprite != connector) connectors[i - 1].sprite = connector;
-                }
             }
 
             if (geometryChanged) Layout();
@@ -68,7 +62,6 @@ namespace IBM.Presentation.UI
             for (int i = 0; i < count; i++)
             {
                 Place(markers[i].rectTransform, (i + .5f) / count, size, size);
-                if (i > 0) Place(connectors[i - 1].rectTransform, (float)i / count, step, size * .22f);
             }
         }
 

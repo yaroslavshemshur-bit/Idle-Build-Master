@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using IBM.Application;
+using IBM.Domain;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -227,12 +228,14 @@ namespace IBM.Presentation.UI
         {
             bool processed = season.ProcessedRewards.ContainsKey(SeasonProgressState.RewardKey(reward.MilestoneId, reward.RewardId));
             Sprite icon = reward.Kind == SeasonRewardKind.Crystals ? theme.crystals :
+                reward.Kind == SeasonRewardKind.Egg ? Resources.Load<Sprite>("PetsUI/Eggs/Egg_" + reward.TargetId.Value) :
                 theme.rewardArt.FirstOrDefault(x => x.contentId == reward.TargetId.Value)?.icon ?? theme.fallbackReward;
             return new SeasonRewardCardData
             {
                 Label = reward.Kind switch
                 {
                     SeasonRewardKind.Crystals => string.Format(SeasonEventWindow.T("crystals"), reward.Amount),
+                    SeasonRewardKind.Egg => PetsPopups.EggName(Enum.Parse<PetRarity>(reward.TargetId.Value)),
                     SeasonRewardKind.Power => SeasonEventWindow.PowerRewardLabel(GameLocalization.Text(reward.TargetId.Value)),
                     SeasonRewardKind.Skin => GameLocalization.Text("wardrobe.name." + reward.TargetId.Value,
                         GameLocalization.Text(reward.TargetId.Value)),

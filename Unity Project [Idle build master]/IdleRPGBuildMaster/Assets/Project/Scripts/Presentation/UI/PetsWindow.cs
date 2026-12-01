@@ -54,6 +54,8 @@ namespace IBM.Presentation.UI
         private readonly TimeSpan[] nestTimes = new TimeSpan[3];
         private long crystals;
         private PetsPopups popups;
+        private Button eggStock;
+        private TMP_Text eggStockCount;
         internal PetAccountState Account => data;
         internal PetCatalog PetContent => catalog;
         internal long Crystals => crystals;
@@ -92,6 +94,7 @@ namespace IBM.Presentation.UI
             popups?.Dismiss();
             lockedSlotTip.SetActive(false);
             RedrawLabels();
+            RefreshEggStock();
             RebuildInventory();
             bonusScroll.StopMovement();
             bonusScroll.horizontalNormalizedPosition = 0;
@@ -99,6 +102,7 @@ namespace IBM.Presentation.UI
 
         private void Awake()
         {
+            BuildEggStockButton();
             information.interactable = true;
             information.onClick.AddListener(() => popups?.Nursery());
             exchange.onClick.AddListener(() => popups?.Exchange());
@@ -129,6 +133,7 @@ namespace IBM.Presentation.UI
         public void Refresh(PetAccountState state, Func<int, TimeSpan> remaining, long crystalBalance = 0)
         {
             data = state;
+            RefreshEggStock();
             crystals = crystalBalance;
             if (language != GameLocalization.Language) RedrawLabels();
             if (lastLifetime != state.LifetimeObtained)
@@ -149,6 +154,44 @@ namespace IBM.Presentation.UI
                 DrawNest(i, state.Nest(i), nestTimes[i]);
             }
             popups?.Refresh();
+        }
+
+        private void BuildEggStockButton()
+        {
+            eggStock = new GameObject("Egg stock", typeof(RectTransform), typeof(Image), typeof(Button)).GetComponent<Button>();
+            eggStock.transform.SetParent(panel, false);
+            eggStock.image.sprite = selectedFilter;
+            eggStock.image.type = Image.Type.Sliced;
+            eggStock.image.pixelsPerUnitMultiplier = 2;
+            eggStock.onClick.AddListener(() => popups?.EggStock());
+
+            var icon = new GameObject("Common egg", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+            icon.transform.SetParent(eggStock.transform, false);
+            icon.sprite = eggSprites[0];
+            icon.preserveAspect = true;
+            icon.raycastTarget = false;
+            LowerWindowLayout.Bounds(icon.rectTransform, .06f, .13f, .33f, .87f);
+
+            eggStockCount = new GameObject("Free egg count", typeof(RectTransform), typeof(TextMeshProUGUI)).GetComponent<TMP_Text>();
+            eggStockCount.transform.SetParent(eggStock.transform, false);
+            eggStockCount.font = shared.font;
+            eggStockCount.color = Color.white;
+            eggStockCount.fontSize = 43;
+            eggStockCount.enableAutoSizing = true;
+            eggStockCount.fontSizeMin = 20;
+            eggStockCount.fontSizeMax = 43;
+            eggStockCount.textWrappingMode = TextWrappingModes.NoWrap;
+            eggStockCount.alignment = TextAlignmentOptions.Center;
+            eggStockCount.raycastTarget = false;
+            LowerWindowLayout.Bounds(eggStockCount.rectTransform, .34f, .06f, .95f, .94f);
+        }
+
+        private void RefreshEggStock()
+        {
+            if (!eggStockCount) return;
+            string total = data.TotalEggCount.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            if (eggStockCount.text != total) eggStockCount.text = total;
+            RewardNotification.Set(eggStock.transform, "New eggs", data.HasUnseenEggs, 23);
         }
 
         private void RedrawLabels()
@@ -417,6 +460,7 @@ namespace IBM.Presentation.UI
             float L(float compact, float longScreen) => Mathf.Lerp(compact, longScreen, tall) * width * verticalScale;
             Place(header, .029f * width, 0, .485f * width, L(.109f, .121f));
             Place((RectTransform)close.transform, width * (1 - Mathf.Lerp(.122f, .124f, tall)), L(.015f, .021f), .099f * width, L(.089f, .092f));
+            if (eggStock) Place((RectTransform)eggStock.transform, .556f * width, L(.023f, .027f), .278f * width, L(.074f, .080f));
             Place(progress, .03f * width, L(.118f, .134f), .944f * width, L(.115f, .123f));
             Place(bonuses, .03f * width, L(.244f, .265f), .948f * width, L(.125f, .146f));
             Place(meadow, .019f * width, L(.389f, .430f), .962f * width, L(.202f, .275f));

@@ -422,7 +422,7 @@ bloodBarrier = N(state.Combat.BloodBarrier), healBarrier = N(state.Combat.HealBa
             Add(account.DiscoveredStages, discoveredStages); Add(account.UnlockedPowers, unlockedPowers);
             Add(account.CollectionCounters, collectionCounters);
             if(collectionClaims!=null)Add(account.CollectionClaims,collectionClaims);
-            if(collectionTuningSignature!=CollectionRules.Signature)throw new IncompatibleSaveException("Collection tuning differs; original save preserved.");
+            if(collectionTuningSignature!=CollectionRules.Signature && collectionTuningSignature!=CollectionRules.PreviousSignature)throw new IncompatibleSaveException("Collection tuning differs; original save preserved.");
             if(collectionHistory==null||collectionCombat==null)throw new IncompatibleSaveException("Collection v4 history is required.");
             account.CollectionHistory=collectionHistory.Restore(catalog);
             CollectionRules.Validate(account);

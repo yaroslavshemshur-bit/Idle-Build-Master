@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
 using IBM.Domain;
@@ -53,6 +54,7 @@ namespace IBM.Application
         public bool CanPrepare {get;}public int CarryCapacity {get;}public IReadOnlyList<ulong> CarrySelected {get;}public bool TemporaryCarry {get;}
         public bool UnlocksIronConstitution {get;}
         public IReadOnlyList<PowerDescriptionData> Powers {get;}
+        public IReadOnlyList<string> RememberedPowers {get;}
         public IReadOnlyList<EquippedItemData> Equipment {get;}
         internal ResetPreparationData(GameState state,IReadOnlyList<PowerDescriptionData> powers,IReadOnlyList<EquippedItemData> equipment)
         {
@@ -61,6 +63,9 @@ namespace IBM.Application
             CanPrepare=state.Account.ResetUnlocked&&!state.Offline.Suspended;CanReset=CanPrepare&&!state.Account.Advertisements.Pending&&state.Account.Advertisements.Offer==null;
             CarryCapacity=CarryoverRules.Capacity(state);TemporaryCarry=state.Run.TemporaryCarry;var carry=new List<ulong>(state.Run.CarrySelection);carry.Sort();CarrySelected=carry.AsReadOnly();
             UnlocksIronConstitution=state.Account.CompletedRunCount==0&&!state.Account.UnlockedPowers.Contains(new ContentId("P004"));
+            RememberedPowers=state.Account.LastReset?.NewRunId==RunId
+                ? state.Account.LastReset.Powers.Select(id=>id.Value).ToList().AsReadOnly()
+                : new List<string>().AsReadOnly();
             Powers=new List<PowerDescriptionData>(powers).AsReadOnly();Equipment=new List<EquippedItemData>(equipment).AsReadOnly();
             var key=new StringBuilder(RunId).Append('|').Append(Balance).Append('|').Append(Reward).Append('|').Append(Capacity)
                 .Append('|').Append(Retention.ToString("R",CultureInfo.InvariantCulture)).Append('|').Append(PendingDiscarded).Append('|').Append(CanReset)
@@ -172,6 +177,7 @@ namespace IBM.Application
                 RulesetId=destination.Id,RulesetRevision=destination.Revision,RulesetHash=destination.MechanicalHash,
                 ProgressScopeId=destination.ProgressScopeId,SeasonId=destination.SeasonId};
             next.OwnedPowers.UnionWith(selected);
+            int nextCapacity=CarryoverRules.PermanentCapacity(draft.Account);
             foreach(var slot in slots)
             {
                 var item=FindItem(draft.Run,draft.Run.EquippedItems[slot]);
@@ -179,6 +185,8 @@ namespace IBM.Application
                 bool keep=draft.Run.CarrySelection.Contains(item.InstanceId)||chance>0&&lottery.NextUnitDouble()<chance;
                 outcomes.Add(new ResetEquipmentOutcome(slot,item,keep));
                 if(keep){var carried = item.Copy(); carried.WeaponKills = 0; next.Inventory.Add(carried);next.EquippedItems.Add(slot,item.InstanceId);}
+                if (draft.Run.CarrySelection.Contains(item.InstanceId) && next.CarrySelection.Count < nextCapacity)
+                    next.CarrySelection.Add(item.InstanceId);
             }
             draft.Account.Rewards.Reset(reward);
             draft.Account.Shop.BestResetReward=GameNumber.Max(draft.Account.Shop.BestResetReward,reward);

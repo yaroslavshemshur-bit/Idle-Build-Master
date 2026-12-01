@@ -14,6 +14,7 @@ namespace IBM.Application
         {
             public string catalogHash;
             public bool unlocked;
+            public bool unseenEggs;
             public string lifetime, nextInstanceId, nextIncubationId, utcFloor, lastViewedInstanceId;
             public int globalLevel;
             public string[] eggs, equipped, milestones;
@@ -28,6 +29,7 @@ namespace IBM.Application
                 {
                     catalogHash = catalog.MechanicalHash,
                     unlocked = state.Unlocked,
+                    unseenEggs = state.HasUnseenEggs,
                     lifetime = S(state.LifetimeObtained),
                     nextInstanceId = S(state.NextInstanceId),
                     nextIncubationId = S(state.NextIncubationId),
@@ -54,14 +56,18 @@ namespace IBM.Application
 
             internal PetAccountState Restore(PetCatalog catalog)
             {
-                if (catalogHash != catalog.MechanicalHash)
+                // The winter egg rarity update does not change a stored pet, egg, or milestone ID.
+                const string previousWinterEggCatalog = "a23ff4bed73864117282c8fe0205061fc78dc42bbe17b1e837ce5d0cdafc8e0c";
+                const string updatedWinterEggCatalog = "111d0bffbac5bbbcf5b815162b26ed84d85a92d4c438855c4618b477323bdc2a";
+                if (catalogHash != catalog.MechanicalHash &&
+                    (catalogHash != previousWinterEggCatalog || catalog.MechanicalHash != updatedWinterEggCatalog))
                     throw new IncompatibleSaveException("Pet catalog changed; saved bytes retained.");
                 if (eggs?.Length != 5 || equipped?.Length != 2 || nests?.Length != 3 || instances == null)
                     throw new IncompatibleSaveException("Missing pets records.");
                 var state = new PetAccountState
                 {
                     Catalog = catalog,
-                    Unlocked = unlocked, LifetimeObtained = L(lifetime), GlobalUpgradeLevel = globalLevel,
+                    Unlocked = unlocked, HasUnseenEggs = unseenEggs, LifetimeObtained = L(lifetime), GlobalUpgradeLevel = globalLevel,
                     NextInstanceId = U(nextInstanceId), NextIncubationId = U(nextIncubationId), UtcFloor = L(utcFloor),
                     LastViewedInstanceId = string.IsNullOrEmpty(lastViewedInstanceId) ? 0 : U(lastViewedInstanceId),
                     HatchRandom = ReadRandom(hatchRandom), DropRandom = ReadRandom(dropRandom)

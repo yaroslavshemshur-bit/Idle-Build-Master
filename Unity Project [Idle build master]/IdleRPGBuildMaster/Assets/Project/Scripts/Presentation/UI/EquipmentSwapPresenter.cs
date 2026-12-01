@@ -37,6 +37,11 @@ namespace IBM.Presentation.UI
         public event Action VisibilityChanged;
         public event Action<string,string> Inspect;
         public EquipmentCardView InspectionCard {get;private set;}
+        const string ConfirmUniqueSaleKey = "equipment.confirm-unique-sale";
+        Toggle saleProtection;
+        TMP_Text saleProtectionLabel;
+        bool protectUnique;
+        public bool ConfirmUniqueSale => protectUnique;
         bool busy;
         bool dirty=true;
         Vector2 lastSize;
@@ -45,6 +50,7 @@ namespace IBM.Presentation.UI
 
         void Awake()
         {
+            BuildSaleProtection();
             var saleGuard=sell.gameObject.AddComponent<EquipmentDecisionGuard>();saleGuard.owner=this;
             var equipGuard=equip.gameObject.AddComponent<EquipmentDecisionGuard>();equipGuard.owner=this;
             sell.onClick.AddListener(()=>{if(saleGuard.Accept())Request(true);});
@@ -52,6 +58,51 @@ namespace IBM.Presentation.UI
             equipment.onClick.AddListener(()=>EquipmentRequested?.Invoke());
             currentCard.inspect.onClick.AddListener(()=>{InspectionCard=currentCard;Inspect?.Invoke(currentCard.InspectionTitle(),currentCard.InspectionBody());});
             newCard.inspect.onClick.AddListener(()=>{InspectionCard=newCard;Inspect?.Invoke(newCard.InspectionTitle(),newCard.InspectionBody());});
+        }
+        void BuildSaleProtection()
+        {
+            saleProtection = new GameObject("Protect unique sales", typeof(RectTransform), typeof(Image), typeof(Toggle)).GetComponent<Toggle>();
+            saleProtection.transform.SetParent(transform, false);
+            var hit = saleProtection.GetComponent<Image>();
+            hit.color = Color.clear;
+            var box = new GameObject("Checkbox", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+            box.transform.SetParent(saleProtection.transform, false);
+            box.sprite = Resources.Load<Sprite>("InfoPopup/parameters_panel");
+            box.type = Image.Type.Sliced;
+            box.raycastTarget = false;
+            Top(box.rectTransform, 0, 5, 42, 42);
+            var check = new GameObject("Checkmark", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+            check.transform.SetParent(box.transform, false);
+            check.sprite = catalog.equipment.shared.Sprite("shop.icon_check");
+            check.preserveAspect = true;
+            check.raycastTarget = false;
+            LowerWindowLayout.Bounds(check.rectTransform, .06f, .06f, .94f, .94f);
+            saleProtection.targetGraphic = hit;
+            saleProtection.graphic = check;
+            saleProtection.transition = Selectable.Transition.None;
+            saleProtectionLabel = Instantiate(equipmentText, saleProtection.transform);
+            saleProtectionLabel.color = catalog.equipment.shared.ink;
+            saleProtectionLabel.alignment = TextAlignmentOptions.MidlineLeft;
+            saleProtectionLabel.raycastTarget = false;
+            saleProtectionLabel.enableAutoSizing = true;
+            saleProtectionLabel.fontSizeMin = 22;
+            saleProtectionLabel.fontSizeMax = 34;
+            LowerWindowLayout.Bounds(saleProtectionLabel.rectTransform, 0, 0, 1, 1);
+            saleProtectionLabel.rectTransform.offsetMin = new Vector2(55, 0);
+            protectUnique = PlayerPrefs.GetInt(ConfirmUniqueSaleKey, 0) != 0;
+            saleProtection.SetIsOnWithoutNotify(protectUnique);
+            saleProtection.onValueChanged.AddListener(value =>
+            {
+                protectUnique = value;
+                PlayerPrefs.SetInt(ConfirmUniqueSaleKey, protectUnique ? 1 : 0);
+                PlayerPrefs.Save();
+                RefreshProtection();
+            });
+        }
+        void RefreshProtection()
+        {
+            if (saleProtectionLabel)
+                saleProtectionLabel.text = GameLocalization.Text("swap.protect.unique");
         }
         void OnEnable(){GameLocalization.Changed+=Refresh;Refresh();VisibilityChanged?.Invoke();}
         void OnDisable(){GameLocalization.Changed-=Refresh;VisibilityChanged?.Invoke();}
@@ -77,6 +128,7 @@ namespace IBM.Presentation.UI
             var texts=catalog.equipment;
             title.text=texts.Text("swap.title");currentLabel.text=texts.Text("swap.current");newLabel.text=texts.Text("swap.new");
             equipmentText.text=texts.Text("swap.equipment");equipText.text=texts.Text("swap.equip");
+            RefreshProtection();
             SaleCaption(false);
             string slotId=Data?.Candidate.Slot??"Head";
             EquipmentScreenCatalog.Slot slot=null;
@@ -120,7 +172,9 @@ namespace IBM.Presentation.UI
                 actionRects[i].GetComponent<Image>().pixelsPerUnitMultiplier=stackedActions?3:2;
             }
             float viewportTop=headerHeight+12;
-            Top(scroll.viewport,p,viewportTop,width,Mathf.Max(40,size.y-viewportTop-actionHeight-p-20));
+            const float protectionHeight = 52;
+            if (saleProtection) Top((RectTransform)saleProtection.transform,p,size.y-p-actionHeight-protectionHeight-6,width,protectionHeight);
+            Top(scroll.viewport,p,viewportTop,width,Mathf.Max(40,size.y-viewportTop-actionHeight-p-20-protectionHeight));
             Columns=width>=catalog.minimumColumnWidth*2+gap?2:1;
             float columnWidth=Columns==2?(width-gap)/2:width;
             float scale=Mathf.Min(catalog.maximumCardScale,columnWidth/catalog.baseCardWidth);

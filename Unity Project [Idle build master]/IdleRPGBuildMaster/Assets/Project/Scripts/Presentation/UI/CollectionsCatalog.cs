@@ -13,7 +13,7 @@ namespace IBM.Presentation.UI
         public float rowHeight=210,rowSpacing=10;
         public Sprite panel,inset,brown,selected,normal,progressBack,progressBlue,progressGreen,check,info;
         public Sprite exp,vit,reset,portable;
-        Sprite claimButton;
+        Sprite claimButton, commonEgg;
         public Sprite ClaimButton=>claimButton!=null?claimButton:(claimButton=Resources.Load<Sprite>("InfoPopup/button_gold"));
         readonly Dictionary<string,Sprite> displayIcons=new Dictionary<string,Sprite>();
         public Sprite Icon(string id){foreach(var e in entries)if(e.id==id)return e.icon;return null;}
@@ -29,6 +29,7 @@ namespace IBM.Presentation.UI
         }
         public Sprite DisplayIcon(string id)
         {
+            if (id == CollectionRules.BossEggTrackId) return commonEgg ? commonEgg : (commonEgg = Resources.Load<Sprite>("PetsUI/Eggs/Egg_Common"));
             if(displayIcons.TryGetValue(id,out var cached)&&cached!=null)return cached;
             foreach(var e in entries)if(e.id==id)
             {

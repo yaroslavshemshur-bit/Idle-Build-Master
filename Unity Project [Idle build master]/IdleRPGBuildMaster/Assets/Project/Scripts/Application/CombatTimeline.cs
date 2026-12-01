@@ -1051,9 +1051,6 @@ namespace IBM.Application
                     foreach (var ability in PetBattle.Abilities) ability.ClearWindow();
                     PetBattle.Changed();
                     scheduler.SuspendPending(entry => entry.Kind == ScheduledEventKind.PetBoundary);
-                    var stats = ResolveStats(_stats, hero, _combat);
-                    hero.MaxHp = stats.MaxHp;
-                    hero.Hp = GameNumber.Min(hero.Hp, stats.MaxHp);
                 }
                 ClearReviewedOnDeath(hero);
                 hero.PowerCounters.Remove("harvest.until");
@@ -1093,7 +1090,10 @@ namespace IBM.Application
                     _combat.Effects.RemoveAll(effect => cleared.Contains(effect.InstanceId));
                 }
                 var recoveryStats = ResolveStats(_stats, hero, _combat);
-                if (Has("N76") || Has("N84")) hero.MaxHp = recoveryStats.MaxHp;
+                hero.MaxHp = recoveryStats.MaxHp;
+                hero.Hp = GameNumber.Min(hero.Hp, hero.MaxHp);
+                hero.RegenAnchorHp = hero.Hp;
+                hero.RegenAnchorAt = scheduler.Now;
                 var rate = ResetRules.DeathRecoveryRate(recoveryStats,_balance,_account);
                 long recoveryMicroseconds = RecoveryTimeMicroseconds(hero.MaxHp, rate, scheduler.Now);
                 LifeFacts.Add(new CombatLifeFact(true,scheduler.Now.Microseconds,hero.Hp,hero.MaxHp,recoveryMicroseconds/1000000d));

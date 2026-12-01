@@ -11,7 +11,7 @@ namespace IBM.Presentation.UI
     internal sealed partial class PetsPopups
     {
         internal delegate CommandResult Submit(PetAction action, int slot, ulong id, PetRarity egg, IEnumerable<ulong> selected);
-        private enum Page { Pet, Reward, Replace, Exchange, Egg, Incubation, Upgrade, Nursery }
+        private enum Page { Pet, Reward, Replace, Exchange, Egg, EggStock, Incubation, Upgrade, Nursery }
         private readonly struct Route
         {
             internal readonly Page Page;
@@ -98,6 +98,11 @@ namespace IBM.Presentation.UI
         internal void Pet(ulong id, bool reward = false)
         {
             if (Account.Instances.ContainsKey(id)) Open(new Route(reward ? Page.Reward : Page.Pet, id: id));
+        }
+        internal void EggStock()
+        {
+            Open(new Route(Page.EggStock));
+            if (Account.HasUnseenEggs) Commit(PetAction.AcknowledgeEggs);
         }
         internal void Eggs(int slot) => Open(new Route(Page.Egg, slot));
         internal void Incubation(int slot)
@@ -223,7 +228,7 @@ namespace IBM.Presentation.UI
             }
             var size = route.Page switch
             {
-                Page.Egg => (.84f, ContentHeight(826)), Page.Incubation => (.84f, ContentHeight(1152)),
+                Page.Egg or Page.EggStock => (.84f, ContentHeight(826)), Page.Incubation => (.84f, ContentHeight(1152)),
                 Page.Upgrade => (.81f, ContentHeight(1037)), Page.Replace => (.75f, ContentHeight(749)),
                 Page.Pet or Page.Reward => DetailSize(), _ => (.85f, .76f)
             };
@@ -249,7 +254,7 @@ namespace IBM.Presentation.UI
                 case Page.Pet: case Page.Reward: BuildDetail(); break;
                 case Page.Replace: BuildReplace(); break;
                 case Page.Exchange: BuildExchange(); break;
-                case Page.Egg: BuildEggs(); break;
+                case Page.Egg: case Page.EggStock: BuildEggs(); break;
                 case Page.Incubation: BuildIncubation(); break;
                 case Page.Upgrade: BuildUpgrade(); break;
                 case Page.Nursery: BuildNursery(); break;
@@ -393,7 +398,7 @@ namespace IBM.Presentation.UI
             PetRarity.Rare => T("Редкий", "Rare"), PetRarity.Epic => T("Эпический", "Epic"),
             PetRarity.Legendary => T("Легендарный", "Legendary"), _ => T("Уникальный", "Unique")
         };
-        private static string EggName(PetRarity rarity) => rarity switch
+        internal static string EggName(PetRarity rarity) => rarity switch
         {
             PetRarity.Common => T("Обычное яйцо", "Common egg"), PetRarity.Uncommon => T("Необычное яйцо", "Uncommon egg"),
             PetRarity.Rare => T("Редкое яйцо", "Rare egg"), PetRarity.Epic => T("Эпическое яйцо", "Epic egg"),

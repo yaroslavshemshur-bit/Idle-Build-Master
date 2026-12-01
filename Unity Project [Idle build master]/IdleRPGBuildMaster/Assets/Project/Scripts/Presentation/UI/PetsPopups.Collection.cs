@@ -18,7 +18,7 @@ namespace IBM.Presentation.UI
         private void ResetSelection()
         {
             if (route.Page == Page.Exchange) selectedPets.Clear();
-            if (route.Page == Page.Egg)
+            if (route.Page is Page.Egg or Page.EggStock)
             {
                 selectedEgg = default;
                 for (int i = 1; i <= window.eggSprites.Length; i++)
@@ -33,16 +33,20 @@ namespace IBM.Presentation.UI
 
         private void BuildEggs()
         {
-            heading.text = T("Выбор яйца", "Choose an egg");
-            Label(body, T("Выберите яйцо для инкубации", "Choose an egg to incubate"), SectionText, .03f, .83f, .97f, .98f);
+            bool stock = route.Page == Page.EggStock;
+            if (stock && selectedEgg == default) selectedEgg = PetRarity.Common;
+            heading.text = stock ? T("Запасы яиц", "Egg inventory") : T("Выбор яйца", "Choose an egg");
+            Label(body, stock ? T("Свободные яйца", "Available eggs") : T("Выберите яйцо для инкубации", "Choose an egg to incubate"),
+                SectionText, .03f, .83f, .97f, .98f);
             var details = Panel(body, inset, "Egg details", .02f, BodyY(FooterActionBottom + FooterActionHeight + 26), .98f, .495f);
             var name = Label(details, "", 46, .02f, .52f, .98f, .98f);
             var timeIcon = Picture(details, window.clockIcon, "Clock", .095f, .075f, .176f, .466f);
             var duration = Label(details, "", BodyText, .191f, .04f, .98f, .49f, Ink, TextAlignmentOptions.MidlineLeft);
-            var start = Footer(T("Начать инкубацию", "Start incubation"), () =>
-            {
-                if (selectedEgg != default && Commit(PetAction.StartIncubation, route.Slot, egg: selectedEgg)) Back();
-            });
+            var start = stock ? Footer(T("Закрыть", "Close"), () => Back())
+                : Footer(T("Начать инкубацию", "Start incubation"), () =>
+                {
+                    if (selectedEgg != default && Commit(PetAction.StartIncubation, route.Slot, egg: selectedEgg)) Back();
+                });
             var rims = new Image[window.eggSprites.Length];
             var eggs = new Image[rims.Length];
             var buttons = new Button[rims.Length];
@@ -81,16 +85,23 @@ namespace IBM.Presentation.UI
             }
             tick = () =>
             {
-                var nest = Account.Nest(route.Slot);
                 for (int i = 0; i < rims.Length; i++)
                 {
                     var rarity = (PetRarity)(i + 1);
                     long count = Account.EggCount(rarity);
-                    buttons[i].interactable = count > 0;
+                    buttons[i].interactable = stock || count > 0;
                     eggs[i].color = count > 0 ? Color.white : new Color(.59f,.53f,.46f,.78f);
                     counts[i].text = "×" + UiNumber.Exact(count, GameLocalization.Language);
                     rims[i].enabled = rarity == selectedEgg;
                 }
+                if (stock)
+                {
+                    name.text = EggName(selectedEgg);
+                    LowerWindowLayout.Bounds(name.rectTransform, .02f, .05f, .98f, .98f);
+                    timeIcon.enabled = false;
+                    return;
+                }
+                var nest = Account.Nest(route.Slot);
                 bool selected = selectedEgg != default && Account.EggCount(selectedEgg) > 0;
                 start.button.interactable = nest.Unlocked && !nest.Occupied && selected;
                 name.text = selected ? EggName(selectedEgg) : T("Нет доступных яиц", "No eggs available");

@@ -193,7 +193,7 @@ namespace IBM.Presentation.UI
                 view.equipmentSwap.Inspect+=(title,body)=>ShowCardInformation(view.equipmentSwap.InspectionCard);
                 view.equipmentSwap.EquipmentRequested+=ShowEquippedItems;
                 view.equipmentSwap.EquipRequested+=id=>DecideEquipment(id,false);
-                view.equipmentSwap.SellRequested+=id=>DecideEquipment(id,true);
+                view.equipmentSwap.SellRequested+=RequestEquipmentSale;
                 view.swapResume.onClick.AddListener(ResumeEquipmentSwap);
             }
             var multiplierButton=view.multiplier.GetComponent<Button>()??view.multiplier.gameObject.AddComponent<Button>();
@@ -492,6 +492,30 @@ namespace IBM.Presentation.UI
             var p=model.Purchases[index];if(p.Affordable)Result(port is IStatBatchPurchasePort batches?batches.BuyBatch(p.Stat,mode):port.Buy(p.Stat,p.Count));
         }
         public event Action ResetPreparationRequested;
+        private void RequestEquipmentSale(ulong id)
+        {
+            var swap = view.equipmentSwap;
+            var candidate = swap.Data?.Candidate;
+            if (!swap.ConfirmUniqueSale || candidate == null ||
+                candidate.Rarity != ItemRarity.Unique && !CollectionRules.IsNamedItem(new ContentId(candidate.DefinitionId)))
+            {
+                DecideEquipment(id, true);
+                return;
+            }
+            swap.SetBusy(false);
+            if (!BeginInformation()) return;
+            int bindingVersion = swap.BindingVersion;
+            InformationPopup.Ensure(view, catalog).Show("sell:unique:" + id,
+                () => swap.gameObject.activeInHierarchy && swap.BindingVersion == bindingVersion && swap.Data?.Candidate?.InstanceId == id
+                    ? new InformationContent(GameLocalization.Text("swap.protect.unique.title"), GameLocalization.Text("swap.protect.unique.prompt"))
+                    : null,
+                () =>
+                {
+                    if (swap.gameObject.activeInHierarchy && swap.BindingVersion == bindingVersion && swap.Data?.Candidate?.InstanceId == id)
+                        DecideEquipment(id, true);
+                }, "swap.sell");
+        }
+
         private void ConfirmResetUpgradeRefund(string runId)
         {
             if(!(port is IResetUpgradeRefundPort refund)||!BeginInformation())return;

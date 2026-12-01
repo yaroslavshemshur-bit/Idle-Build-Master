@@ -136,7 +136,10 @@ namespace IBM.Presentation.UI
             // Keep the old serialized enum value readable; R06 never enters Confirmation.
             if(Phase==ResetFlowPhase.Confirmation)
             {port.SetResetConfirmationPaused(false);Phase=ResetFlowPhase.Preparation;signature=null;}
-            Data=fresh;selected.RemoveWhere(id=>!fresh.Powers.Any(p=>p.Id==id));
+            Data=fresh;
+            if (firstRead || newRun)
+                selected.UnionWith(fresh.RememberedPowers.Take(fresh.Capacity));
+            selected.RemoveWhere(id=>!fresh.Powers.Any(p=>p.Id==id));
             RunOptions=(port as IResetRunOptionsPort)?.ReadRunOptions()??Array.Empty<RunOptionView>();
             if(newRun||firstRead||!destinationTouched||!RunOptions.Any(IsSelected))
             {
@@ -244,7 +247,7 @@ namespace IBM.Presentation.UI
         {
             if(busy||port==null)return;InfoId=null;
             if(Phase==ResetFlowPhase.Preparation||Phase==ResetFlowPhase.Confirmation)
-            {Phase=ResetFlowPhase.Closed;selected.Clear();EquipmentReturn=false;signature=null;port.SetResetConfirmationPaused(false);gameObject.SetActive(false);Changed?.Invoke();}
+            {Phase=ResetFlowPhase.Closed;EquipmentReturn=false;signature=null;port.SetResetConfirmationPaused(false);gameObject.SetActive(false);Changed?.Invoke();}
             else if(Phase==ResetFlowPhase.Result&&Result!=null)
             {
                 try

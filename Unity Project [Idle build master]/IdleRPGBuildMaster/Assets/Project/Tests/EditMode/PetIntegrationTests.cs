@@ -96,8 +96,70 @@ namespace IBM.Tests.EditMode
                 Is.EqualTo(PetModeFeatures.All));
             Assert.That(rewards.Where(reward => reward.Kind == SeasonRewardKind.Egg).Select(reward => reward.RequiredDepth),
                 Is.EqualTo(new[] { 20, 60 }));
+            Assert.That(rewards.Where(reward => reward.Kind == SeasonRewardKind.Egg).Select(reward => reward.TargetId.Value),
+                Is.EqualTo(new[] { "Uncommon", "Epic" }));
             Assert.That(rewards.Count(reward => reward.Kind == SeasonRewardKind.Skin), Is.EqualTo(2));
             Assert.That(rewards.Count(reward => reward.Kind == SeasonRewardKind.Power), Is.EqualTo(2));
+        }
+
+        [Test]
+        public void BossEggCollectionClaimsOnceAndPersistsTheStockBadge()
+        {
+            var source = Version(fixture.BossReady(8, false));
+            source.Account.DefeatedBosses.Add(EndlessContent.GateId);
+            var session = binding.CreateSession(source);
+            var row = session.ReadCollections().Rows.Single(x => x.Definition.Id == CollectionRules.BossEggTrackId);
+            Assert.That(row.Available, Is.EqualTo(5));
+
+            for (int tier = 1; tier <= 5; tier++)
+            {
+                var claim = session.Execute(new ClaimCollectionCommand("boss-egg-" + tier, session.ReadView().Revision, row.Definition.Id, tier));
+                Assert.That(claim.Status, Is.EqualTo(CommandStatus.Applied), claim.Reason);
+            }
+            session = binding.CreateSession(RoundTrip(session.CaptureAtSafePoint()));
+            Assert.That(session.ReadPets().TotalEggCount, Is.EqualTo(5m));
+            Assert.That(session.ReadPets().EggCount(PetRarity.Epic), Is.EqualTo(2));
+            Assert.That(session.ReadPets().HasUnseenEggs, Is.True);
+            var duplicate = session.Execute(new ClaimCollectionCommand("duplicate-boss-egg", session.ReadView().Revision, row.Definition.Id, 5));
+            Assert.That(duplicate.Status, Is.EqualTo(CommandStatus.Rejected));
+
+            var visited = session.Execute(new PetCommand("view-eggs", session.ReadView().Revision, PetAction.AcknowledgeEggs));
+            Assert.That(visited.Status, Is.EqualTo(CommandStatus.Applied), visited.Reason);
+            Assert.That(RoundTrip(session.CaptureAtSafePoint()).Account.Pets.HasUnseenEggs, Is.False);
+        }
+
+        [Test]
+        public void PreviousWinterEggSaveRetainsItsActiveRunAndResavesWithCurrentHashes()
+        {
+            var winter = new ProductionCatalogBinding(fixture.Asset,
+                AssetDatabase.LoadAssetAtPath<BalanceTuningAsset>(CE12PublicationTests.BalancePath), fixture.Binding.ResetTuning,
+                Resources.Load<SkinCatalogAsset>("SkinCatalog"), Resources.Load<SeasonCatalogAsset>("SeasonCatalog"),
+                Resources.Load<TextAsset>("PetCatalog"));
+            var source = GameSession.CreateFreshState(winter.Content, winter.Versions, "winter-egg-save", 12, now);
+            var session = winter.CreateSession(source, confirmedUtc: () => now);
+            var rules = winter.RunRulesets.All.Single(r => r.SeasonId != null);
+            var draft = session.CaptureAtSafePoint();
+            CE12Fixture.Set(draft.Account, "ResetUnlocked", true);
+            CE12Fixture.Set(draft.Account, "CompletedRunCount", 1L);
+            session = winter.CreateSession(draft, confirmedUtc: () => now);
+            var preparation = session.ReadResetPreparation(winter.Balance);
+            var reset = new ConfirmResetCommand("enter-winter", session.ReadView().Revision, preparation.RunId, preparation.ContextId,
+                Array.Empty<ContentId>(), "winter-egg-run", 13, now, rules.Id, rules.Revision);
+            var entered = session.Execute(reset, purchaseBalance: winter.Balance);
+            Assert.That(entered.Status, Is.EqualTo(CommandStatus.Applied), entered.Reason);
+
+            var previous = GameSnapshotDto.FromState(session.CaptureAtSafePoint(), winter.Content.MechanicalHash, winter.Pets);
+            previous.pets.catalogHash = "a23ff4bed73864117282c8fe0205061fc78dc42bbe17b1e837ce5d0cdafc8e0c";
+            previous.runRulesetHash = "b007f411f9b21aa7af6dae0cfacd9f19a55cce313de49a62735211b438f0d038";
+            previous.collectionTuningSignature = previous.collectionTuningSignature.Split(new[] { ";boss-eggs:" }, StringSplitOptions.None)[0];
+            previous.pets.eggs[0] = "2";
+            previous.pets.unlocked = previous.pets.nests[0].unlocked = true;
+            var restored = winter.CreateSession(previous.ToState(winter.Content, winter.Versions, winter.Skins, winter.Pets, winter.RunRulesets));
+            Assert.That(restored.ReadPets().TotalEggCount, Is.EqualTo(2m));
+            var resaved = GameSnapshotDto.FromState(restored.CaptureAtSafePoint(), winter.Content.MechanicalHash, winter.Pets);
+            Assert.That(resaved.runRulesetHash, Is.EqualTo(rules.MechanicalHash));
+            Assert.That(resaved.pets.catalogHash, Is.EqualTo(winter.Pets.MechanicalHash));
+            Assert.That(resaved.collectionTuningSignature, Is.EqualTo(CollectionRules.Signature));
         }
 
         [Test]

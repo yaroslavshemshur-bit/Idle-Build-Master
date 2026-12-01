@@ -1,5 +1,11 @@
 {
   "entries": [
+    {"key":"swap.protect.unique","text":"Confirm unique item sales"},
+    {"key":"swap.protect.unique.title","text":"Sell unique item"},
+    {"key":"swap.protect.unique.prompt","text":"Are you sure you want to sell this item?"},
+    {"key":"boss-eggs","text":"Boss victory eggs"},
+    {"key":"boss-eggs.rule","text":"Earn one egg for your first victory against each campaign boss from 4 to 8."},
+    {"key":"boss-eggs.source","text":"Campaign bosses 4–8."},
     {"key":"season.hud.title","text":"Event"},
     {"key":"wardrobe.title","text":"Skins"},
     {"key":"wardrobe.count","text":"Owned: {0} / {1}"},

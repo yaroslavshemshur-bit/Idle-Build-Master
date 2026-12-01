@@ -5,7 +5,7 @@ using IBM.Domain;
 
 namespace IBM.Application
 {
-    public enum CollectionBonus { Exp, Vitality, Reset, PortableEquip, Crystals, CarrySlot, Strength, Dexterity, Agility, Accuracy, Block, Regen, Evasion, MaxDamage, PowerUnlock }
+    public enum CollectionBonus { Exp, Vitality, Reset, PortableEquip, Crystals, CarrySlot, Strength, Dexterity, Agility, Accuracy, Block, Regen, Evasion, MaxDamage, PowerUnlock, Egg }
     // One immutable reward per tier: a factor OR an unlock, never a bundle.
     public sealed class CollectionTierReward
     {
@@ -13,11 +13,14 @@ namespace IBM.Application
         public double Factor {get;}
         public GameNumber NumberFactor {get;}
         public long Crystals {get;}
-        public CollectionTierReward(CollectionBonus bonus,double factor,GameNumber numberFactor,long crystals=0)
+        public PetRarity Egg {get;}
+        public CollectionTierReward(CollectionBonus bonus,double factor,GameNumber numberFactor,long crystals=0,PetRarity egg=default)
         {
             if(bonus==CollectionBonus.PortableEquip&&(factor!=1||numberFactor!=GameNumber.One))throw new ArgumentException("An unlock cannot also grant a stat factor.");
             if(crystals<0||crystals>0&&bonus!=CollectionBonus.Crystals)throw new ArgumentException("Invalid crystal reward.");
-            Bonus=bonus;Factor=factor;NumberFactor=numberFactor;Crystals=crystals;
+            if ((bonus == CollectionBonus.Egg) != PetAccountState.IsEgg(egg))
+                throw new ArgumentException("An egg reward requires an egg rarity.");
+            Bonus=bonus;Factor=factor;NumberFactor=numberFactor;Crystals=crystals;Egg=egg;
         }
     }
     // Authored starter mechanics from Docs/Content/Collections.md. No Unity/UI dependency.
@@ -57,6 +60,7 @@ namespace IBM.Application
     {
         public const int Version=5;
         public const string SpendingId="C025";
+        public const string BossEggTrackId="boss-eggs";
         static readonly long[] spendingAmounts = {5,10,20,25,30,40,60,75,100,150,200,0};
         public static bool EarnedCarrySlot(AccountState account)=>Claimed(account,SpendingId)==spendingAmounts.Length;
         static CollectionDefinition SpendingTrack()
@@ -66,6 +70,15 @@ namespace IBM.Application
             for(int i=0;i<spendingAmounts.Length-1;i++)
                 track=track.WithReward(i+1,new CollectionTierReward(CollectionBonus.Crystals,1,GameNumber.One,spendingAmounts[i]));
             return track.WithReward(spendingAmounts.Length,new CollectionTierReward(CollectionBonus.CarrySlot,1,GameNumber.One));
+        }
+        static CollectionDefinition BossEggTrack()
+        {
+            var rarities = new[] { PetRarity.Common, PetRarity.Uncommon, PetRarity.Rare, PetRarity.Epic, PetRarity.Epic };
+            var track = new CollectionDefinition(BossEggTrackId, null, null, CollectionBonus.Exp, 100, 4, 5, 6, 7, 8)
+                { Section = "boss", Offline = false };
+            for (int i = 0; i < rarities.Length; i++)
+                track = track.WithReward(i + 1, new CollectionTierReward(CollectionBonus.Egg, 1, GameNumber.One, egg: rarities[i]));
+            return track;
         }
         public static IReadOnlyList<CollectionDefinition> All {get;private set;}=Array.AsReadOnly(new[] {
             new CollectionDefinition("W1",null,"location-01.stage-01",CollectionBonus.Exp,100,15,150,1500,15000,150000) { Section="world", Offline=true }.WithReward(1,new CollectionTierReward(CollectionBonus.Exp,1+2/100d,GameNumber.Create(102,-2))).WithReward(2,new CollectionTierReward(CollectionBonus.Strength,1+1/100d,GameNumber.Create(101,-2))).WithReward(3,new CollectionTierReward(CollectionBonus.Exp,1+4/100d,GameNumber.Create(104,-2))).WithReward(4,new CollectionTierReward(CollectionBonus.Crystals,1,GameNumber.One,20)).WithReward(5,new CollectionTierReward(CollectionBonus.Exp,1+9/100d,GameNumber.Create(109,-2))),
@@ -103,7 +116,7 @@ namespace IBM.Application
             new CollectionDefinition("E1",null,"location-01.stage-08",CollectionBonus.Exp,100,2,15,100,1500,15000) { Section="gear", Offline=true }.WithReward(1,new CollectionTierReward(CollectionBonus.Vitality,1+1/100d,GameNumber.Create(101,-2))).WithReward(2,new CollectionTierReward(CollectionBonus.Vitality,1+1/100d,GameNumber.Create(101,-2))).WithReward(3,new CollectionTierReward(CollectionBonus.PortableEquip,1,GameNumber.One)).WithReward(4,new CollectionTierReward(CollectionBonus.Crystals,1,GameNumber.One,10)).WithReward(5,new CollectionTierReward(CollectionBonus.Vitality,1+2/100d,GameNumber.Create(102,-2))),
             EndlessTrack(),
             SpendingTrack(),
-        });
+        }.Append(BossEggTrack()).ToArray());
         static CollectionDefinition EndlessTrack()
         {
             var d = new CollectionDefinition("END",null,null,CollectionBonus.Exp,100,1,10,20,30,50,75,100,150,200,300) {Section="endless", Offline=false};
@@ -111,7 +124,10 @@ namespace IBM.Application
             for(int i=0;i<5;i++) { d=d.WithReward(i*2+1,new CollectionTierReward(CollectionBonus.Exp,1+exp[i]/100d,GameNumber.Create(100+exp[i],-2))); d=d.WithReward(i*2+2,new CollectionTierReward(CollectionBonus.Crystals,1,GameNumber.One,crystals[i])); }
             return d;
         }
-        public static string Signature => string.Join(";",All.Select(d=>d.Id+":"+string.Join(",",d.Thresholds)+":"+string.Join(",",d.SecondaryThresholds??Array.Empty<long>())+":"+string.Join(",",d.Rewards.Select(r=>((int)r.Bonus)+"/"+r.NumberFactor.Coefficient+"/"+r.NumberFactor.Exponent+"/"+r.Crystals))));
+        public static string Signature => BuildSignature(All);
+        internal static string PreviousSignature => BuildSignature(All.Where(d => d.Id != BossEggTrackId));
+        private static string BuildSignature(IEnumerable<CollectionDefinition> rows) =>
+            string.Join(";",rows.Select(d=>d.Id+":"+string.Join(",",d.Thresholds)+":"+string.Join(",",d.SecondaryThresholds??Array.Empty<long>())+":"+string.Join(",",d.Rewards.Select(r=>((int)r.Bonus)+"/"+r.NumberFactor.Coefficient+"/"+r.NumberFactor.Exponent+"/"+r.Crystals+(r.Egg == default ? "" : "/" + (int)r.Egg)))));
         public static void Configure(IReadOnlyList<CollectionDefinition> definitions)
         {
             if(definitions==null||definitions.Count!=All.Count)throw new ArgumentException("Collection definition count mismatch.");
@@ -122,7 +138,14 @@ namespace IBM.Application
         public static readonly string[] NamedItemIds={"hobgoblin-bulwark","quarry-sigil","scout-charm","warden-heart","goblin-warhorn","quarry-mail","raider-blade","citadel-greaves","amber-bough","grove-crown","frostguard","winterstep","sunstone-edge","solar-focus","elder-root","ruin-helm"};
         public static bool IsNamedItem(ContentId id)=>Array.IndexOf(NamedItemIds,id.Value)>=0;
         public static CollectionDefinition Find(string id) {foreach(var d in All)if(d.Id==id)return d;return null;}
-        public static long Counter(AccountState account,string id)=>id=="END"?account.EndlessBest:id==SpendingId?account.Rewards.CrystalsSpent:id=="P1"?account.UnlockedPowers.Count:id=="G2"?account.CollectionHistory.NamedItems.Count:id=="P2"?account.CollectionHistory.BossPowers.Count:id=="P3"?account.CollectionHistory.Builds.Count:id=="P4"?(account.UnlockedPowers.Contains(new ContentId("N31"))?100:0):account.CollectionCounters.TryGetValue(new ContentId(id),out long n)?n:0;
+        private static int BossEggProgress(AccountState account)
+        {
+            if (account.Pets.Catalog == null) return 0;
+            int boss = 4;
+            while (boss <= 8 && account.DefeatedBosses.Contains(new ContentId("location-0" + boss + ".boss"))) boss++;
+            return boss == 4 ? 0 : boss - 1;
+        }
+        public static long Counter(AccountState account,string id)=>id==BossEggTrackId?BossEggProgress(account):id=="END"?account.EndlessBest:id==SpendingId?account.Rewards.CrystalsSpent:id=="P1"?account.UnlockedPowers.Count:id=="G2"?account.CollectionHistory.NamedItems.Count:id=="P2"?account.CollectionHistory.BossPowers.Count:id=="P3"?account.CollectionHistory.Builds.Count:id=="P4"?(account.UnlockedPowers.Contains(new ContentId("N31"))?100:0):account.CollectionCounters.TryGetValue(new ContentId(id),out long n)?n:0;
         public static int Claimed(AccountState account,string id)=>account.CollectionClaims.TryGetValue(new ContentId(id),out long n)?checked((int)n):0;
         public static long SecondaryCounter(AccountState a,string id)=>id=="G2"?a.CollectionHistory.NamedFinds:id=="P1"?a.CollectionHistory.ChosenPowers.Count:0;
         public static int Earned(AccountState account,CollectionDefinition d)
@@ -227,7 +250,7 @@ namespace IBM.Application
         public bool PortableEquip {get;}
         static IReadOnlyList<CollectionData> BuildRows(GameState state,ContentCatalog catalog)
         {
-            var rows=new List<CollectionData>();foreach(var d in CollectionRules.All)if(!d.Repeats||EndlessProgression.Unlocked(state.Account))rows.Add(new CollectionData(d,state.Account,state.Run,catalog));return rows;
+            var rows=new List<CollectionData>();foreach(var d in CollectionRules.All)if((!d.Repeats||EndlessProgression.Unlocked(state.Account))&&(d.Id!=CollectionRules.BossEggTrackId||state.Account.Pets.Catalog!=null))rows.Add(new CollectionData(d,state.Account,state.Run,catalog));return rows;
         }
         public Dictionary<CollectionBonus,double> Factors {get;}=new Dictionary<CollectionBonus,double>();
         public CollectionsData(GameState state,ContentCatalog catalog):this(BuildRows(state,catalog),CollectionRules.Factor(state.Account,CollectionBonus.Exp),CollectionRules.Factor(state.Account,CollectionBonus.Vitality),CollectionRules.Factor(state.Account,CollectionBonus.Reset),CollectionRules.PortableEquipUnlocked(state.Account))
@@ -259,7 +282,11 @@ namespace IBM.Application
             }
             foreach(var definition in CollectionRules.All)
                 for(int tier=CollectionRules.Claimed(_state.Account,definition.Id)+1;tier<=CollectionRules.Claimed(draft.Account,definition.Id);tier++)
-                    draft.Account.Rewards.Balance=AccountRewards.Credit(draft.Account.Rewards.Balance,definition.RewardAt(tier).Crystals);
+                {
+                    var reward = definition.RewardAt(tier);
+                    if (reward.Bonus == CollectionBonus.Egg && !draft.Account.Pets.GrantEgg(reward.Egg)) return "EggCountLimit";
+                    draft.Account.Rewards.Balance=AccountRewards.Credit(draft.Account.Rewards.Balance,reward.Crystals);
+                }
             draft.Account.Rewards.Collections(draft.Account);
             if(RequiresBuildTransition(draft.Combat)&&Enum.GetValues(typeof(CollectionBonus)).Cast<CollectionBonus>().Any(b=>CollectionRules.Factor(_state.Account,b)!=CollectionRules.Factor(draft.Account,b)))
             {if(transition==null)return "LiveStatPolicyRequired";transition.Apply(_state.Copy(),draft,PrimaryStatKind.Vitality);}

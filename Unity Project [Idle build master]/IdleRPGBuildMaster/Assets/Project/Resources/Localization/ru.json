@@ -1,5 +1,11 @@
 {
   "entries": [
+    {"key":"swap.protect.unique","text":"Подтверждать продажу уникальных предметов"},
+    {"key":"swap.protect.unique.title","text":"Продажа уникального предмета"},
+    {"key":"swap.protect.unique.prompt","text":"Точно продать этот предмет?"},
+    {"key":"boss-eggs","text":"Яйца за победы над боссами"},
+    {"key":"boss-eggs.rule","text":"Получите по одному яйцу за первую победу над каждым боссом с 4-го по 8-го."},
+    {"key":"boss-eggs.source","text":"Боссы 4–8 основной кампании."},
     {"key":"season.hud.title","text":"Событие"},
     {"key":"wardrobe.title","text":"Скины"},
     {"key":"wardrobe.count","text":"Получено: {0} / {1}"},

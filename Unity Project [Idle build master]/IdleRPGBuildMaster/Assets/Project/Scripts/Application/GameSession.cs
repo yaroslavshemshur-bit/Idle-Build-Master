@@ -722,7 +722,8 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                 if(!_state.Account.SkinBonuses.Contains(id))throw new IncompatibleSaveException("Paid skin definition is unavailable: "+id);
             if(!_runRulesets.TryResolve(_state.Run.RulesetId,_state.Run.RulesetRevision,out var activeRuleset) ||
                 activeRuleset.ProgressScopeId!=_state.Run.ProgressScopeId || activeRuleset.SeasonId!=_state.Run.SeasonId ||
-                !string.IsNullOrEmpty(_state.Run.RulesetHash) && _state.Run.RulesetHash!=activeRuleset.MechanicalHash)
+                !string.IsNullOrEmpty(_state.Run.RulesetHash) && _state.Run.RulesetHash!=activeRuleset.MechanicalHash &&
+                !IsPreviousWinterEggRuleset(_state.Run, activeRuleset))
                 throw new IncompatibleSaveException("Active run ruleset revision is unavailable.");
             if(activeRuleset.SeasonId!=null &&
                 (!_seasonRewards.TryGetValue(activeRuleset.SeasonId,out var activeRewards)||
