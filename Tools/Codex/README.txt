@@ -1,3 +1,17 @@
+Local Unity checks for Idle Build Master
+
+Open the project in Unity, leave Play Mode stopped, and double-click
+Run-EditModeTests.cmd. This uses unity.exe on PATH and runs the automatic EditMode
+suite, including new tests as they are added. The launcher waits for the results
+and prints the path to a text report in TestResults/ at the repository root.
+Send that text file when reporting a failure. The JSON contains full stacks.
+The script exits with code 1 for failed tests, empty results or runner errors.
+Play Mode, manually selected tests and separate tools in this directory are
+outside this run.
+
+To run just one group or test from a terminal, pass its name as the argument:
+Run-EditModeTests.cmd CE13ProgressTests
+
 Unity permissions for Idle Build Master
 
 1. Copy unity-idle-build-master.rules into C:\Users\Ya\.codex\rules\.

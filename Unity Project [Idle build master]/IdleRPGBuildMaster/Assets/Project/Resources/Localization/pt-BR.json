@@ -3223,6 +3223,10 @@
       "text": "Derrote o chefe da região {0}"
     },
     {
+      "key": "pets.incubator.defeatBoss",
+      "text": "Derrote o chefe {0}"
+    },
+    {
       "key": "world.progress",
       "text": "Fases concluídas:"
     },

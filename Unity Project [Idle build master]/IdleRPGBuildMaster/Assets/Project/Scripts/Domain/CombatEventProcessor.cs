@@ -13,7 +13,7 @@ namespace IBM.Domain
         DeathOrRevive = 4,
         EncounterChange = 5
     }
-    public enum CombatEventOrigin { DirectAttack, Periodic, Reactive, Secondary, StateTransition, Overkill }
+    public enum CombatEventOrigin { DirectAttack, Periodic, Reactive, Secondary, StateTransition, Overkill, PetAbility, PetExtraAttack }
 
     public readonly struct CombatEvent
     {

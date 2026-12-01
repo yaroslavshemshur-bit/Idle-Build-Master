@@ -65,7 +65,7 @@ namespace IBM.Application
         {
             if (run == null || combat == null) throw new ArgumentNullException();
             var modifiers = BuildModifiers(run, combat, account, sources, out _);
-            AppendActive(modifiers, combat, sources);
+            AppendActive(modifiers, combat, sources, account);
             AppendCombatBoost(modifiers,account,sources);
             baseline = PrimaryStatProgression.Resolve(run, _balance, account);
             return new CombatStatResolver(baseline, _balance, modifiers, _multipliers, AttackRateFactor(run, combat,sources), hero: true);
@@ -79,8 +79,11 @@ namespace IBM.Application
             var baseline = BuildModifiers(run, new CombatState(), account, null, out bool targetDependent);
             var inputs = new List<(ContentId definition, int stacks)>();
             CombatStatResolver cached = null;
+            long petRevision = -1;
             return combat =>
             {
+                long currentPetRevision = combat.PetBattle?.ModifierRevision ?? 0;
+                if (currentPetRevision != petRevision) { petRevision = currentPetRevision; cached = null; }
                 bool sealedPassive=combat.Actors.Exists(a=>a.IsHero&&!string.IsNullOrEmpty(a.SealedPassive.Value));
                 if (!targetDependent&&!sealedPassive)
                 {
@@ -103,8 +106,9 @@ namespace IBM.Application
                     if (cached != null) return cached;
                 }
                 cached = null;
-                var modifiers = targetDependent||sealedPassive ? BuildModifiers(run, combat, account, null, out _) : new List<StatModifier>(baseline);
-                AppendActive(modifiers, combat, null);
+                var modifiers = targetDependent||sealedPassive||combat.PetBattle?.Abilities.Count>0
+                    ? BuildModifiers(run, combat, account, null, out _) : new List<StatModifier>(baseline);
+                AppendActive(modifiers, combat, null, account);
                 AppendCombatBoost(modifiers,account);
                 return cached = new CombatStatResolver(primary, _balance, modifiers, _multipliers, AttackRateFactor(run, combat), hero: true);
             };
@@ -163,6 +167,9 @@ namespace IBM.Application
         {
             targetDependent = false;
             var modifiers = new List<StatModifier>();
+            var petBonuses = PetBattleState.Passive(account?.Pets, combat);
+            AppendPetModifiers(petBonuses, modifiers, sources);
+            AppendPetWindows(account?.Pets, combat, petBonuses, modifiers, sources);
             // Hero-only base; enemy regeneration continues to use the shared baseline.
             var heroRegen=new ContentId("combat.hero.regen.base");
             if(_balance.Contains(heroRegen))
@@ -296,6 +303,69 @@ namespace IBM.Application
             return modifiers;
         }
 
+        private static void AppendPetModifiers(PetPassiveBonuses bonuses, List<StatModifier> modifiers, List<HeroStatSource> sources)
+        {
+            if (bonuses == null) return;
+            for (int index = (int)PetStat.Strength; index <= (int)PetStat.DamageReduction; index++)
+            {
+                var stat = (PetStat)index;
+                var target = stat switch
+                {
+                    PetStat.Regeneration => CombatStat.RegenPerSecond,
+                    PetStat.CriticalChance => CombatStat.CriticalChance,
+                    PetStat.CriticalDamage => CombatStat.CriticalDamage,
+                    PetStat.DamageReduction => CombatStat.PetDamageReduction,
+                    _ => (CombatStat)(index - 1)
+                };
+                var kind = stat >= PetStat.CriticalChance ? StatModifierKind.Flat : StatModifierKind.Multiplier;
+                Add("nursery", bonuses.Nursery(stat));
+                Add("pet", bonuses.Active(stat));
+                void Add(string source, GameNumber value)
+                {
+                    if (value.IsZero) return;
+                    modifiers.Add(new StatModifier(target, kind, kind == StatModifierKind.Flat ? value : GameNumber.One.Add(value)));
+                    Trace(sources, source, "", modifiers, modifiers.Count - 1);
+                }
+            }
+        }
+
+        private static void AppendPetWindows(PetAccountState account, CombatState combat, PetPassiveBonuses passive,
+            List<StatModifier> modifiers, List<HeroStatSource> sources)
+        {
+            if (combat.PetBattle == null || account?.Catalog == null) return;
+            var chance = (passive?.Nursery(PetStat.CriticalChance) ?? GameNumber.Zero)
+                .Add(passive?.Active(PetStat.CriticalChance) ?? GameNumber.Zero);
+            long now = combat.Time.Microseconds;
+            foreach (var ability in combat.PetBattle.Abilities)
+                if (ability.Active(now) && ability.Definition.HandlerId.Value == "divine_critical")
+                    chance = chance.Add(PetBattleState.Scaled(account, ability, "criticalChanceBonusBp"));
+            foreach (var ability in combat.PetBattle.Abilities)
+            {
+                if (!ability.Active(now)) continue;
+                int start = modifiers.Count;
+                switch (ability.Definition.HandlerId.Value)
+                {
+                    case "limit_break":
+                        var factor = GameNumber.One.Add(PetBattleState.Scaled(account, ability, "primaryStatBonusBp"));
+                        for (int i = 0; i < 4; i++) modifiers.Add(new StatModifier((CombatStat)i, StatModifierKind.Multiplier, factor));
+                        break;
+                    case "divine_critical":
+                        modifiers.Add(new StatModifier(CombatStat.CriticalChance, StatModifierKind.Flat,
+                            PetBattleState.Scaled(account, ability, "criticalChanceBonusBp")));
+                        break;
+                    case "critical_overflow":
+                        modifiers.Add(new StatModifier(CombatStat.CriticalDamage, StatModifierKind.Flat,
+                            chance.Multiply(PetBattleState.Scaled(account, ability, "chanceToDamageConversionBp"))));
+                        break;
+                    case "perfect_guard":
+                        var extra = ability.Factor("blockMultiplierBp").Subtract(GameNumber.One).Multiply(PetBattleState.Scale(account));
+                        modifiers.Add(new StatModifier(CombatStat.Block, StatModifierKind.Multiplier, GameNumber.One.Add(extra)));
+                        break;
+                }
+                Trace(sources, "pet_ability", ability.Definition.Id.Value, modifiers, start, instanceId: ability.InstanceId);
+            }
+        }
+
         private void AddReviewModifiers(ContentId power, RunState run, CombatState combat,
             List<StatModifier> modifiers, ref bool live)
         {
@@ -375,7 +445,7 @@ namespace IBM.Application
             Trace(sources,"effect","boost.title",modifiers,start,condition:"while_active");
         }
 
-        private void AppendActive(List<StatModifier> modifiers, CombatState combat, List<HeroStatSource> sources)
+        private void AppendActive(List<StatModifier> modifiers, CombatState combat, List<HeroStatSource> sources, AccountState account)
         {
             int furyCharges = 0, deftHandCharges = 0;
             foreach (var active in combat.Effects)
@@ -388,11 +458,18 @@ namespace IBM.Application
                     if (effect.Operation != EffectOperation.ModifyStat || active.Stacks <= 0)
                         throw new NotSupportedException("Timed hero effect has no stat evaluator: " + effect.Id);
                     int start=modifiers.Count;
-                    if (effect.Id.Value == EffectDefinition.KineticStrikeBuff)
-                        modifiers.Add(new StatModifier(effect.StatTarget, effect.StatKind, effect.AdditiveMultiplier(active.Stacks)));
-                    else
-                        for (int i = 0; i < active.Stacks; i++)
-                            modifiers.Add(effect.AuthoredModifier);
+                    bool combined = effect.Id.Value == EffectDefinition.KineticStrikeBuff;
+                    var amount = combined ? effect.AdditiveMultiplier(active.Stacks) : effect.Magnitude;
+                    var strength = PetPowerRules.Amplifiable(effect) ?
+                        PetBattleState.Passive(account?.Pets, combat)?.Active(PetStat.PowerStrength) ?? GameNumber.Zero : GameNumber.Zero;
+                    if (!strength.IsZero && combat.Actors.Exists(actor => actor.IsHero && actor.InstanceId == active.SourceActorId))
+                    {
+                        var baseline = effect.StatKind == StatModifierKind.Multiplier ? GameNumber.One : GameNumber.Zero;
+                        amount = baseline.Add(amount.Subtract(baseline).Multiply(GameNumber.One.Add(strength)));
+                    }
+                    var modifier = combined || !strength.IsZero ? new StatModifier(effect.StatTarget, effect.StatKind, amount) : effect.AuthoredModifier;
+                    int count = combined ? 1 : active.Stacks;
+                    for (int i = 0; i < count; i++) modifiers.Add(modifier);
                     Trace(sources,"effect",effect.Id.Value,modifiers,start,condition:"while_active");
                 }
             if (furyCharges > 0)

@@ -298,7 +298,6 @@ namespace IBM.Editor.UI
                 Remaining = status == "open" ? season.ClosesUtc - sampleUtc : null,
                 Depth = depth,
                 Goal = season.GoalDepth,
-                CountsBattles = true,
                 Stage = stage,
                 SeasonYear = switchSeason == null ? null : status == "open" ? 2027 : 2026,
                 StageCount = season.LocationCount,

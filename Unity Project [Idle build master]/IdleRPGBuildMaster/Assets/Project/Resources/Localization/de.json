@@ -3223,6 +3223,10 @@
       "text": "Besiege den Boss der Region {0}"
     },
     {
+      "key": "pets.incubator.defeatBoss",
+      "text": "Besiege Boss {0}"
+    },
+    {
       "key": "world.progress",
       "text": "Stufen abgeschlossen:"
     },

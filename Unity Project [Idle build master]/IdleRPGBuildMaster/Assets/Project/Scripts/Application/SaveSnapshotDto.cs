@@ -204,7 +204,7 @@ namespace IBM.Application
         public string offlineAccountedThroughUtc, offlineResidual, offlineLastOperationId;
         public bool offlineSuspended;
 
-        public static GameSnapshotDto FromState(GameState state, string mechanicalHash)
+        public static GameSnapshotDto FromState(GameState state, string mechanicalHash, PetCatalog petCatalog = null)
         {
             ProgressExpRules.Validate(state.Account);
             if(state.Versions.Schema<7 && state.Account.ProgressExpTier!=0)
@@ -214,6 +214,9 @@ namespace IBM.Application
             if (state.Combat.IsResolving) throw new InvalidOperationException("Cannot serialize an in-flight action.");
             var dto = new GameSnapshotDto
             {
+                pets = state.Versions.Schema >= PetsSchemaVersion
+                    ? PetsDto.From(state.Account.Pets, petCatalog ?? throw new IncompatibleSaveException("Pet catalog required."))
+                    : null,
                 rewards = RewardsDto.From(state.Account.Rewards),
                 shop=ShopSaveDto.From(state),carry=CarrySaveDto.From(state),
                 profileId = state.Account.ProfileId, runId = state.Run.RunId,
@@ -269,6 +272,8 @@ healedBars = N(state.Run.HealedBars), blockedStrikes = state.Run.BlockedStrikes,
                 encounterId = state.Combat.EncounterId.Value, combatTime = S(state.Combat.Time.Microseconds),
                 combatActive = state.Combat.Active, encounterRewardClaimed = state.Combat.EncounterRewardClaimed,
                 expCreditedEnemies = state.Combat.ExpCreditedEnemies.OrderBy(id => id).Select(id => S(id)).ToArray(), expGrantedForKills = N(state.Combat.ExpGrantedForKills),
+                petCreditedEnemies = state.Combat.PetCreditedEnemies?.OrderBy(id => id).Select(id => S(id)).ToArray(),
+                petBattle = AbilityBattleDto.From(state.Combat.PetBattle),
                 nextScheduleSequence = S(state.Combat.NextScheduleSequence), nextActorSequence = S(state.Combat.NextActorSequence),
                 nextEffectSequence = S(state.Combat.NextEffectSequence),
                 actors = new ActorDto[state.Combat.Actors.Count], effects = new EffectInstanceDto[state.Combat.Effects.Count],
@@ -347,12 +352,20 @@ bloodBarrier = N(state.Combat.BloodBarrier), healBarrier = N(state.Combat.HealBa
             return dto;
         }
 
-        public GameState ToState(ContentCatalog catalog, VersionStamp expected, SkinBonusCatalog skinBonuses = null)
+        public GameState ToState(ContentCatalog catalog, VersionStamp expected, SkinBonusCatalog skinBonuses = null,
+            PetCatalog petCatalog = null, RunRulesetCatalog runRulesets = null)
         {
             if (schemaVersion != expected.Schema || rulesVersion != expected.Rules || numericVersion != expected.Numeric ||
                 rngVersion != expected.Rng || contentVersion != expected.Content || mechanicalHash != catalog.MechanicalHash)
                 throw new InvalidOperationException("Save requires explicit schema/content/rules compatibility handling.");
             var account = new AccountState(profileId){RestoredFromSave=true};
+            if (schemaVersion >= PetsSchemaVersion)
+            {
+                if (pets == null || petCatalog == null) throw new IncompatibleSaveException("Pet save data or catalog is missing.");
+                account.Pets = pets.Restore(petCatalog);
+                if (runRulesets != null && runRulesets.TryResolve(runRulesetId, runRulesetRevision, out var ruleset))
+                    account.Pets.ApplyMode(ruleset.Pets);
+            }
             account.SkinCatalogHash=skinCatalogHash;
             account.SkinBonuses=skinBonuses??SkinBonusCatalog.Empty;
             if(gameplaySkinIds!=null)Add(account.Skins.Gameplay,gameplaySkinIds);
@@ -524,6 +537,12 @@ bloodBarrier = N(state.Combat.BloodBarrier), healBarrier = N(state.Combat.HealBa
             }
             if (expCreditedEnemies != null)
                 foreach (var id in expCreditedEnemies) combat.ExpCreditedEnemies.Add(U(id));
+            if (petCreditedEnemies != null && petCreditedEnemies.Length > 0)
+            {
+                combat.PetCreditedEnemies = new HashSet<ulong>(petCreditedEnemies.Select(U));
+                if (combat.PetCreditedEnemies.Count != petCreditedEnemies.Length)
+                    throw new IncompatibleSaveException("Duplicate pet kill receipt.");
+            }
             if (expGrantedForKills != null)
             {
                 bool coefficientPresent = !string.IsNullOrEmpty(expGrantedForKills.coefficient);
@@ -550,6 +569,11 @@ bloodBarrier = N(state.Combat.BloodBarrier), healBarrier = N(state.Combat.HealBa
             foreach (var id in combat.ExpCreditedEnemies)
                 if (!combat.Actors.Exists(actor => !actor.IsHero && actor.InstanceId == id && actor.Life == ActorLifeState.Dead))
                     throw new InvalidOperationException("Credited enemy is absent or alive in save.");
+            combat.PetBattle = petBattle?.Restore(account.Pets, combat);
+            if (combat.PetCreditedEnemies != null && (schemaVersion < PetsSchemaVersion ||
+                combat.PetCreditedEnemies.Any(id => !combat.Actors.Exists(actor =>
+                    !actor.IsHero && actor.InstanceId == id && actor.Life == ActorLifeState.Dead))))
+                throw new IncompatibleSaveException("Invalid pet kill receipt.");
             foreach (var effect in effects)
                 combat.Effects.Add(new EffectInstanceState { InstanceId = U(effect.instanceId), DefinitionId = new ContentId(effect.definitionId),
                     SourceActorId = U(effect.sourceActorId), OwnerActorId = U(effect.ownerActorId),
@@ -857,6 +881,13 @@ bloodBarrier = N(state.Combat.BloodBarrier), healBarrier = N(state.Combat.HealBa
                         ? !EnemyPowerRules.Powers(catalog,actors[entry.Owner.Value]).Contains(new ContentId(power.Split('.')[1]))
                         : !state.Run.OwnedPowers.Contains(powerId)))
                         throw new InvalidOperationException("Unowned Power tick.");
+                }
+                else if (entry.Kind == ScheduledEventKind.PetBoundary)
+                {
+                    var ability = combat.PetBattle?.Find(entry.Owner.Value);
+                    if (ability == null || ability.Definition.Id != entry.DefinitionId || entry.OwnerRevision != 1 ||
+                        (entry.Due.Microseconds != ability.Until && entry.Due.Microseconds < ability.ReadyAt))
+                        throw new InvalidOperationException("Invalid pet scheduler event.");
                 }
                 else if (
                     !actors.TryGetValue(entry.Owner.Value, out var actor) || entry.DefinitionId != actor.DefinitionId ||

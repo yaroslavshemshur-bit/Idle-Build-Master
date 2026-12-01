@@ -3223,6 +3223,10 @@
       "text": "地域{0}のボスを倒す"
     },
     {
+      "key": "pets.incubator.defeatBoss",
+      "text": "ボス{0}を倒す"
+    },
+    {
       "key": "world.progress",
       "text": "完了したステージ:"
     },

@@ -133,7 +133,17 @@ namespace IBM.Application
 
         internal static GameNumber Total(CombatState combat, ActorState hero, SimTime now) =>
             ReviewPowers.CoverAmount(hero, now).Add(ReviewPowers.PlateAmount(hero, now))
-                .Add(combat.BloodBarrier).Add(combat.HealBarrier).Add(combat.GuardBarrier).Add(AgileAmount(hero));
+                .Add(combat.BloodBarrier).Add(combat.HealBarrier).Add(combat.GuardBarrier).Add(AgileAmount(hero))
+                .Add(PetTotal(combat, now));
+
+        private static GameNumber PetTotal(CombatState combat, SimTime now)
+        {
+            var total = GameNumber.Zero;
+            if (combat.PetBattle != null)
+                foreach (var ability in combat.PetBattle.Abilities)
+                    if (ability.Active(now.Microseconds)) total = total.Add(ability.Barrier);
+            return total;
+        }
 
         internal static GameNumber Grant(CombatState combat, ActorState hero, SimTime now,
             GameNumber current, GameNumber amount, GameNumber sourceLimit)
@@ -155,6 +165,9 @@ namespace IBM.Application
             combat.GuardBarrier = Take(combat.GuardBarrier);
             LimitActorBarrier(ReviewPowers.Plate, ReviewPowers.PlateAmount(hero, now));
             LimitActorBarrier(Agile, GameNumber.Min(AgileAmount(hero), hero.MaxHp.Multiply(GameNumber.Create(5, -1))));
+            if (combat.PetBattle != null)
+                foreach (var ability in combat.PetBattle.Abilities)
+                    if (ability.Active(now.Microseconds)) ability.Barrier = Take(ability.Barrier);
 
             GameNumber Take(GameNumber amount)
             {

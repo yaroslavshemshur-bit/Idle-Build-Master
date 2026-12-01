@@ -61,7 +61,9 @@ namespace IBM.Presentation
             if(resetTuning==null)throw new InvalidOperationException("Authored ResetBalanceTuning is required.");
             var skins=Resources.Load<SkinCatalogAsset>("SkinCatalog");
             var seasons=Resources.Load<SeasonCatalogAsset>("SeasonCatalog");
-            var binding = new ProductionCatalogBinding(contentAsset, balanceAsset, ResetTuning.Compile(resetTuning.Compile()),skins,seasons);
+            var pets = Resources.Load<TextAsset>("PetCatalog");
+            if (pets == null) throw new InvalidOperationException("Authored PetCatalog is required.");
+            var binding = new ProductionCatalogBinding(contentAsset, balanceAsset, ResetTuning.Compile(resetTuning.Compile()),skins,seasons,pets);
             Balance = binding.Balance;
             Content = binding.Content;
             var versions = binding.Versions;
@@ -125,11 +127,12 @@ namespace IBM.Presentation
 
         public CommandResult Execute(GameCommand command)
         {
-            bool externalAdvertisement = command is StartAdvertisementCommand start && (!start.WithoutVideo||start.Placement==CombatBoostRules.Placement||start.Placement==RefundResetUpgradesCommand.AdPlacement) ||
+            bool externalAdvertisement = command is StartAdvertisementCommand start && (!start.WithoutVideo||start.Placement==CombatBoostRules.Placement||start.Placement==RefundResetUpgradesCommand.AdPlacement||
+                start.Placement==GameSession.PetIncubationAdPlacement) ||
                 command is AdvertisementCommand ad && ad.Action == AdvertisementAction.Resolve &&
                 ad.Outcome == AdvertisementOutcome.VerifiedSuccess;
             return ExecuteCommand(command, externalAdvertisement || command is ClaimDeveloperGiftCommand || command is RefundResetUpgradesCommand || command is CreditVerifiedCrystalPurchaseCommand ||
-                command is EquipSkinCommand || command is MarkSkinViewedCommand);
+                command is EquipSkinCommand || command is MarkSkinViewedCommand || command is PetCommand);
         }
 
         private CommandResult ExecuteCommand(GameCommand command, bool externalTransaction)

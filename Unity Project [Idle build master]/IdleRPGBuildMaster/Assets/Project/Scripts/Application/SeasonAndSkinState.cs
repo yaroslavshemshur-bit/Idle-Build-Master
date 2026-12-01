@@ -7,7 +7,7 @@ namespace IBM.Application
     public enum SeasonRewardOutcome
     {
         SkinGranted=1, SkinCompensated=2, PowerUnlocked=3,
-        PowerAlreadyUnlocked=4, CrystalsCredited=5
+        PowerAlreadyUnlocked=4, CrystalsCredited=5, EggGranted=6, PetGranted=7, PetCompensated=8
     }
     public sealed class EquipSkinCommand : GameCommand
     {

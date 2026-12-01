@@ -35,7 +35,7 @@ namespace IBM.Tests.EditMode
                 Environment.SetEnvironmentVariable("IBM_TEST_SAVE_DIRECTORY", isolated);
                 Assert.That(LocalSaveLocation.Resolve("unused"), Is.EqualTo(isolated));
                 Environment.SetEnvironmentVariable("IBM_TEST_SAVE_DIRECTORY", null);
-                Assert.That(LocalSaveLocation.Resolve("normal"), Is.EqualTo(Path.Combine("normal", "saves-power-review-nov09-v3")));
+                Assert.That(LocalSaveLocation.Resolve("normal"), Is.EqualTo(Path.Combine("normal", "saves-pets-v2")));
             }
             finally { Environment.SetEnvironmentVariable("IBM_TEST_SAVE_DIRECTORY", before); }
         }

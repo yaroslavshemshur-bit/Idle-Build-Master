@@ -13,6 +13,7 @@ namespace IBM.Application
         public CollectionHistory CollectionHistory {get;internal set;}=new CollectionHistory();
         public AccountRewards Rewards { get; internal set; } = new AccountRewards();
         public ShopState Shop {get;internal set;}=new ShopState();
+        public PetAccountState Pets { get; internal set; } = new PetAccountState();
         public SkinOwnershipState Skins { get; internal set; } = new SkinOwnershipState();
         public SkinBonusCatalog SkinBonuses { get; internal set; } = SkinBonusCatalog.Empty;
         public string SkinCatalogHash { get; internal set; }
@@ -64,6 +65,7 @@ namespace IBM.Application
             CollectionHistory=other.CollectionHistory.Copy();
             ProfileId = other.ProfileId; Rewards=other.Rewards.Copy(); Shop=other.Shop.Copy();ShopCatalog=other.ShopCatalog;Advertisements=other.Advertisements.Copy();
             Skins=other.Skins.Copy();SkinBonuses=other.SkinBonuses;SkinCatalogHash=other.SkinCatalogHash;
+            Pets = other.Pets.Copy();
             RestoredFromSave=other.RestoredFromSave;
             foreach(var season in other.Seasons)Seasons.Add(season.Key,season.Value.Copy());
             CompletedRunCount = other.CompletedRunCount;
@@ -281,6 +283,8 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
         public int MirrorHits { get; internal set; }
         public bool EncounterRewardClaimed { get; internal set; }
         public HashSet<ulong> ExpCreditedEnemies { get; } = new HashSet<ulong>();
+        internal HashSet<ulong> PetCreditedEnemies { get; set; }
+        internal PetBattleState PetBattle { get; set; }
         public GameNumber ExpGrantedForKills { get; internal set; }
         public CombatState Copy()
         {
@@ -294,6 +298,8 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
             copy.FeastExpiries.AddRange(FeastExpiries); copy.RecentKills.AddRange(RecentKills);
             foreach (var tick in DebtTicks) copy.DebtTicks.Add(tick.Key,tick.Value);
             copy.ExpCreditedEnemies.UnionWith(ExpCreditedEnemies);
+            if (PetCreditedEnemies != null) copy.PetCreditedEnemies = new HashSet<ulong>(PetCreditedEnemies);
+            copy.PetBattle = PetBattle?.Copy();
             copy.DownedStartedAt = DownedStartedAt;
             copy.DownedAttackPolicy = DownedAttackPolicy;
             foreach (var actor in Actors) copy.Actors.Add(actor.Copy());
@@ -628,7 +634,8 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
     {
         public GameNumber ExpGranted { get; }
         public IReadOnlyList<ItemInstanceState> Items { get; }
-        public EncounterRewardPlan(GameNumber expGranted, IReadOnlyList<ItemInstanceState> items)
+        internal int BaseItemCount { get; }
+        public EncounterRewardPlan(GameNumber expGranted, IReadOnlyList<ItemInstanceState> items, int? baseItemCount = null)
         {
             if (expGranted.CompareTo(GameNumber.Zero) < 0) throw new ArgumentOutOfRangeException(nameof(expGranted));
             ExpGranted = expGranted;
@@ -637,6 +644,8 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                 foreach (var item in items)
                     copied.Add(item?.Copy() ?? throw new ArgumentException("Reward item is null.", nameof(items)));
             Items = copied.AsReadOnly();
+            BaseItemCount = baseItemCount ?? Items.Count;
+            if (BaseItemCount < 0 || BaseItemCount > Items.Count) throw new ArgumentOutOfRangeException(nameof(baseItemCount));
         }
     }
 
@@ -664,10 +673,19 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
         public GameSession(GameState state, ContentCatalog catalog,ResetTuning resetTuning=null,ShopCatalog shopCatalog=null,
              StatAchievementUnlockPolicy achievements=null,bool progressExpAwards=false,bool expandedStarterPool=false,
              RunRulesetCatalog runRulesets=null,Func<DateTime?> confirmedUtc=null,SkinBonusCatalog skinBonuses=null,
-             IEnumerable<SeasonRewardCatalog> seasonRewards=null)
+             IEnumerable<SeasonRewardCatalog> seasonRewards=null, PetCatalog petCatalog=null, Func<DateTime> petUtcNow=null)
         {
             _state = state?.Copy() ?? throw new ArgumentNullException(nameof(state));
             _catalog = catalog ?? throw new ArgumentNullException(nameof(catalog));
+            _petCatalog = petCatalog;
+            _petUtcNow = petUtcNow ?? (() => DateTime.UtcNow);
+            if ((_state.Versions.Schema >= GameSnapshotDto.PetsSchemaVersion) != (_petCatalog != null))
+                throw new IncompatibleSaveException("The pets catalog does not match the profile format.");
+            if (_petCatalog != null)
+            {
+                _state.Account.Pets.Catalog = _petCatalog;
+                _state.Account.Pets.Validate(_petCatalog);
+            }
             _runRulesets=runRulesets??new RunRulesetCatalog(catalog);
             if(seasonRewards!=null)foreach(var rewards in seasonRewards)
             {
@@ -711,6 +729,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                  activeRewards.RulesetRevision!=activeRuleset.Revision))
                 throw new IncompatibleSaveException("Active season reward revision is unavailable.");
             _state.Run.RulesetHash=activeRuleset.MechanicalHash;
+            _state.Account.Pets.ApplyMode(activeRuleset.Pets);
             if(achievements!=null && (!ReferenceEquals(achievements.Catalog,catalog) || state.Versions.Schema<7))
                 throw new InvalidOperationException("Production achievements require their catalog and expansion schema.");
             _achievements=achievements;
@@ -790,6 +809,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                 if (departure < accounted) departure = accounted;
             }
             draft.Offline.AccountedThroughUtc = departure.ToString("O", CultureInfo.InvariantCulture);
+            ObservePetUtc(draft, departure);
             draft.Offline.FrozenCapSeconds=draft.Account.ShopCatalog.OfflineSeconds(draft.Account.Shop.Offline);
             draft.Offline.Suspended = true;
             draft.Revision = checked(draft.Revision + 1);
@@ -811,6 +831,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
             {
                 var empty = _state.Copy();
                 empty.Offline.AccountedThroughUtc = now.ToString("O", CultureInfo.InvariantCulture);
+                ObservePetUtc(empty, now);
                 empty.Offline.Suspended = false;
                 empty.Revision = checked(empty.Revision + 1);
                 persist?.Invoke(empty);
@@ -836,6 +857,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                 // End this absence without adding time to a prior offer or its residual.
                 var shortAbsence = _state.Copy();
                 shortAbsence.Offline.AccountedThroughUtc = now.ToString("O", CultureInfo.InvariantCulture);
+                ObservePetUtc(shortAbsence, now);
                 shortAbsence.Offline.Suspended = false;
                 shortAbsence.Revision = checked(shortAbsence.Revision + 1);
                 persist?.Invoke(shortAbsence);
@@ -859,11 +881,14 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
             GameNumber exp = GameNumber.Zero;
             int itemCount = 0;
             var batch=new OfflineRewardBatch{StageId=stageId};
+            OfflineCalculation farming = default;
+            EncounterDefinition farmingEncounter = null;
             if (!string.IsNullOrEmpty(stageId.Value))
             {
                 decimal residual = decimal.Parse(draft.Offline.Residual, NumberStyles.Float,
                     CultureInfo.InvariantCulture);
                 var calculation = OfflineCalculator.Calculate(now-through, residual, efficiencyModifier, balance, remainingCap);
+                farming = calculation;
                 clears = calculation.VirtualClears;
                 capped = calculation.CapReached;
                 var stage = _catalog.Stages[stageId];
@@ -880,6 +905,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                         if(_catalog.Encounters[candidate].EnemyIds.Count==maximum){rewardEncounterId=candidate;break;}
                 }
                 var encounter = _catalog.Encounters[rewardEncounterId];
+                farmingEncounter = encounter;
                 var random = Pcg32.Restore(draft.Random.Offline.State, draft.Random.Offline.Increment);
                 for (long i = 0; i < clears; i++)
                 {
@@ -902,6 +928,8 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
             }
             draft.Offline.LastOperationId = "offline:" + through.Ticks.ToString(CultureInfo.InvariantCulture) +
                 ":" + now.Ticks.ToString(CultureInfo.InvariantCulture);
+            GrantOfflineEggs(draft, frozen, traversal, farming, stageId, farmingEncounter, efficiencyModifier, balance,
+                remainingCap, now - through);
             draft.Account.Advertisements.Settle(draft.Offline.LastOperationId,draft.Run.RunId,draft.Offline.FrozenCapSeconds,exp,clears>0);
             if(draft.Account.Advertisements.Offer!=null)
             {
@@ -915,6 +943,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                 if(batch.Clears>0||batch.Items.Count>0)draft.Account.Advertisements.Offer.Batches.Add(batch);
             }
             draft.Offline.AccountedThroughUtc = now.ToString("O", CultureInfo.InvariantCulture);
+            ObservePetUtc(draft, now);
             draft.Offline.Suspended = false;
             draft.Revision = checked(draft.Revision + 1);
             var telemetryBefore = _state;
@@ -1048,11 +1077,15 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                 stats, targets, balance, attackPriority, revivePriority, heroAttackPolicy,
                 bossCycle, effects, attackModifiers, reactions, timedHitEffects, hitTakenActions,
                 onHitControl,draft.Account,!_catalog.Stages[draft.Run.SelectedStageId].IsBossStage,
-                achievements==null?null:(Action<CombatState,GameNumber>)((combat,incoming)=>
+                achievements==null&&_petCatalog==null?null:(Action<CombatState,GameNumber>)((combat,incoming)=>
                 {
                     draft.Combat=combat;
-                    if(achievements.IncludesCe07)draft.Account.CumulativeDamageTaken=draft.Account.CumulativeDamageTaken.Add(incoming);
-                    foreach(var id in achievements.NewlyEligible(draft,true,combatStats))draft.Account.UnlockedPowers.Add(id);
+                    CreditPetKills(draft);
+                    if(achievements!=null)
+                    {
+                        if(achievements.IncludesCe07)draft.Account.CumulativeDamageTaken=draft.Account.CumulativeDamageTaken.Add(incoming);
+                        foreach(var id in achievements.NewlyEligible(draft,true,combatStats))draft.Account.UnlockedPowers.Add(id);
+                    }
                 }));
             var telemetryExpAward=GameNumber.Zero;
             result.PresentationRunId = draft.Run.RunId;
@@ -1169,6 +1202,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                         draft.Combat.Actors.Exists(a => !a.IsHero && a.Life == ActorLifeState.Dead && !draft.Combat.ExpCreditedEnemies.Contains(a.InstanceId))
                             ? draft.Copy() : null;
                     var stepAward = GameNumber.Zero;
+                    var stepPetBonus = GameNumber.Zero;
                     foreach (var actor in draft.Combat.Actors)
                         if (!actor.IsHero && actor.Life == ActorLifeState.Dead && draft.Combat.ExpCreditedEnemies.Add(actor.InstanceId))
                         {
@@ -1183,16 +1217,18 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                             if (oathWeapon != null && oathWeapon.WeaponKills < CatalogHeroStatSnapshotProvider.WeaponKillCap)
                                 oathWeapon.WeaponKills++;
                             stepAward = stepAward.Add(award);
+                            stepPetBonus = stepPetBonus.Add(PetKillExtraExperience(draft.Combat, actor.InstanceId, award));
                             draft.Revision = checked(draft.Revision + 1);
                         }
                     if (allKillsInThisStep && draft.Combat.ExpCreditedEnemies.Count == count)
                         stepAward = budget;
-                    draft.Run.Exp = draft.Run.Exp.Add(stepAward);
-                    telemetryExpAward=telemetryExpAward.Add(stepAward);
+                    draft.Run.Exp = draft.Run.Exp.Add(stepAward.Add(stepPetBonus));
+                    telemetryExpAward=telemetryExpAward.Add(stepAward.Add(stepPetBonus));
                     draft.Combat.ExpGrantedForKills = draft.Combat.ExpGrantedForKills.Add(stepAward);
                     if (priorBuild != null && !stepAward.IsZero) ReconcilePowerBuild(priorBuild, draft);
                 }
             }
+            CreditPetKills(draft);
             if(result.HeroWasDowned&&!draft.Account.HeroWasDowned){draft.Account.HeroWasDowned=true;draft.Revision=checked(draft.Revision+1);}
             foreach(var actor in draft.Combat.Actors)if(actor.IsHero&&actor.Life==ActorLifeState.Downed)draft.Account.HeroWasDowned=true;
             if(achievements!=null)
@@ -1233,6 +1269,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
             if (!_catalog.Stages.TryGetValue(draft.Run.SelectedStageId, out var stage) ||
                 !Contains(stage.EncounterIds, draft.Combat.EncounterId))
                 throw new InvalidOperationException("Cleared encounter is not part of the selected Stage.");
+            CreditPetKills(draft);
             if (stage.IsBossStage && draft.Run.CompletedStages.Contains(stage.Id))
                 throw new InvalidOperationException("Required Boss reward is once per run.");
             bool wasCompleted = draft.Run.CompletedStages.Contains(stage.Id);
@@ -1257,12 +1294,14 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                 if(previousClears+1==StageTraversal.Required(draft.Run,stage,draft.Account))
                     minimumDrops=StageTraversal.FirstRunItemMinimum-(int)earlierDrops;
             }
+            var petLoot = draft.Combat.PetBattle?.Abilities.Count > 0 ? new PetEquipmentLoot(draft) : null;
             var reward = needsPolicy
-                ? minimumDrops>0
-                    ? catalogRewards.Resolve(encounter,draft.Copy(),lootRandom,minimumDrops)
+                ? catalogRewards != null
+                    ? catalogRewards.Resolve(encounter,draft.Copy(),lootRandom,minimumDrops,petLoot)
                     : rewardPolicy.Resolve(encounter, draft.Copy(), lootRandom)
                 : new EncounterRewardPlan(encounter.ExpBudget.Multiply(CollectionRules.FactorNumber(draft.Account,CollectionBonus.Exp)).Multiply(ResetRules.ExpFactor(draft.Account)).Multiply(ProgressExpRules.Factor(draft.Account)).Multiply(CombatBoostRules.Factor(draft.Account)), Array.Empty<ItemInstanceState>());
             if (reward == null) throw new InvalidOperationException("Reward policy returned no plan.");
+            petLoot?.Commit();
             var beforeWallet = draft.Run.OwnedPowers.Contains(new ContentId("N53")) ? draft.Copy() : null;
             var grantedItems = new List<ItemInstanceState>();
             foreach (var item in reward.Items)
@@ -1277,8 +1316,8 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                 ReceiveEquipment(draft,granted);
                 grantedItems.Add(granted.Copy());
             }
-            if(trackFirstRunDrops&&grantedItems.Count>0)
-                draft.Run.FirstRunStageDrops[stage.Id]=Math.Min(StageTraversal.FirstRunItemMinimum,earlierDrops+grantedItems.Count);
+            if(trackFirstRunDrops&&reward.BaseItemCount>0)
+                draft.Run.FirstRunStageDrops[stage.Id]=Math.Min(StageTraversal.FirstRunItemMinimum,earlierDrops+reward.BaseItemCount);
             draft.Random.Loot.State = lootRandom.State;
             // A clear pays only enemies that have no kill credit (for example, an
             // encounter restored from an older save). Earlier kill grants keep the
@@ -1289,12 +1328,18 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                 ? CatalogEncounterRewardPolicy.ComputeExp(encounter, draft, _catalog) : reward.ExpGranted;
             // Tempo is settled at victory after the individual enemies have already paid their base EXP.
             var finalExp = reward.ExpGranted.Subtract(baseClearExp);
+            var finalPetBonus = GameNumber.Zero;
             bool noEarlierCredits = draft.Combat.ExpCreditedEnemies.Count == 0;
             foreach (var actor in draft.Combat.Actors)
                 if (!actor.IsHero && draft.Combat.ExpCreditedEnemies.Add(actor.InstanceId))
-                    finalExp = finalExp.Add(KillShare(baseClearExp, enemyCount, draft.Combat.ExpCreditedEnemies.Count - 1));
+                {
+                    var share = KillShare(baseClearExp, enemyCount, draft.Combat.ExpCreditedEnemies.Count - 1);
+                    finalExp = finalExp.Add(share);
+                    finalPetBonus = finalPetBonus.Add(PetKillExtraExperience(draft.Combat, actor.InstanceId, share));
+                }
             if (noEarlierCredits) finalExp = reward.ExpGranted;
-            draft.Run.Exp = draft.Run.Exp.Add(finalExp);
+            draft.Run.Exp = draft.Run.Exp.Add(finalExp.Add(finalPetBonus));
+            CreditAstralFortune(draft, stage, EndlessProgression.RewardDepth(encounter, draft));
             if (beforeWallet != null) ReconcilePowerBuild(beforeWallet, draft);
             draft.Combat.ExpGrantedForKills = draft.Combat.ExpGrantedForKills.Add(finalExp);
             CollectionRules.Credit(draft,stage,grantedItems);
@@ -1310,6 +1355,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                     draft.Run.PendingPowerChoiceMilestones.Add(choice.Id);
                     milestones.Add(choice);
                 }
+                GrantPetMilestone(draft, "endless", EndlessProgression.RewardDepth(encounter, draft));
                 EndlessProgression.Credit(draft);
                 var beforeEndlessSkin=draft.Copy();
                 if(GrantEndlessBaseSkin(draft))ReconcileSkinBuild(beforeEndlessSkin,draft);
@@ -1344,6 +1390,8 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
 
                 draft.Account.Rewards.Boss(draft.Run.RunId);
                 draft.Account.DefeatedBosses.Add(stage.Id);
+                if (_petCatalog != null) GrantPetMilestone(draft, "campaign", PetChapter(draft, stage));
+                UnlockPetNestForBoss(draft, stage);
                 var beforeBossSkin=draft.Copy();
                 if(GrantBossBaseSkin(draft,stage))ReconcileSkinBuild(beforeBossSkin,draft);
                 if (stage.Id == EndlessContent.GateId) ReviewPowers.UnlockAfterEndless(draft.Account, _catalog);
@@ -1572,6 +1620,9 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
             if (generationRandom != null) draft.Random.Combat = generationRandom.Copy();
             EnemyPowerRules.Record(_catalog,draft.Run,prepared);
             draft.Combat = carry ? effects.CarryHeroEffects(_state.Combat, prepared, draft.Run, draft.Account) : prepared.Copy();
+            PetBattleState.Sync(draft.Combat, draft.Account.Pets);
+            if (draft.Combat.PetBattle?.Abilities.Count > 0)
+                HeroBarrierPool.Clamp(draft.Combat, draft.Combat.Actors.Find(actor => actor.IsHero), draft.Combat.Time);
             foreach (var actor in prepared.Actors) if (!actor.IsHero && !EndlessContent.IsEnemy(actor.DefinitionId)) draft.Account.SeenEnemyModels.Add(actor.DefinitionId);
 
             foreach (var cooldown in _state.Combat.PowerCooldowns)
@@ -1623,6 +1674,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
             BalanceCatalog purchaseBalance, IPrimaryStatTransitionPolicy primaryStatTransition,out GameNumber confirmedTelemetryCost)
         {
             confirmedTelemetryCost=GameNumber.Zero;
+            if (command is PetCommand pet) return ApplyPet(draft, pet);
             if(command is AcknowledgeTutorialCommand tutorial)return AcknowledgeTutorial(draft,tutorial);
             if(command is EquipSkinCommand skinEquip)return draft.Account.Skins.Equip(skinEquip.SkinId)?null:"SkinNotOwned";
             if(command is MarkSkinViewedCommand skinViewed)
@@ -1669,6 +1721,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                 draft.Account.DiscoveredStages.Add(_catalog.StartingStageId);
                 draft.Run = new RunState(reset.NewRunId, _catalog.StartingStageId)
                     {RulesetHash=_runRulesets.Standard.MechanicalHash};
+                draft.Account.Pets.ApplyMode(_runRulesets.Standard.Pets);
                 draft.Combat = new CombatState();
                 draft.Random = SessionRandomState.Create(reset.RootSeed);
                 draft.Offline = new OfflineAccountingState
@@ -1687,7 +1740,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                 if (!_catalog.Stages.ContainsKey(select.StageId)) return "UnknownStage";
                 if (!IsAccessible(draft.Run, select.StageId)) return "StageNotAccessible";
                 if (draft.Combat.Active && select.StageId != draft.Run.SelectedStageId)
-                    draft.Combat = new CombatState { Time = draft.Combat.Time };
+                    draft.Combat = new CombatState { Time = draft.Combat.Time, PetBattle = draft.Combat.PetBattle?.Carry() };
                 draft.Run.SelectedStageId = select.StageId;
                 return null;
             }

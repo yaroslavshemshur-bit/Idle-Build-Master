@@ -95,6 +95,12 @@ namespace IBM.Presentation
         public void ShowAdPrivacyOptions() => adMob?.ShowPrivacyOptions();
         public ShopQuote ReadConfirmedShopQuote(string product)=>Session?.QuoteShop(product);
         public AdvertisementRewards ReadConfirmedAdvertisements()=>Session?.ReadAdvertisements()??new AdvertisementRewards();
+        public void StartPetIncubationAdvertisement(ulong incubationId)
+        {
+            if (Session == null || Advertisements == null || incubationId == 0) return;
+            _ = Advertisements.Start(Session.CurrentProfileId, Session.CurrentRunId, GameSession.PetIncubationAdPlacement,
+                incubationId.ToString(System.Globalization.CultureInfo.InvariantCulture));
+        }
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
         sealed class DevelopmentAdvertisementProvider : IAdvertisementProvider
         {

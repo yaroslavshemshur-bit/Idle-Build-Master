@@ -100,7 +100,8 @@ namespace IBM.Application
             }
 
             private bool WardBlocks(ActorState source, ActorState target, ContentId effect) =>
-                source.IsHero != target.IsHero && Abilities != null && !Positive(Abilities.Effects[effect]) && MoltWard.Consume(target);
+                source.IsHero != target.IsHero && Abilities != null && !Positive(Abilities.Effects[effect]) &&
+                (PetDebuffImmune(source, target) || MoltWard.Consume(target));
 
             private void AddMoltWard(ActorState actor, ScheduledEvent tick)
             {
@@ -117,6 +118,7 @@ namespace IBM.Application
                     (definition.StatKind != StatModifierKind.Multiplier || definition.Magnitude.CompareTo(GameNumber.One) > 0))
                     duration = checked(duration * 3 / 2);
                 if (owner.IsHero!=source.IsHero && OwnerHas(owner,"N25")) duration /= 2;
+                duration = PetEffectDuration(duration, definition, source, owner);
                 var applied=_effects.ApplyInPlace(_combat,_scheduler,id,source.InstanceId,owner.InstanceId,new SimDuration(duration));ObserveTelemetryStackPeaks();return applied;
             }
 
@@ -204,14 +206,14 @@ namespace IBM.Application
 
             private void ApplySilence(ActorState source, ActorState target)
             {
-                if (MoltWard.Consume(target)) return;
-                target.SilencedUntil = _scheduler.Now.Add(SimDuration.FromSeconds(10));
+                if (PetDebuffImmune(source, target) || MoltWard.Consume(target)) return;
+                target.SilencedUntil = _scheduler.Now.Add(new SimDuration(ExtendPetDebuff(10_000_000, source, target)));
                 ScheduleDebuffEcho(source,target,"silence");
             }
 
             private void ApplyBleed(ActorState source, ActorState target, GameNumber packet)
             {
-                if (packet.IsZero || MoltWard.Consume(target)) return;
+                if (packet.IsZero || PetDebuffImmune(source, target) || MoltWard.Consume(target)) return;
                 var due = _scheduler.Now.Add(SimDuration.FromSeconds(1));
                 if (source.IsHero)
                 {
@@ -305,9 +307,11 @@ namespace IBM.Application
 
             private void StunActor(ActorState actor,SimDuration duration, bool wardChecked = false, ActorState source = null)
             {
+                if (PetDebuffImmune(source, actor)) return;
                 var until = _scheduler.Now.Add(duration);
                 if (actor.StunnedUntil.CompareTo(until) >= 0) return;
                 if (!wardChecked && MoltWard.Consume(actor)) return;
+                until = _scheduler.Now.Add(new SimDuration(ExtendPetDebuff(duration.Microseconds, source, actor)));
                 actor.StunnedUntil = until;
                 if (source != null && OwnerHas(source,"N08")) RefreshStat("N08.vulnerable",source,actor);
                 _scheduler.SuspendPending(e => e.Kind == ScheduledEventKind.Attack && e.Owner.Value == actor.InstanceId);

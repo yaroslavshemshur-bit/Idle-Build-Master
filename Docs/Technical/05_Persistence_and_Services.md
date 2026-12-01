@@ -282,6 +282,8 @@ The evaluator must retain fractional clear progress so splitting one absence int
 
 Apply a reward plan only to the matching revision/assignment, atomically with its RNG state and `accountedThrough` cursor. Retrying the same operation returns the stored result rather than rolling again.
 
+When offline traversal advances the run, replace the encounter and preserve its simulation time. Run-level power charges use that clock for recent kills and Feast expiries. Resume combat at the saved simulation time, without adding elapsed wall-clock time.
+
 Acknowledging the Offline Rewards UI is separate from granting the rewards. Dismiss/reopen cannot grant twice.
 
 If offline gains unlock permanent effects, those effects activate only after the offline reward transaction. They do not retroactively alter the same offline period or the frozen combat state.

@@ -90,6 +90,8 @@ namespace IBM.Application
             }
             var combat = new CombatState(encounterId, state.Combat.Time, actors) {
                 Collections=new CollectionCombatRecord {StartedAt=state.Combat.Time.Microseconds}, StartHp = heroStats.MaxHp };
+            combat.PetBattle = state.Combat.PetBattle?.Carry();
+            PetBattleState.Sync(combat, state.Account.Pets);
             if (state.Run.OwnedPowers.Contains(new ContentId("N03"))) ReviewPowers.StartCover(combat.Actors[0],combat.Time);
             if (state.Run.OwnedPowers.Contains(new ContentId("N72")))
             {

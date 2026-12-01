@@ -57,7 +57,8 @@ namespace IBM.Application
             if(Attempt!=null)
             {
                 if(Attempt.Sequence!=AttemptSequence||Attempt.Sequence<=0||Attempt.Id!=AttemptId(profile,AttemptSequence)||Attempt.ProfileId!=profile||
-                    (Attempt.Placement!="offline.exp"&&Attempt.Placement!="reset.carry"&&Attempt.Placement!=RefundResetUpgradesCommand.AdPlacement&&Attempt.Placement!="combat.revive"&&Attempt.Placement!=CombatBoostRules.Placement&&Attempt.Placement!="daily.crystals")||!Enum.IsDefined(typeof(AdvertisementState),Attempt.State)||string.IsNullOrEmpty(Attempt.RunId)||Attempt.Pending&&Attempt.RunId!=run)
+                    (Attempt.Placement!="offline.exp"&&Attempt.Placement!="reset.carry"&&Attempt.Placement!=RefundResetUpgradesCommand.AdPlacement&&Attempt.Placement!="combat.revive"&&Attempt.Placement!=CombatBoostRules.Placement&&Attempt.Placement!="daily.crystals"&&
+                     Attempt.Placement!=GameSession.PetIncubationAdPlacement)||!Enum.IsDefined(typeof(AdvertisementState),Attempt.State)||string.IsNullOrEmpty(Attempt.RunId)||Attempt.Pending&&Attempt.RunId!=run)
                     throw new InvalidOperationException("Invalid advertisement attempt.");
                 if(Attempt.Placement=="offline.exp")
                 {
@@ -69,6 +70,13 @@ namespace IBM.Application
                 {if(!DateTime.TryParseExact(Attempt.TargetId,"yyyy-MM-dd",System.Globalization.CultureInfo.InvariantCulture,System.Globalization.DateTimeStyles.None,out _)||Attempt.Reward!=null)throw new InvalidOperationException("Invalid daily target.");}
                 else if(Attempt.Placement=="combat.revive")
                 {if(string.IsNullOrEmpty(Attempt.TargetId)||Attempt.Reward!=null)throw new InvalidOperationException("Invalid revive target.");}
+                else if (Attempt.Placement == GameSession.PetIncubationAdPlacement)
+                {
+                    if (!ulong.TryParse(Attempt.TargetId, System.Globalization.NumberStyles.None,
+                        System.Globalization.CultureInfo.InvariantCulture, out ulong incubationId) ||
+                        incubationId == 0 || Attempt.Reward != null)
+                        throw new InvalidOperationException("Invalid incubation advertisement target.");
+                }
                 else if(Attempt.TargetId!=Attempt.RunId||Attempt.Reward!=null)throw new InvalidOperationException("Invalid run advertisement target.");
             }
         }
@@ -177,6 +185,10 @@ namespace IBM.Application
                 if(!CombatBoostRules.ValidStart(c.UtcTicks))return "InvalidBoostTime";
                 if(CombatBoostRules.Active(draft.Account))return "CombatBoostActive";
             }
+            else if (c.Placement == PetIncubationAdPlacement)
+            {
+                if (PetAdNest(draft, c.SettlementId, c.UtcTicks) < 0) return "IncubationAdUnavailable";
+            }
             else if(c.Placement!="offline.exp")return "InvalidAdPlacement";
             else if(offer==null||offer.SettlementId!=c.SettlementId||offer.RunId!=c.RunId||offer.Sequence<=ads.PaidSettlementSequence)return "OfflineOfferExpired";
             if(c.WithoutVideo)
@@ -187,6 +199,7 @@ namespace IBM.Application
                 else if(c.Placement=="reset.carry")draft.Run.TemporaryCarry=true;
                 else if(c.Placement==RefundResetUpgradesCommand.AdPlacement)return RefundResetUpgrades(draft,c.SettlementId,transition,false);
                 else if(c.Placement==CombatBoostRules.Placement)ads.CombatBoostExpiresUtcTicks=checked(c.UtcTicks+CombatBoostRules.DurationTicks);
+                else if (c.Placement == PetIncubationAdPlacement) GrantPetIncubationAdvertisement(draft, c.SettlementId, c.UtcTicks);
                 else
                 {
                     GrantOfflineReward(draft,offer,true);
@@ -277,6 +290,8 @@ namespace IBM.Application
                         if(CombatBoostRules.Active(draft.Account))return "CombatBoostActive";
                         ads.CombatBoostExpiresUtcTicks=checked(c.UtcTicks+CombatBoostRules.DurationTicks);
                     }
+                    else if (a.Placement == PetIncubationAdPlacement)
+                        GrantPetIncubationAdvertisement(draft, a.TargetId, c.UtcTicks);
                     else
                     {
                         if(a.Reward.Sequence<=ads.PaidSettlementSequence)return "AdAlreadyPaid";

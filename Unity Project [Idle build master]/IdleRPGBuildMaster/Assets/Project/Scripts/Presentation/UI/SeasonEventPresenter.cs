@@ -182,7 +182,6 @@ namespace IBM.Presentation.UI
                     StageCount = season.LocationCount,
                     Depth = season.HighestOnlineDepth,
                     Goal = season.GoalDepth,
-                    CountsBattles = season.StageMilestones.Count > 0,
                     Milestones = BuildMilestones(theme, season, season.HighestOnlineDepth)
                 };
             }

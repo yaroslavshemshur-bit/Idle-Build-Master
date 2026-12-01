@@ -49,7 +49,7 @@ namespace IBM.Application
             {
                 var stage = catalog.Stages[stageId];
                 var location = stage.LocationId;
-                if (rules.BattleProgress && stage.IsBossStage) milestones.Add(rules.DepthAt(catalog,stage,1,1));
+                if (rules.BossMilestoneInterval > 0 && stage.IsBossStage) milestones.Add(rules.DepthAt(catalog,stage,1,1));
                 if (locations.Count == 0 || locations[locations.Count - 1] != location) locations.Add(location);
                 if (CurrentRun && stageId == run.SelectedStageId) CurrentStage = locations.Count;
             }

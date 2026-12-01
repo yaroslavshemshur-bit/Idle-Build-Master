@@ -15,7 +15,7 @@ MonoBehaviour:
   includeWinterCampaign: 1
   events:
   - eventId: event.winter
-    baseRevision: 3
+    baseRevision: 4
     maximumEntryDays: 42
     baseRouteStageIds: []
     baseRewards:
