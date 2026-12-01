@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
+using System.Text.RegularExpressions;
 using IBM.Application;
 using IBM.Domain;
 using TMPro;
@@ -21,9 +23,10 @@ namespace IBM.Presentation.UI
             NestArt(summary, shownNest.Egg, .025f, .17f, .42f, .93f);
             Label(summary, EggName(shownNest.Egg), 43, .40f, .73f, .976f, .97f);
             Label(summary, T("До вылупления осталось", "Time until hatching"), CaptionText, .415f, .52f, .976f, .74f);
-            var clockBox = Panel(summary, blueButton, "Countdown", .434f, .215f, .96f, .515f);
+            var clockBox = Panel(summary, inset, "Countdown", .434f, .215f, .96f, .515f, new Color(.89f, .93f, .96f));
             Picture(clockBox, window.clockIcon, "Clock", .05f, .14f, .21f, .86f);
-            var clock = Label(clockBox, "", 56, .225f, 0, .98f, 1, Color.white);
+            var clock = Label(clockBox, "", 56, .225f, 0, .98f, 1, new Color(.14f, .25f, .38f));
+            clock.textWrappingMode = TextWrappingModes.NoWrap;
             var progress = Progress(summary, .04f, .07f, .96f, .185f);
             var acceleration = Panel(body, inset, "Acceleration", .015f, .315f, .985f, .632f);
             Label(acceleration, T("Ускорение инкубации", "Speed up incubation"), SectionText, .028f, .765f, .975f, .985f, Ink, TextAlignmentOptions.MidlineLeft);
@@ -47,8 +50,7 @@ namespace IBM.Presentation.UI
             {
                 if (ValidIncubation() && Commit(PetAction.Skip, slot, incubationId)) Back();
             });
-            Picture((RectTransform)skipButton.button.transform, window.shared.Sprite("crystal"), "Crystal", .06f, .10f, .29f, .90f);
-            LowerWindowLayout.Bounds(skipButton.text.rectTransform, .31f, 0, .97f, 1);
+            GroupCrystalPrice(skipButton.button, skipButton.text);
             var local = Panel(body, inset, "Local upgrade", .015f, .058f, .985f, .297f);
             Label(local, T("Уровень инкубатора", "Incubator level"), 44, .025f, .68f, .78f, .98f, Ink, TextAlignmentOptions.MidlineLeft);
             var localLevel = Label(local, "", 44, .78f, .68f, .975f, .98f);
@@ -66,7 +68,7 @@ namespace IBM.Presentation.UI
                 var remaining = window.NestTime(slot);
                 var duration = PetScreenQuery.IncubationDuration(Catalog, Account, slot, nest.Egg);
                 var availability = adState?.Invoke(incubationId) ?? default;
-                clock.text = PetsWindow.FormatTime(remaining);
+                clock.text = ClockLabel(remaining);
                 Fill(progress, 1 - remaining.TotalSeconds / Math.Max(.001, duration.TotalSeconds));
                 int left = Math.Max(0, tuning.MaxAds - nest.AdsUsed);
                 adsLeft.text = T("Доступно: ", "Available: ") + left + "/" + tuning.MaxAds;
@@ -117,20 +119,9 @@ namespace IBM.Presentation.UI
                     tick?.Invoke();
                 }
             });
-            var priceGroup = Node("Upgrade with price", (RectTransform)buy.button.transform, .04f, .055f, .96f, .945f);
-            var flow = priceGroup.gameObject.AddComponent<HorizontalLayoutGroup>();
-            flow.spacing = 14;
-            flow.childAlignment = TextAnchor.MiddleCenter;
-            flow.childControlHeight = flow.childControlWidth = true;
-            flow.childForceExpandHeight = true;
-            flow.childForceExpandWidth = false;
-            buy.text.rectTransform.SetParent(priceGroup, false);
             buy.text.text = T("Улучшить", "Upgrade");
-            buy.text.textWrappingMode = TextWrappingModes.NoWrap;
-            var crystal = Picture(priceGroup, window.shared.Sprite("crystal"), "Crystal", 0, .09f, 1, .91f);
-            crystal.gameObject.AddComponent<LayoutElement>().preferredWidth = 47;
-            var price = Label(priceGroup, "", ActionText, 0, 0, 1, 1);
-            price.textWrappingMode = TextWrappingModes.NoWrap;
+            var price = Label((RectTransform)buy.button.transform, "", ActionText, 0, 0, 1, 1);
+            GroupCrystalPrice(buy.button, price, buy.text);
             var maximum = Label(body, T("Макс. уровень", "Max level"), 48, .15f, BodyY(FooterActionBottom),
                 .85f, BodyY(FooterActionBottom + FooterActionHeight), Green);
             tick = () =>
@@ -158,7 +149,29 @@ namespace IBM.Presentation.UI
         private string Reduction(int level) => "−" + Number(Catalog.Incubation.LocalReductionBp * level / 100d) + "%";
         private static string DurationLabel(TimeSpan duration) =>
             duration.Ticks % TimeSpan.TicksPerHour == 0 && duration > TimeSpan.Zero
-                ? Number(duration.TotalHours) + T(" ч", " h") : PetsWindow.FormatTime(duration);
+                ? Number(duration.TotalHours) + JoinUnits(T(" ч", " h")) : ClockLabel(duration);
+        private static string ClockLabel(TimeSpan duration) =>
+            Regex.Replace(PetsWindow.FormatTime(duration), @"(?<=\d) (?=(?:ч|м|с|h|m|s)\b)", "\u00a0");
+
+        private void GroupCrystalPrice(Button button, TMP_Text price, TMP_Text action = null)
+        {
+            var row = Node("Centered crystal price", (RectTransform)button.transform, .04f, .055f, .96f, .945f);
+            var flow = row.gameObject.AddComponent<HorizontalLayoutGroup>();
+            flow.spacing = 12;
+            flow.childAlignment = TextAnchor.MiddleCenter;
+            flow.childControlHeight = flow.childControlWidth = true;
+            flow.childForceExpandHeight = true;
+            flow.childForceExpandWidth = false;
+            if (action)
+            {
+                action.rectTransform.SetParent(row, false);
+                action.textWrappingMode = TextWrappingModes.NoWrap;
+            }
+            var crystal = Picture(row, window.shared.Sprite("crystal"), "Crystal", 0, 0, 1, 1);
+            crystal.gameObject.AddComponent<LayoutElement>().preferredWidth = 47;
+            price.rectTransform.SetParent(row, false);
+            price.textWrappingMode = TextWrappingModes.NoWrap;
+        }
 
         private void NestArt(RectTransform parent, PetRarity egg, float x, float y, float right, float top)
         {
@@ -257,13 +270,13 @@ namespace IBM.Presentation.UI
             }
             else
             {
-                float target = 0;
+                var rowStarts = new List<float>(max);
                 int next = Math.Min(level + 1, max);
                 foreach (var reward in Catalog.Nursery)
                 {
                     bool secondSlot = reward.Lifetime == Catalog.SecondPetLifetime;
                     bool upcoming = next == reward.Level && level < max;
-                    if (next == reward.Level) target = y;
+                    rowStarts.Add(y);
                     var row = Line(content, ref y, secondSlot ? 183 : 96, inset);
                     if (upcoming) row.GetComponent<Image>().color = new Color(1, .91f, .63f);
                     var badge = Panel(row, inset, "Reward level", .022f, .14f, .133f, .86f, upcoming ? new Color(1,.86f,.49f) : null);
@@ -282,7 +295,17 @@ namespace IBM.Presentation.UI
                 content.sizeDelta = new Vector2(0, y);
                 Canvas.ForceUpdateCanvases();
                 float range = Mathf.Max(0, y - scroll.viewport.rect.height);
-                scroll.verticalNormalizedPosition = range > 0 ? 1 - Mathf.Clamp01((target - 86) / range) : 1;
+                float target = rowStarts[Mathf.Max(0, next - 2)];
+                if (target > range)
+                {
+                    // Reserve only enough space after the last reward for an aligned initial view.
+                    target = rowStarts.Find(startOfRow => startOfRow >= range);
+                    y += target - range;
+                    range = target;
+                    content.sizeDelta = new Vector2(0, y);
+                    Canvas.ForceUpdateCanvases();
+                }
+                scroll.verticalNormalizedPosition = range > 0 ? 1 - target / range : 1;
             }
             content.sizeDelta = new Vector2(0, y);
         }

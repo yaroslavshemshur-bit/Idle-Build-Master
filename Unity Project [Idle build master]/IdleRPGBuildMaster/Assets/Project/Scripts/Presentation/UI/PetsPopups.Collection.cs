@@ -51,8 +51,9 @@ namespace IBM.Presentation.UI
             if (!eggCountMaterial)
             {
                 eggCountMaterial = new Material(window.shared.font.material) { name = "Egg count outline" };
-                eggCountMaterial.SetFloat(ShaderUtilities.ID_OutlineWidth, .23f);
-                eggCountMaterial.SetColor(ShaderUtilities.ID_OutlineColor, new Color(.19f,.10f,.12f));
+                eggCountMaterial.EnableKeyword("OUTLINE_ON");
+                eggCountMaterial.SetFloat(ShaderUtilities.ID_OutlineWidth, .17f);
+                eggCountMaterial.SetColor(ShaderUtilities.ID_OutlineColor, new Color(.12f,.07f,.08f));
             }
             for (int i = 0; i < rims.Length; i++)
             {
@@ -75,6 +76,7 @@ namespace IBM.Presentation.UI
                 eggs[i] = Picture(tile, window.eggSprites[i], EggName(rarity), .085f, .09f, .915f, .96f);
                 counts[i] = Label(tile, "", 42, .045f, .028f, .95f, .40f, Color.white, TextAlignmentOptions.MidlineRight);
                 counts[i].fontSharedMaterial = eggCountMaterial;
+                counts[i].UpdateMeshPadding();
                 counts[i].textWrappingMode = TextWrappingModes.NoWrap;
             }
             tick = () =>

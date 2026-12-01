@@ -14,9 +14,8 @@ namespace IBM.Presentation.UI
         {
             if (!Account.Instances.TryGetValue(route.Id, out var pet)) return (.75f, .48f);
             if (pet.AbilityId != default || pet.Traits.Count != 0) return (.75f, .78f);
-            float ratio = overlay.rect.width / Mathf.Max(overlay.rect.height, 1);
             bool extra = route.Page == Page.Reward || Catalog.Pets[pet.DefinitionId].Bonuses.Count > 1;
-            return (.75f, Mathf.Clamp((extra ? 1.15f : .87f) * ratio, .40f, .64f));
+            return (.75f, ContentHeight(extra ? 1242 : 940));
         }
 
         private void BuildDetail()
@@ -129,24 +128,27 @@ namespace IBM.Presentation.UI
                 pattern = string.Join("\n", ability.Parameters.Select(p => Humanize(p.Key) + ": {" + p.Key + "}"));
                 if (ability.DurationSeconds > 0) pattern += "\n" + T("Длительность: ", "Duration: ") + "{duration}";
             }
-            return Regex.Replace(pattern, @"\{(\w+)\}", match =>
+            return Regex.Replace(pattern, @"\{(\w+)\}([ \u00a0]+(?:сек\.|sec\.|HP\b|ОЗ\b))?", match =>
             {
                 var key = match.Groups[1].Value;
-                if (key == "duration") return Number(ability.DurationSeconds) + T(" сек.", " sec");
+                if (key == "duration") return Number(ability.DurationSeconds) + JoinUnits(T(" сек.", " sec"));
                 if (!ability.Parameters.TryGetValue(key, out int basis)) return match.Value;
                 bool bp = key.EndsWith("Bp", StringComparison.Ordinal);
                 double divisor = bp ? 100 : 1;
                 string unit = bp ? key == "criticalChanceBonusBp" ? T(" п.п.", " pp") : "%" : "";
-                return Delta(basis / divisor, PetScreenQuery.AbilityParameter(Account, ability, key) / divisor, unit);
+                return Delta(basis / divisor, PetScreenQuery.AbilityParameter(Account, ability, key) / divisor, unit + match.Groups[2].Value);
             });
         }
 
         private Sprite AbilityIcon(PetAbilityDefinition ability) =>
             Skin("PetsUI/Abilities/" + ability.Id.Value) ?? window.lightningIcon;
 
-        private static string Delta(double basis, double effective, string suffix) =>
-            Number(basis) + suffix + (Math.Abs(basis - effective) < .00001 ? "" :
-                " → <color=#217813>" + Number(effective) + suffix + "</color>");
+        private static string Delta(double basis, double effective, string suffix)
+        {
+            string units = JoinUnits(suffix);
+            return Number(basis) + units + (Math.Abs(basis - effective) < .00001 ? "" :
+                " → <color=#217813>" + Number(effective) + units + "</color>");
+        }
 
         private RectTransform Line(RectTransform target, ref float y, float height, Sprite sprite = null)
         {

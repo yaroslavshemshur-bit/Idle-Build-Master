@@ -223,8 +223,8 @@ namespace IBM.Presentation.UI
             }
             var size = route.Page switch
             {
-                Page.Egg => (.84f, .43f), Page.Incubation => (.84f, .60f),
-                Page.Upgrade => (.81f, .54f), Page.Replace => (.75f, .39f),
+                Page.Egg => (.84f, ContentHeight(826)), Page.Incubation => (.84f, ContentHeight(1152)),
+                Page.Upgrade => (.81f, ContentHeight(1037)), Page.Replace => (.75f, ContentHeight(749)),
                 Page.Pet or Page.Reward => DetailSize(), _ => (.85f, .76f)
             };
             boxWidth = size.Item1;
@@ -258,6 +258,13 @@ namespace IBM.Presentation.UI
         }
 
         private float boxWidth, boxHeight;
+
+        private float ContentHeight(float designHeight)
+        {
+            // Compact forms have fixed content budgets at the reference UI width.
+            const float referenceWidth = 1080;
+            return Mathf.Min(.88f, designHeight * overlay.rect.width / (referenceWidth * Mathf.Max(1, overlay.rect.height)));
+        }
 
         private static RectTransform Node(string name, RectTransform parent, float x, float y, float right, float top)
         {
@@ -311,6 +318,7 @@ namespace IBM.Presentation.UI
             var rect = Panel(parent, styled ? surface : sprite, "Button", x, y, right, top);
             var image = rect.GetComponent<Image>();
             if (styled) image.pixelsPerUnitMultiplier = 1.85f;
+            if (sprite == gold || sprite == blueButton) rect.gameObject.AddComponent<PetsPopupButtonDepth>();
             image.raycastTarget = true;
             var button = rect.gameObject.AddComponent<Button>();
             button.targetGraphic = image;
@@ -330,6 +338,8 @@ namespace IBM.Presentation.UI
         }
 
         private float BodyY(float pixels) => pixels / Mathf.Max(1, body.rect.height);
+
+        private static string JoinUnits(string suffix) => suffix.Replace(' ', '\u00a0');
 
         private (Button button, TMP_Text text) Footer(string label, Action action) =>
             Button(body, gold, label, .135f, BodyY(FooterActionBottom), .865f,
@@ -398,7 +408,7 @@ namespace IBM.Presentation.UI
         private string BonusValue(PetStat stat, double value)
         {
             bool points = stat is PetStat.CriticalChance or PetStat.CriticalDamage;
-            return (stat == PetStat.CooldownReduction ? "−" : "+") + Number(value) + (points ? T(" п.п.", " pp") : "%");
+            return (stat == PetStat.CooldownReduction ? "−" : "+") + Number(value) + (points ? JoinUnits(T(" п.п.", " pp")) : "%");
         }
         private static string StatName(PetStat stat) => stat switch
         {
