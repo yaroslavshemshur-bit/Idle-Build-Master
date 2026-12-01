@@ -101,6 +101,7 @@ namespace IBM.Presentation.UI
             float aspect = shell.rect.height / Mathf.Max(1, shell.rect.width);
             float tall = Mathf.InverseLerp(16f / 9, 2622f / 1206, aspect);
             LowerWindowLayout.Bounds(window.panel, .022f, bottom, .978f, Mathf.Lerp(.875f, .865f, tall));
+            CanvasDimmer.Fit(window.inputBlocker);
             CanvasDimmer.Fit(window.shade, window.panel);
             window.Fit(aspect);
         }

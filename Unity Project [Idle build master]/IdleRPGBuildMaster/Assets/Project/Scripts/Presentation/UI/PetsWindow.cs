@@ -21,11 +21,13 @@ namespace IBM.Presentation.UI
             public Image[] pips;
         }
 
-        public RectTransform panel, shade, header, progress, bonuses, meadow, collectionHeader, filters, inventory, incubators;
+        public RectTransform panel, shade, inputBlocker, header, progress, bonuses, meadow, collectionHeader, filters, inventory, incubators;
         public RectTransform bonusContent, gridContent;
-        public Button close, exchange, information;
+        public Button close, exchange, information, lockedSlot;
         public TMP_Text title, level, progressText, bonusTitle, collectionTitle, count, exchangeText, empty;
-        public Image progressFill;
+        public TMP_Text lockedSlotLabel;
+        public GameObject lockedSlotTip;
+        public Image progressFill, exchangeIcon;
         public ScrollRect bonusScroll, inventoryScroll;
         public Button[] filterButtons;
         public Image[] activePets, lawnPets, slotLocks, pedestals;
@@ -33,7 +35,8 @@ namespace IBM.Presentation.UI
         public GameObject tileTemplate, bonusTemplate;
         public Sprite[] rarityTiles, eggSprites;
         public Sprite selectedFilter, idleFilter, portraitFallback, worldFallback, lockIcon, clockIcon, checkIcon,
-            emptyStatus, busyStatus, readyStatus, upgradeStatus, emptyPip, filledPip;
+            emptyStatus, busyStatus, readyStatus, upgradeStatus, emptyPip, filledPip, exchangeEnabled, exchangeDisabled,
+            petBonusIcon, equipmentDropIcon, equipmentRarityIcon;
         public HeroScreenCatalog shared;
 
         private readonly List<(Image Frame, Image Portrait, Image Active)> tiles = new();
@@ -54,6 +57,7 @@ namespace IBM.Presentation.UI
         private float layoutWidth, layoutHeight, layoutAspect;
         private static readonly Color Gray = new(.53f, .43f, .36f);
         private static readonly Color InactiveInk = new(.39f, .29f, .23f);
+        private static readonly Color IdleNestControl = new(.985f, .96f, .925f);
 
         public void Open(PetCatalog content, PetAccountState state, Action<int, ulong> claimReady)
         {
@@ -73,6 +77,7 @@ namespace IBM.Presentation.UI
                 seen++;
             }
             gameObject.SetActive(true);
+            lockedSlotTip.SetActive(false);
             RedrawLabels();
             RebuildInventory();
             bonusScroll.StopMovement();
@@ -81,6 +86,7 @@ namespace IBM.Presentation.UI
 
         private void Awake()
         {
+            lockedSlot.onClick.AddListener(() => lockedSlotTip.SetActive(!lockedSlotTip.activeSelf));
             for (int i = 0; i < filterButtons.Length; i++)
             {
                 var value = (PetRarity)i;
@@ -110,6 +116,7 @@ namespace IBM.Presentation.UI
             bool equipmentChanged = previousFirst != state.EquippedAt(0) || previousSecond != state.EquippedAt(1);
             if (!ReferenceEquals(instances, state.Instances)) RebuildInventory(resetScroll: false);
             else if (equipmentChanged) DrawTiles();
+            if (equipmentChanged) RefreshExchange();
             previousFirst = state.EquippedAt(0);
             previousSecond = state.EquippedAt(1);
             DrawMeadow(state);
@@ -123,6 +130,8 @@ namespace IBM.Presentation.UI
             bonusTitle.text = T("Бонусы питомника", "Nursery bonuses");
             collectionTitle.text = T("Коллекция питомцев", "Pet collection");
             exchangeText.text = T("Обмен", "Exchange");
+            int unlockLevel = catalog.Nursery.First(row => row.Lifetime >= catalog.SecondPetLifetime).Level;
+            lockedSlotLabel.text = T($"{unlockLevel}-й уровень питомника", $"Nursery level {unlockLevel}");
             foreach (var nest in nests) nest.upgradeLabel.text = T("Улучшить", "Upgrade");
             lastLifetime = -1;
             UpdateEmpty();
@@ -158,7 +167,17 @@ namespace IBM.Presentation.UI
                 string amount = (bonus.Value / 100m).ToString("0.##", System.Globalization.CultureInfo.CurrentCulture);
                 string suffix = bonus.Key is PetStat.CriticalChance or PetStat.CriticalDamage ? T(" п.п.", " pp") : "%";
                 string sign = bonus.Key == PetStat.CooldownReduction ? "−" : "+";
-                Bonus(index++, shared.Sprite(style.Icon), style.Label + " <color=#167C10>" + sign + amount + suffix + "</color>");
+                var icon = bonus.Key switch
+                {
+                    PetStat.EquipmentDrop => equipmentDropIcon,
+                    PetStat.EquipmentRarity => equipmentRarityIcon,
+                    PetStat.EggDrop => eggSprites[0],
+                    PetStat.EggRarity => eggSprites[2],
+                    PetStat.BaseAmplification => petBonusIcon,
+                    PetStat.CooldownReduction => clockIcon,
+                    _ => shared.Sprite(style.Icon)
+                };
+                Bonus(index++, icon, style.Label + " <color=#167C10>" + sign + amount + suffix + "</color>");
             }
             for (int i = index; i < bonusTiles.Count; i++) bonusTiles[i].SetActive(false);
         }
@@ -191,6 +210,7 @@ namespace IBM.Presentation.UI
             visible = instances.Values.Where(instance => rarity == default || catalog.Pets[instance.DefinitionId].Rarity == rarity)
                 .OrderByDescending(pet => catalog.Pets[pet.DefinitionId].Rarity).ThenByDescending(pet => pet.Id).ToList();
             count.text = instances.Count.ToString();
+            RefreshExchange();
             for (int i = 0; i < filterButtons.Length; i++)
                 filterButtons[i].image.sprite = (int)rarity == i ? selectedFilter : idleFilter;
             UpdateEmpty();
@@ -201,6 +221,20 @@ namespace IBM.Presentation.UI
                 inventoryScroll.verticalNormalizedPosition = 1;
             }
             DrawTiles();
+        }
+
+        private void RefreshExchange()
+        {
+            ulong first = data.EquippedAt(0);
+            ulong second = data.EquippedAt(1);
+            bool available = instances.Values.Where(pet => pet.Id != first && pet.Id != second)
+                .GroupBy(pet => catalog.Pets[pet.DefinitionId].Rarity)
+                .Any(group => group.Key >= PetRarity.Common && group.Key <= PetRarity.Legendary &&
+                    group.Take(catalog.ExchangeCount).Count() == catalog.ExchangeCount);
+            exchange.interactable = available;
+            exchange.image.sprite = available ? exchangeEnabled : exchangeDisabled;
+            exchangeText.color = available ? Color.white : InactiveInk;
+            exchangeIcon.color = available ? Color.white : new Color(.61f, .57f, .53f);
         }
 
         private void UpdateEmpty()
@@ -251,10 +285,13 @@ namespace IBM.Presentation.UI
 
         private void DrawMeadow(PetAccountState state)
         {
+            bool secondLocked = state.LifetimeObtained < catalog.SecondPetLifetime;
+            lockedSlot.gameObject.SetActive(secondLocked);
+            if (!secondLocked) lockedSlotTip.SetActive(false);
             for (int i = 0; i < activePets.Length; i++)
             {
                 SetPet(activePets[i], state.EquippedAt(i));
-                slotLocks[i].gameObject.SetActive(i == 1 && state.LifetimeObtained < catalog.SecondPetLifetime);
+                slotLocks[i].gameObject.SetActive(i == 1 && secondLocked);
             }
             for (int i = 0; i < lawn.Length; i++)
                 SetPet(lawnPets[i], lawn[i] == state.EquippedAt(0) || lawn[i] == state.EquippedAt(1) ? 0 : lawn[i]);
@@ -292,8 +329,9 @@ namespace IBM.Presentation.UI
             view.status.text = !nest.Unlocked ? T("Закрыто", "Locked") :
                 !nest.Occupied ? T("Пусто", "Empty") : ready ? T("Готово", "Ready") : FormatTime(remaining);
             view.statusBackground.sprite = ready ? readyStatus : nest.Occupied ? busyStatus : emptyStatus;
-            view.statusBackground.pixelsPerUnitMultiplier = ready ? .48f : 1;
-            LowerWindowLayout.Bounds(view.status.rectTransform, nest.Occupied ? .26f : .04f, .03f, .96f, .97f);
+            view.statusBackground.color = nest.Occupied ? Color.white : IdleNestControl;
+            view.statusBackground.pixelsPerUnitMultiplier = ready ? 7.3f : 2.4f;
+            LowerWindowLayout.Bounds(view.status.rectTransform, nest.Occupied ? .215f : .04f, .01f, .96f, .99f);
             view.status.color = nest.Occupied ? Color.white : InactiveInk;
             view.statusIcon.sprite = ready ? checkIcon : clockIcon;
             view.statusIcon.gameObject.SetActive(nest.Occupied);
@@ -301,11 +339,15 @@ namespace IBM.Presentation.UI
 
             bool maxLevel = nest.UpgradeLevel >= catalog.Incubation.LocalPrices.Count;
             bool showUpgrade = nest.Unlocked && !maxLevel;
-            view.upgradeLabel.text = !nest.Unlocked && index > 0 ? T("Победить босса ", "Defeat boss ") + catalog.NestBosses[index - 1] :
-                maxLevel ? T("Макс. уровень", "Max level") : T("Улучшить", "Upgrade");
+            view.upgradeLabel.text = !nest.Unlocked && index > 0 ? T("Босс ", "Boss ") + catalog.NestBosses[index - 1] :
+                maxLevel ? T("Максимум", "Max level") : T("Улучшить", "Upgrade");
             view.upgradeLabel.color = showUpgrade ? Color.white : InactiveInk;
-            LowerWindowLayout.Bounds(view.upgradeLabel.rectTransform, showUpgrade ? .31f : .05f, .06f, .95f, .94f);
+            if (showUpgrade)
+                LowerWindowLayout.Bounds(view.upgradeLabel.rectTransform, .181f, .055f, .975f, .945f);
+            else
+                LowerWindowLayout.Bounds(view.upgradeLabel.rectTransform, .05f, .055f, .95f, .945f);
             view.upgradeBackground.sprite = showUpgrade ? upgradeStatus : emptyStatus;
+            view.upgradeBackground.color = showUpgrade ? Color.white : IdleNestControl;
             view.hammer.SetActive(showUpgrade);
             view.upgradeHint.SetActive(showUpgrade);
             for (int i = 0; i < view.pips.Length; i++)

@@ -30,38 +30,42 @@ namespace IBM.Editor.UI
             {
                 var view = root.gameObject.AddComponent<PetsWindow>();
                 view.shared = shared;
+                var blocker = Graphic("HUD input blocker", root, null);
+                blocker.color = Color.clear;
+                blocker.raycastTarget = true;
+                view.inputBlocker = blocker.rectTransform;
                 var shade = Graphic("Battle shade", root, null);
-                shade.color = new Color(.04f, .055f, .085f, .47f);
-                shade.raycastTarget = true;
+                shade.color = new Color(.04f, .055f, .085f, .30f);
                 view.shade = shade.rectTransform;
                 var surface = Sliced("Window", root, Sprite(Resources + "InfoPopup/panel_cream.png"));
                 surface.raycastTarget = true;
                 view.panel = surface.rectTransform;
 
                 var blue = Sprite(Wardrobe + "WardrobeHeader.png");
-                var inset = Sprite(Wardrobe + "WardrobeStat.png");
-                var cream = Sprite(Resources + "CombatParticipant/Sprites/panel_cream_flat.png");
+                var inset = Sprite(Resources + "InfoPopup/parameters_panel.png");
                 var neutral = AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/Knob.psd");
                 BuildHeader(view, blue);
-                BuildProgress(view, cream);
+                BuildProgress(view, inset);
                 BuildBonuses(view, inset);
-                BuildMeadow(view, cream);
-                BuildCollection(view, blue, cream);
-                BuildNests(view, cream, blue, neutral);
+                BuildMeadow(view, inset);
+                BuildCollection(view, blue, inset);
+                BuildNests(view, inset, blue, neutral);
 
                 view.portraitFallback = Sprite(Pets + "Species/wolf_pup/WolfPup_Portrait.png");
                 view.worldFallback = Sprite(Pets + "Species/wolf_pup/WolfPup_Sprite.png");
                 view.lockIcon = Sprite(Wardrobe + "WardrobeBadgeLock.png");
                 view.clockIcon = Sprite(Art + "R21_Shop/icon_clock.png");
                 view.checkIcon = Sprite(Wardrobe + "WardrobeBadgeCheck.png");
+                view.petBonusIcon = Sprite(Art + "MainHud/HUD05_Pets.png");
+                view.equipmentDropIcon = Sprite(Art + "EquipmentIcons/item_procedural_chest.png");
+                view.equipmentRarityIcon = Sprite(Pets + "RarityFilters/Filter_Rare.png");
                 view.rarityTiles = Enumerable.Range(1, 6)
-                    .Select(i => Sprite(Pets + "CollectionTiles/PetTile_" + (PetRarity)i + ".png")).ToArray();
+                    .Select(i => Sprite(Pets + "CollectionTiles/Rounded/PetTile_" + (PetRarity)i + ".png")).ToArray();
                 view.eggSprites = Enumerable.Range(1, 5)
                     .Select(i => Sprite(Pets + "Eggs/Egg_" + (PetRarity)i + ".png")).ToArray();
                 CheckLayouts(root, view);
                 root.gameObject.SetActive(false);
                 PrefabUtility.SaveAsPrefabAsset(root.gameObject, Pets + "PetsWindow.prefab");
-                AssetDatabase.SaveAssets();
             }
             finally { UnityEngine.Object.DestroyImmediate(root.gameObject); }
         }
@@ -91,7 +95,8 @@ namespace IBM.Editor.UI
                 importer.SetTextureSettings(settings);
                 importer.spritePixelsPerUnit = 100;
                 bool tile = path.Contains("/CollectionTiles/");
-                importer.spriteBorder = tile ? Vector4.one * 74 : Vector4.zero;
+                bool roundedTile = path.Contains("/CollectionTiles/Rounded/");
+                importer.spriteBorder = tile ? Vector4.one * (roundedTile ? 54 : 74) : Vector4.zero;
                 importer.maxTextureSize = path.EndsWith("NurseryMeadow.png", StringComparison.Ordinal) ? 4096 :
                     path.EndsWith("Pedestal.png", StringComparison.Ordinal) ? 2048 :
                     path.Contains("/RarityFilters/") || path.EndsWith("Icon_PetExchange.png", StringComparison.Ordinal) ? 256 :
@@ -227,6 +232,16 @@ namespace IBM.Editor.UI
                 view.lawnPets[i].rectTransform.pivot = new Vector2(.5f, 0);
                 Bounds(view.lawnPets[i].rectTransform, position.x - radius, position.y, position.x + radius, position.y + height);
             }
+            var lockTarget = Graphic("Locked pedestal input", view.meadow, null);
+            lockTarget.color = Color.clear;
+            Bounds(lockTarget.rectTransform, .529f, .06f, .771f, .65f);
+            view.lockedSlot = Button(lockTarget);
+            var tip = Sliced("Second pedestal requirement", view.meadow, inset);
+            Bounds(tip.rectTransform, .39f, .65f, .94f, .97f);
+            view.lockedSlotTip = tip.gameObject;
+            view.lockedSlotLabel = Label("Second pedestal condition", tip.rectTransform, view.shared,
+                .055f, .08f, .945f, .92f, 37, Ink);
+            tip.gameObject.SetActive(false);
         }
 
         private static void BuildCollection(PetsWindow view, Sprite blue, Sprite inset)
@@ -240,7 +255,9 @@ namespace IBM.Editor.UI
             Bounds(button.rectTransform, .768f, 0, 1, 1);
             view.exchange = Button(button);
             view.exchange.interactable = false;
-            Picture("Exchange arrows", button.rectTransform, Sprite(Pets + "Icons/Icon_PetExchange.png"), .074f, .14f, .32f, .86f);
+            view.exchangeIcon = Picture("Exchange arrows", button.rectTransform, Sprite(Pets + "Icons/Icon_PetExchange.png"), .074f, .14f, .32f, .86f);
+            view.exchangeDisabled = inset;
+            view.exchangeEnabled = blue;
             view.exchangeText = Label("Exchange label", button.rectTransform, view.shared, .34f, .075f, .95f, .925f, 40, Color.white);
 
             view.filters = Node("Rarity filters", view.panel);
@@ -288,7 +305,7 @@ namespace IBM.Editor.UI
             view.empty = Label("Empty collection", view.inventory, view.shared, .05f, .18f, .94f, .82f, 45, Ink);
             var tile = Sliced("Tile template", view.panel, null);
             tile.pixelsPerUnitMultiplier = 2.8f;
-            Picture("Portrait", tile.rectTransform, null, .06f, .055f, .94f, .947f);
+            Picture("Portrait", tile.rectTransform, null, .047f, .055f, .953f, .947f);
             Picture("Equipped", tile.rectTransform, Sprite(Wardrobe + "WardrobeBadgeCheck.png"), .74f, .73f, .96f, .96f);
             tile.gameObject.SetActive(false);
             view.tileTemplate = tile.gameObject;
@@ -299,7 +316,7 @@ namespace IBM.Editor.UI
             view.incubators = Sliced("Incubator strip", view.panel, inset).rectTransform;
             view.emptyStatus = inset;
             view.busyStatus = blue;
-            view.readyStatus = Sprite(Art + "HeroScreen/Owner/Combat_HP_Fill.png");
+            view.readyStatus = Sprite(Art + "EquipmentSwap/Owner/swap_button_equip.png");
             view.emptyPip = neutral;
             view.filledPip = Sprite(Art + "MainHud/HUD14_Battle_Marker_Completed.png");
             view.upgradeStatus = blue;
@@ -311,17 +328,21 @@ namespace IBM.Editor.UI
             {
                 var row = view.nests[i] = new PetsWindow.NestView();
                 var nestRoot = Node("Nest " + (i + 1), view.incubators);
-                Bounds(nestRoot, i / 3f, .034f, (i + 1) / 3f, .97f);
+                const float columnInset = .018f;
+                const float columnWidth = (1 - 2 * columnInset) / 3;
+                const float controlLeft = .061f;
+                const float controlRight = .939f;
+                Bounds(nestRoot, columnInset + i * columnWidth, 0, columnInset + (i + 1) * columnWidth, 1);
                 if (i > 0)
                 {
                     var line = Graphic("Column divider", nestRoot, null);
-                    Bounds(line.rectTransform, 0, .027f, .009f, .963f);
-                    line.color = new Color(.68f, .43f, .32f, .42f);
+                    Bounds(line.rectTransform, 0, .065f, .005f, .935f);
+                    line.color = new Color(.70f, .53f, .42f, .34f);
                 }
                 row.art = Node("Nest artwork", nestRoot);
-                Bounds(row.art, .246f, .625f, .754f, .993f);
+                Bounds(row.art, .222f, .612f, .778f, .927f);
                 Picture("Nest base", row.art, nestSprite, 0, 0, 1, 1);
-                row.egg = Picture("Egg", row.art, null, .27f, .32f, .73f, 1.21f);
+                row.egg = Picture("Egg", row.art, null, .27f, .30f, .73f, 1.065f);
                 var clip = Node("Near rim clip", row.art);
                 Bounds(clip, 0, 0, 1, .445f);
                 clip.gameObject.AddComponent<RectMask2D>();
@@ -334,21 +355,26 @@ namespace IBM.Editor.UI
                 for (int p = 0; p < row.pips.Length; p++)
                 {
                     float left = .265f + .09f * p;
-                    row.pips[p] = Picture("Level " + (p + 1), nestRoot, neutral, left, .515f, left + .061f, .60f);
+                    row.pips[p] = Picture("Level " + (p + 1), nestRoot, neutral, left, .512f, left + .061f, .576f);
                 }
                 var status = Sliced("Status background", nestRoot, inset);
-                Bounds(status.rectTransform, .164f, .304f, .836f, .47f);
+                Bounds(status.rectTransform, controlLeft, .276f, controlRight, .476f);
                 row.statusBackground = status;
                 row.action = Button(status);
-                row.statusIcon = Picture("Status icon", status.rectTransform, null, .072f, .11f, .26f, .89f);
-                row.status = Label("Status", status.rectTransform, view.shared, .26f, .03f, .95f, .97f, 40, Ink);
+                row.statusIcon = Picture("Status icon", status.rectTransform, null, .055f, .13f, .21f, .87f);
+                row.status = Label("Status", status.rectTransform, view.shared, .215f, .01f, .96f, .99f, 40, Ink);
+                row.status.enableAutoSizing = false;
+                row.status.fontSize = 40;
                 row.upgradeBackground = Sliced("Upgrade action", nestRoot, blue);
-                Bounds(row.upgradeBackground.rectTransform, .12f, .035f, .88f, .246f);
+                row.upgradeBackground.pixelsPerUnitMultiplier = 2.4f;
+                Bounds(row.upgradeBackground.rectTransform, controlLeft, .04f, controlRight, .24f);
                 row.upgrade = Button(row.upgradeBackground);
                 row.upgrade.interactable = false;
-                row.hammer = Picture("Hammer", row.upgradeBackground.rectTransform, hammer, .072f, .095f, .3f, .91f).gameObject;
-                row.upgradeLabel = Label("Upgrade label", row.upgradeBackground.rectTransform, view.shared, .31f, .06f, .95f, .94f, 38, Color.white);
-                row.upgradeHint = Picture("Upgrade available", row.upgradeBackground.rectTransform, hint, .862f, .56f, 1.05f, 1.29f).gameObject;
+                row.hammer = Picture("Hammer", row.upgradeBackground.rectTransform, hammer, .036f, .10f, .175f, .90f).gameObject;
+                row.upgradeLabel = Label("Upgrade label", row.upgradeBackground.rectTransform, view.shared, .181f, .055f, .975f, .945f, 38, Color.white);
+                row.upgradeLabel.enableAutoSizing = false;
+                row.upgradeLabel.fontSize = 38;
+                row.upgradeHint = Picture("Upgrade available", row.upgradeBackground.rectTransform, hint, .892f, .74f, .999f, 1.29f).gameObject;
             }
         }
 
