@@ -14,10 +14,10 @@ namespace IBM.Presentation.UI
         [Serializable] public sealed class NestView
         {
             public RectTransform art;
-            public Image egg, mark, statusIcon, statusBackground, upgradeBackground;
-            public TMP_Text status, upgradeLabel;
-            public Button action, upgrade;
-            public GameObject upgradeHint, hammer, plus;
+            public Image egg, mark, statusIcon, statusBackground;
+            public TMP_Text status;
+            public Button card, action, upgrade;
+            public GameObject plus;
             public Image[] pips;
         }
 
@@ -32,10 +32,16 @@ namespace IBM.Presentation.UI
         public Button[] filterButtons;
         public Image[] activePets, lawnPets, slotLocks, pedestals;
         public NestView[] nests;
+        public GameObject nestDialog;
+        public Button nestDialogClose;
+        public TMP_Text nestDialogTitle, nestDialogMessage;
+        public Button[] nestDialogChoices;
+        public TMP_Text[] nestDialogLabels;
+        public Image[] nestDialogIcons;
         public GameObject tileTemplate, bonusTemplate;
         public Sprite[] rarityTiles, eggSprites;
         public Sprite selectedFilter, idleFilter, portraitFallback, worldFallback, lockIcon, clockIcon, checkIcon,
-            emptyStatus, busyStatus, readyStatus, upgradeStatus, emptyPip, filledPip, exchangeEnabled, exchangeDisabled,
+            busyStatus, readyStatus, lightningIcon, emptyPip, filledPip, exchangeEnabled, exchangeDisabled,
             petBonusIcon, equipmentDropIcon, equipmentRarityIcon;
         public HeroScreenCatalog shared;
 
@@ -50,6 +56,15 @@ namespace IBM.Presentation.UI
         private PetAccountState data;
         private PetRarity rarity;
         private Action<int, ulong> claim;
+        private Func<int, PetRarity, bool> incubate;
+        private Func<int, bool> upgrade;
+        private readonly TimeSpan[] nestTimes = new TimeSpan[3];
+        private long crystals;
+        private enum NestDialogMode { Egg, Incubation, Upgrade }
+        private NestDialogMode dialogMode;
+        private int dialogSlot;
+        private ulong dialogIncubation;
+        private bool dialogRejected;
         private float rowHeight, columnWidth, gap;
         private long lastLifetime = -1;
         private string language;
@@ -57,12 +72,14 @@ namespace IBM.Presentation.UI
         private float layoutWidth, layoutHeight, layoutAspect;
         private static readonly Color Gray = new(.53f, .43f, .36f);
         private static readonly Color InactiveInk = new(.39f, .29f, .23f);
-        private static readonly Color IdleNestControl = new(.985f, .96f, .925f);
 
-        public void Open(PetCatalog content, PetAccountState state, Action<int, ulong> claimReady)
+        public void Open(PetCatalog content, PetAccountState state, Action<int, ulong> claimReady,
+            Func<int, PetRarity, bool> startIncubation = null, Func<int, bool> upgradeNest = null)
         {
             catalog = content;
             claim = claimReady;
+            incubate = startIncubation;
+            upgrade = upgradeNest;
             data = state;
             instances = null;
             lastLifetime = -1;
@@ -77,6 +94,7 @@ namespace IBM.Presentation.UI
                 seen++;
             }
             gameObject.SetActive(true);
+            CloseNestDialog();
             lockedSlotTip.SetActive(false);
             RedrawLabels();
             RebuildInventory();
@@ -95,18 +113,26 @@ namespace IBM.Presentation.UI
             for (int i = 0; i < nests.Length; i++)
             {
                 int slot = i;
-                nests[i].action.onClick.AddListener(() =>
+                nests[i].card.onClick.AddListener(() => ActOnNest(slot));
+                nests[i].action.onClick.AddListener(() => ActOnNest(slot));
+                nests[i].upgrade.onClick.AddListener(() =>
                 {
-                    var current = data.Nest(slot);
-                    if (current.Occupied) claim?.Invoke(slot, current.IncubationId);
+                    if (CanUpgrade(data.Nest(slot))) ShowNestDialog(slot, NestDialogMode.Upgrade);
                 });
+            }
+            nestDialogClose.onClick.AddListener(() => CloseNestDialog());
+            for (int i = 0; i < nestDialogChoices.Length; i++)
+            {
+                int choice = i;
+                nestDialogChoices[i].onClick.AddListener(() => ConfirmNestChoice(choice));
             }
             inventoryScroll.onValueChanged.AddListener(_ => DrawTiles());
         }
 
-        public void Refresh(PetAccountState state, Func<int, TimeSpan> remaining)
+        public void Refresh(PetAccountState state, Func<int, TimeSpan> remaining, long crystalBalance = 0)
         {
             data = state;
+            crystals = crystalBalance;
             if (language != GameLocalization.Language) RedrawLabels();
             if (lastLifetime != state.LifetimeObtained)
             {
@@ -120,7 +146,12 @@ namespace IBM.Presentation.UI
             previousFirst = state.EquippedAt(0);
             previousSecond = state.EquippedAt(1);
             DrawMeadow(state);
-            for (int i = 0; i < nests.Length; i++) DrawNest(i, state.Nest(i), remaining(i));
+            for (int i = 0; i < nests.Length; i++)
+            {
+                nestTimes[i] = remaining(i);
+                DrawNest(i, state.Nest(i), nestTimes[i]);
+            }
+            if (nestDialog.activeSelf) RefreshNestDialog();
         }
 
         private void RedrawLabels()
@@ -132,7 +163,6 @@ namespace IBM.Presentation.UI
             exchangeText.text = T("Обмен", "Exchange");
             int unlockLevel = catalog.Nursery.First(row => row.Lifetime >= catalog.SecondPetLifetime).Level;
             lockedSlotLabel.text = T($"{unlockLevel}-й уровень питомника", $"Nursery level {unlockLevel}");
-            foreach (var nest in nests) nest.upgradeLabel.text = T("Улучшить", "Upgrade");
             lastLifetime = -1;
             UpdateEmpty();
         }
@@ -326,34 +356,21 @@ namespace IBM.Presentation.UI
             view.mark.gameObject.SetActive(!nest.Unlocked);
             view.mark.sprite = lockIcon;
             view.plus.SetActive(nest.Unlocked && !nest.Occupied);
-            view.status.text = !nest.Unlocked ? T("Закрыто", "Locked") :
-                !nest.Occupied ? T("Пусто", "Empty") : ready ? T("Готово", "Ready") : FormatTime(remaining);
-            view.statusBackground.sprite = ready ? readyStatus : nest.Occupied ? busyStatus : emptyStatus;
-            view.statusBackground.color = nest.Occupied ? Color.white : IdleNestControl;
-            view.statusBackground.pixelsPerUnitMultiplier = ready ? 7.3f : 2.4f;
-            LowerWindowLayout.Bounds(view.status.rectTransform, nest.Occupied ? .215f : .04f, .01f, .96f, .99f);
-            view.status.color = nest.Occupied ? Color.white : InactiveInk;
-            view.statusIcon.sprite = ready ? checkIcon : clockIcon;
-            view.statusIcon.gameObject.SetActive(nest.Occupied);
-            view.action.interactable = ready;
-
-            bool maxLevel = nest.UpgradeLevel >= catalog.Incubation.LocalPrices.Count;
-            bool showUpgrade = nest.Unlocked && !maxLevel;
-            bool showUnlock = !nest.Unlocked && index > 0;
-            view.upgradeLabel.enableAutoSizing = showUnlock;
-            if (!showUnlock) view.upgradeLabel.fontSize = view.upgradeLabel.fontSizeMax;
-            view.upgradeLabel.text = showUnlock
+            view.status.text = !nest.Unlocked && index > 0
                 ? string.Format(GameLocalization.Text("pets.incubator.defeatBoss", "Defeat boss {0}"), catalog.NestBosses[index - 1])
-                : maxLevel ? T("Максимум", "Max level") : T("Улучшить", "Upgrade");
-            view.upgradeLabel.color = showUpgrade ? Color.white : InactiveInk;
-            if (showUpgrade)
-                LowerWindowLayout.Bounds(view.upgradeLabel.rectTransform, .181f, .055f, .975f, .945f);
-            else
-                LowerWindowLayout.Bounds(view.upgradeLabel.rectTransform, .05f, .055f, .95f, .945f);
-            view.upgradeBackground.sprite = showUpgrade ? upgradeStatus : emptyStatus;
-            view.upgradeBackground.color = showUpgrade ? Color.white : IdleNestControl;
-            view.hammer.SetActive(showUpgrade);
-            view.upgradeHint.SetActive(showUpgrade);
+                : !nest.Unlocked ? T("Закрыто", "Locked")
+                : !nest.Occupied ? T("Выбрать", "Choose")
+                : ready ? GameLocalization.Text("collections.claim", "Claim") : FormatTime(remaining);
+            view.statusBackground.sprite = ready ? readyStatus : busyStatus;
+            view.statusBackground.enabled = nest.Unlocked;
+            view.statusBackground.pixelsPerUnitMultiplier = ready ? 7.3f : 2.4f;
+            LowerWindowLayout.Bounds(view.status.rectTransform, nest.Occupied ? .215f : .035f, .01f, .965f, .99f);
+            view.status.color = nest.Unlocked ? Color.white : InactiveInk;
+            view.statusIcon.sprite = ready ? checkIcon : lightningIcon;
+            view.statusIcon.gameObject.SetActive(nest.Occupied);
+            view.card.interactable = view.action.interactable = nest.Unlocked;
+            view.upgrade.gameObject.SetActive(CanUpgrade(nest));
+
             for (int i = 0; i < view.pips.Length; i++)
             {
                 bool filled = i < nest.UpgradeLevel;
@@ -361,6 +378,109 @@ namespace IBM.Presentation.UI
                 view.pips[i].color = filled ? Color.white : Gray;
             }
         }
+
+        private bool CanUpgrade(PetNest nest) => nest.Unlocked && nest.UpgradeLevel < catalog.Incubation.LocalPrices.Count &&
+            crystals >= catalog.Incubation.LocalPrices[nest.UpgradeLevel];
+
+        private void ActOnNest(int slot)
+        {
+            var nest = data.Nest(slot);
+            if (!nest.Unlocked) return;
+            if (!nest.Occupied) ShowNestDialog(slot, NestDialogMode.Egg);
+            else if (nestTimes[slot] > TimeSpan.Zero) ShowNestDialog(slot, NestDialogMode.Incubation);
+            else claim?.Invoke(slot, nest.IncubationId);
+        }
+
+        private void ShowNestDialog(int slot, NestDialogMode mode)
+        {
+            dialogSlot = slot;
+            dialogMode = mode;
+            dialogIncubation = data.Nest(slot).IncubationId;
+            dialogRejected = false;
+            nestDialog.SetActive(true);
+            RefreshNestDialog();
+        }
+
+        internal bool CloseNestDialog()
+        {
+            if (!nestDialog.activeSelf) return false;
+            nestDialog.SetActive(false);
+            return true;
+        }
+
+        private void RefreshNestDialog()
+        {
+            var nest = data.Nest(dialogSlot);
+            if (!nest.Unlocked || (dialogMode == NestDialogMode.Egg && nest.Occupied) ||
+                (dialogMode == NestDialogMode.Incubation && nest.IncubationId != dialogIncubation) ||
+                (dialogMode == NestDialogMode.Upgrade && nest.UpgradeLevel >= catalog.Incubation.LocalPrices.Count))
+            {
+                CloseNestDialog();
+                return;
+            }
+
+            switch (dialogMode)
+            {
+                case NestDialogMode.Egg:
+                    nestDialogTitle.text = T("Выбор яйца", "Choose an egg");
+                    nestDialogMessage.text = dialogRejected ? T("Не удалось начать инкубацию", "Could not start incubation") : "";
+                    for (int i = 0; i < eggSprites.Length; i++)
+                    {
+                        long count = data.EggCount((PetRarity)(i + 1));
+                        SetNestChoice(i, UiNumber.Exact(count, language), eggSprites[i], count > 0);
+                    }
+                    break;
+                case NestDialogMode.Incubation:
+                    nestDialogTitle.text = T("Инкубация", "Incubation");
+                    bool ready = nestTimes[dialogSlot] <= TimeSpan.Zero;
+                    nestDialogMessage.text = ready ? T("Инкубация завершена", "Incubation complete") : FormatTime(nestTimes[dialogSlot]);
+                    SetNestChoice(0, GameLocalization.Text("collections.claim", "Claim"), checkIcon, ready, ready);
+                    break;
+                case NestDialogMode.Upgrade:
+                    nestDialogTitle.text = T("Улучшение гнезда", "Nest upgrade");
+                    nestDialogMessage.text = dialogRejected ? T("Не удалось улучшить гнездо", "Could not upgrade the nest") :
+                        T("Уровень ", "Level ") + nest.UpgradeLevel + " / " + catalog.Incubation.LocalPrices.Count;
+                    int price = catalog.Incubation.LocalPrices[nest.UpgradeLevel];
+                    SetNestChoice(0, T("Улучшить", "Upgrade") + " · " + UiNumber.Exact(price, language), shared.Sprite("crystal"), CanUpgrade(nest));
+                    break;
+            }
+            if (dialogMode != NestDialogMode.Egg)
+                for (int i = 1; i < nestDialogChoices.Length; i++) nestDialogChoices[i].gameObject.SetActive(false);
+        }
+
+        private void SetNestChoice(int index, string label, Sprite icon, bool enabled, bool visible = true)
+        {
+            var button = nestDialogChoices[index];
+            button.gameObject.SetActive(visible);
+            button.interactable = enabled;
+            float left = .065f + index * .176f;
+            bool multiple = dialogMode == NestDialogMode.Egg;
+            LowerWindowLayout.Bounds((RectTransform)button.transform, multiple ? left : .28f,
+                .11f, multiple ? left + .166f : .72f, .46f);
+            nestDialogLabels[index].text = label;
+            nestDialogIcons[index].sprite = icon;
+        }
+
+        private void ConfirmNestChoice(int choice)
+        {
+            if (!nestDialog.activeSelf || !nestDialogChoices[choice].isActiveAndEnabled || !nestDialogChoices[choice].interactable)
+                return;
+            if (dialogMode == NestDialogMode.Incubation)
+            {
+                claim?.Invoke(dialogSlot, dialogIncubation);
+                return;
+            }
+            bool applied = dialogMode == NestDialogMode.Egg
+                ? incubate?.Invoke(dialogSlot, (PetRarity)(choice + 1)) == true
+                : upgrade?.Invoke(dialogSlot) == true;
+            if (applied) CloseNestDialog();
+            else
+            {
+                dialogRejected = true;
+                RefreshNestDialog();
+            }
+        }
+
 
         private static string FormatTime(TimeSpan value)
         {
@@ -388,7 +508,7 @@ namespace IBM.Presentation.UI
             FitPedestals();
             Place(collectionHeader, .023f * width, L(.608f, .730f), .955f * width, L(.060f, .060f));
             Place(filters, .023f * width, L(.680f, .805f), .955f * width, L(.070f, .070f));
-            float nestHeight = L(.292f, .295f);
+            float nestHeight = L(.250f, .250f);
             float nestTop = height - nestHeight - L(.032f, .036f);
             Place(incubators, .025f * width, nestTop, .95f * width, nestHeight);
             float gridTop = L(.770f, .900f);
@@ -397,7 +517,8 @@ namespace IBM.Presentation.UI
             gap = .008f * width;
             columnWidth = (inventoryScroll.viewport.rect.width - gap * 4) / 5;
             int rows = aspect >= 1.99f ? 3 : 2;
-            rowHeight = (gridHeight - (rows - 1) * gap) / rows;
+            float extraViewport = L(.292f, .295f) - nestHeight;
+            rowHeight = (gridHeight - extraViewport - (rows - 1) * gap) / rows;
             ResizeContent();
             DrawTiles();
         }

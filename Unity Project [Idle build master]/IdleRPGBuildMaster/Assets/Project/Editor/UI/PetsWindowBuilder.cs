@@ -50,6 +50,7 @@ namespace IBM.Editor.UI
                 BuildMeadow(view, inset);
                 BuildCollection(view, blue, inset);
                 BuildNests(view, inset, blue, neutral);
+                BuildNestDialog(view, surface.sprite, blue);
 
                 view.portraitFallback = Sprite(Pets + "Species/wolf_pup/WolfPup_Portrait.png");
                 view.worldFallback = Sprite(Pets + "Species/wolf_pup/WolfPup_Sprite.png");
@@ -313,36 +314,28 @@ namespace IBM.Editor.UI
 
         private static void BuildNests(PetsWindow view, Sprite inset, Sprite blue, Sprite neutral)
         {
-            view.incubators = Sliced("Incubator strip", view.panel, inset).rectTransform;
-            view.emptyStatus = inset;
+            view.incubators = Node("Incubators", view.panel);
             view.busyStatus = blue;
             view.readyStatus = Sprite(Art + "EquipmentSwap/Owner/swap_button_equip.png");
+            view.lightningIcon = Sprite(Pets + "Icons/Icon_IncubationLightning.png");
             view.emptyPip = neutral;
             view.filledPip = Sprite(Art + "MainHud/HUD14_Battle_Marker_Completed.png");
-            view.upgradeStatus = blue;
             view.nests = new PetsWindow.NestView[3];
             var nestSprite = Sprite(Pets + "Nursery/IncubatorNest.png");
-            var hammer = Sprite(Resources + "CrystalStore/upgrades_tab.png");
             var hint = Sprite(Pets + "Icons/Icon_UpgradeAvailable.png");
-            // Scale the nest, egg and front-rim mask about the same artwork center.
             static float GrowArt(float anchor) => .5f + (anchor - .5f) * 1.1f;
+            const float gap = .018f;
+            const float width = (1 - 2 * gap) / 3;
             for (int i = 0; i < view.nests.Length; i++)
             {
                 var row = view.nests[i] = new PetsWindow.NestView();
-                var nestRoot = Node("Nest " + (i + 1), view.incubators);
-                const float columnInset = .018f;
-                const float columnWidth = (1 - 2 * columnInset) / 3;
-                const float controlLeft = .061f;
-                const float controlRight = .939f;
-                Bounds(nestRoot, columnInset + i * columnWidth, 0, columnInset + (i + 1) * columnWidth, 1);
-                if (i > 0)
-                {
-                    var line = Graphic("Column divider", nestRoot, null);
-                    Bounds(line.rectTransform, 0, .065f, .005f, .935f);
-                    line.color = new Color(.70f, .53f, .42f, .34f);
-                }
+                var card = Sliced("Nest " + (i + 1), view.incubators, inset);
+                row.card = Button(card);
+                var nestRoot = card.rectTransform;
+                float left = i * (width + gap);
+                Bounds(nestRoot, left, 0, left + width, 1);
                 row.art = Node("Nest artwork", nestRoot);
-                Bounds(row.art, .222f, .612f, .778f, .927f);
+                Bounds(row.art, .22f, .49f, .78f, .895f);
                 Picture("Nest base", row.art, nestSprite, GrowArt(0), GrowArt(0), GrowArt(1), GrowArt(1));
                 row.egg = Picture("Egg", row.art, null, GrowArt(.27f), GrowArt(.30f), GrowArt(.73f), GrowArt(1.065f));
                 var clip = Node("Near rim clip", row.art);
@@ -356,29 +349,52 @@ namespace IBM.Editor.UI
                 row.pips = new Image[5];
                 for (int p = 0; p < row.pips.Length; p++)
                 {
-                    float left = .265f + .09f * p;
-                    row.pips[p] = Picture("Level " + (p + 1), nestRoot, neutral, left, .512f, left + .061f, .576f);
+                    float pipLeft = .265f + .09f * p;
+                    row.pips[p] = Picture("Level " + (p + 1), nestRoot, neutral, pipLeft, .39f, pipLeft + .075f, .46f);
                 }
-                var status = Sliced("Status background", nestRoot, inset);
-                Bounds(status.rectTransform, controlLeft, .281f, controlRight, .481f);
-                row.statusBackground = status;
-                row.action = Button(status);
-                row.statusIcon = Picture("Status icon", status.rectTransform, null, .055f, .13f, .21f, .87f);
-                row.status = Label("Status", status.rectTransform, view.shared, .215f, .01f, .96f, .99f, 40, Ink);
-                row.status.enableAutoSizing = false;
-                row.status.fontSize = 40;
-                row.upgradeBackground = Sliced("Upgrade action", nestRoot, blue);
-                row.upgradeBackground.pixelsPerUnitMultiplier = 2.4f;
-                Bounds(row.upgradeBackground.rectTransform, controlLeft, .035f, controlRight, .235f);
-                row.upgrade = Button(row.upgradeBackground);
-                row.upgrade.interactable = false;
-                row.hammer = Picture("Hammer", row.upgradeBackground.rectTransform, hammer, .036f, .10f, .175f, .90f).gameObject;
-                row.upgradeLabel = Label("Upgrade label", row.upgradeBackground.rectTransform, view.shared, .181f, .055f, .975f, .945f, 38, Color.white);
-                row.upgradeLabel.enableAutoSizing = false;
-                row.upgradeLabel.fontSize = 38;
-                row.upgradeHint = Picture("Upgrade available", row.upgradeBackground.rectTransform, hint, .892f, .74f, .999f, 1.29f).gameObject;
+                var action = Sliced("Primary action", nestRoot, blue);
+                Bounds(action.rectTransform, .075f, .075f, .925f, .33f);
+                row.statusBackground = action;
+                row.action = Button(action);
+                row.statusIcon = Picture("Action icon", action.rectTransform, null, .055f, .13f, .21f, .87f);
+                row.status = Label("Action label", action.rectTransform, view.shared, .215f, .01f, .96f, .99f, 40, Ink);
+                row.status.fontSizeMin = 20;
+                row.upgrade = Button(Picture("Upgrade badge", nestRoot, hint, .80f, .77f, .966f, .97f));
             }
         }
+
+        private static void BuildNestDialog(PetsWindow view, Sprite surface, Sprite blue)
+        {
+            var overlay = Graphic("Incubator dialog overlay", (RectTransform)view.transform, null);
+            overlay.color = new Color(0, 0, 0, .48f);
+            overlay.raycastTarget = true;
+            view.nestDialog = overlay.gameObject;
+            var card = Sliced("Incubator dialog", overlay.rectTransform, surface);
+            Bounds(card.rectTransform, .11f, .35f, .89f, .66f);
+            card.raycastTarget = true;
+            view.nestDialogTitle = Label("Title", card.rectTransform, view.shared, .06f, .73f, .82f, .95f, 52, Ink);
+            view.nestDialogMessage = Label("Message", card.rectTransform, view.shared, .05f, .48f, .95f, .72f, 42, Ink);
+            view.nestDialogClose = Button(Picture("Close dialog", card.rectTransform,
+                Sprite(Art + "Settings/Owner/settings_close_red_base.png"), .85f, .76f, .96f, .95f));
+            Picture("Cross", (RectTransform)view.nestDialogClose.transform,
+                Sprite(Art + "Settings/Owner/settings_close_cross.png"), .20f, .19f, .80f, .82f);
+            view.nestDialogChoices = new Button[5];
+            view.nestDialogLabels = new TMP_Text[5];
+            view.nestDialogIcons = new Image[5];
+            for (int i = 0; i < view.nestDialogChoices.Length; i++)
+            {
+                var button = Sliced("Choice " + (i + 1), card.rectTransform, blue);
+                button.pixelsPerUnitMultiplier = 2.4f;
+                float left = .065f + i * .176f;
+                Bounds(button.rectTransform, left, .11f, left + .166f, .46f);
+                view.nestDialogChoices[i] = Button(button);
+                view.nestDialogChoices[i].transition = Selectable.Transition.ColorTint;
+                view.nestDialogIcons[i] = Picture("Icon", button.rectTransform, null, .11f, .45f, .89f, .92f);
+                view.nestDialogLabels[i] = Label("Caption", button.rectTransform, view.shared, .05f, .08f, .95f, .43f, 39, Color.white);
+            }
+            overlay.gameObject.SetActive(false);
+        }
+
 
         private static ScrollRect Scroll(RectTransform viewport, bool horizontal, out RectTransform content)
         {

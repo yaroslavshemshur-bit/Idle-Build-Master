@@ -1,5 +1,6 @@
 using System;
 using IBM.Application;
+using IBM.Domain;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -46,8 +47,12 @@ namespace IBM.Presentation.UI
             if (window && window.gameObject.activeSelf)
             {
                 if (!CanShow || HasOtherOverlay || selectedTab != hero.SelectedTab ||
-                    openedRun != root.Session.CurrentRunId || Keyboard.current?.escapeKey.wasPressedThisFrame == true)
+                    openedRun != root.Session.CurrentRunId)
                     Close();
+                else if (Keyboard.current?.escapeKey.wasPressedThisFrame == true)
+                {
+                    if (!window.CloseNestDialog()) Close();
+                }
                 else FitWindow();
             }
             if (Time.unscaledTime < nextRefresh) return;
@@ -85,7 +90,9 @@ namespace IBM.Presentation.UI
             openedRun = session.CurrentRunId;
             window.transform.SetAsLastSibling();
             EventSystem.current?.SetSelectedGameObject(null);
-            window.Open(session.PetContent, data, Claim);
+            window.Open(session.PetContent, data, Claim,
+                (slot, egg) => ExecuteNest(PetAction.StartIncubation, slot, egg: egg),
+                slot => ExecuteNest(PetAction.UpgradeNest, slot));
             if (data.HasUnseenPet) Execute(PetAction.AcknowledgeCollection);
             FitWindow();
             RefreshWindow();
@@ -109,20 +116,26 @@ namespace IBM.Presentation.UI
         private void RefreshWindow()
         {
             if (root.Session is { } session)
-                window.Refresh(session.ReadPets(), session.PetIncubationRemaining);
+                window.Refresh(session.ReadPets(), session.PetIncubationRemaining, session.ReadRewards().Balance);
         }
 
         private void Claim(int slot, ulong id)
         {
             var session = root.Session;
             if (session == null || session.PetIncubationRemaining(slot) > TimeSpan.Zero) return;
-            Execute(PetAction.Claim, slot, id);
-            RefreshWindow();
-            RefreshEntry();
+            ExecuteNest(PetAction.Claim, slot, id);
         }
 
-        private void Execute(PetAction action, int slot = 0, ulong id = 0) =>
-            root.Execute(new PetCommand(Guid.NewGuid().ToString("N"), root.CommandRevision, action, slot: slot, targetId: id));
+        private bool ExecuteNest(PetAction action, int slot, ulong id = 0, PetRarity egg = default)
+        {
+            var result = Execute(action, slot, id, egg);
+            RefreshWindow();
+            RefreshEntry();
+            return result.Status == CommandStatus.Applied;
+        }
+
+        private CommandResult Execute(PetAction action, int slot = 0, ulong id = 0, PetRarity egg = default) =>
+            root.Execute(new PetCommand(Guid.NewGuid().ToString("N"), root.CommandRevision, action, egg: egg, slot: slot, targetId: id));
 
         private void Close()
         {
