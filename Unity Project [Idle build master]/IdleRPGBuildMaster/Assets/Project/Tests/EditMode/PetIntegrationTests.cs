@@ -109,6 +109,23 @@ namespace IBM.Tests.EditMode
         }
 
         [Test]
+        public void DivineCriticalCarriesTheCriticalLevelToTheDamageNumberEvent()
+        {
+            var source = fixture.State(2);
+            CE06Fixture.Primary(source, PrimaryStatKind.Vitality, 100_000);
+            CE06Fixture.Primary(source, PrimaryStatKind.Dexterity, 100);
+            var session = binding.CreateSession(WithPet(source, "pet_celestial_dragon", "divine_critical", true, "lethal", "brutal"));
+            Prepare(session, delayOrdinaryAttacks: true, firstOrdinaryAttack: 35_100_000);
+            var result = Advance(session, 36_000_000);
+
+            var attacks = result.Attacks.Where(hit => hit.AttackerId == 1 && hit.Result.CriticalLevel > 0).ToArray();
+            Assert.That(attacks, Is.Not.Empty);
+            foreach (var hit in attacks)
+                Assert.That(result.Vitals.Any(fact => fact.ActorId == hit.TargetId && !fact.Healing &&
+                    fact.CriticalLevel == hit.Result.CriticalLevel && fact.Amount == hit.Result.Damage.ActualHpLost), Is.True);
+        }
+
+        [Test]
         public void WinterAddsOnlyTheTwoNewBossMilestones()
         {
             var winter = new ProductionCatalogBinding(fixture.Asset,
@@ -321,7 +338,7 @@ namespace IBM.Tests.EditMode
             new GameState(source.Account, source.Run, source.Combat, binding.Versions,
                 source.Random, new OfflineAccountingState { AccountedThroughUtc = now.ToString("O") });
 
-        private GameState WithPet(GameState source, string species, string ability, bool equipped)
+        private GameState WithPet(GameState source, string species, string ability, bool equipped, params string[] traits)
         {
             var dto = GameSnapshotDto.FromState(Version(source), binding.Content.MechanicalHash, binding.Pets);
             dto.pets.unlocked = true;
@@ -330,7 +347,7 @@ namespace IBM.Tests.EditMode
             dto.pets.nextInstanceId = "2";
             dto.pets.hatchRandom = new RngDto { state = "1", increment = "3" };
             dto.pets.instances = new[] { new GameSnapshotDto.PetDto { id = "1", species = species,
-                ability = ability, traits = Array.Empty<string>() } };
+                ability = ability, traits = traits } };
             if (equipped) dto.pets.equipped[0] = "1";
             return dto.ToState(binding.Content, binding.Versions, petCatalog: binding.Pets);
         }

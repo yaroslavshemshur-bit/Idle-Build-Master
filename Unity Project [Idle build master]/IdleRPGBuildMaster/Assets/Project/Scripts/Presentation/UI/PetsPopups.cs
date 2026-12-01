@@ -425,8 +425,8 @@ namespace IBM.Presentation.UI
         };
         private Sprite StatIcon(PetStat stat) => stat switch
         {
-            PetStat.CriticalChance => window.shared.Sprite("derived.icon.Accuracy"),
-            PetStat.CriticalDamage => window.shared.Sprite("wardrobe.damage"),
+            PetStat.CriticalChance => HeroPrimaryParameters.Icon(8, true),
+            PetStat.CriticalDamage => HeroPrimaryParameters.Icon(9, true),
             _ => window.NurseryIcon(stat)
         };
     }

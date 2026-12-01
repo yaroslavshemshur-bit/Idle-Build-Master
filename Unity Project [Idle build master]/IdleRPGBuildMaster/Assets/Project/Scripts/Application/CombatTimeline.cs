@@ -42,8 +42,9 @@ namespace IBM.Application
         public readonly CombatEventOrigin Origin;
         public readonly string PhaseId;
         public readonly ulong PetInstanceId;
-        public CombatVitalFact(ulong id,GameNumber amount,bool healing,bool hero,CombatEventOrigin origin=CombatEventOrigin.DirectAttack,string phaseId=null,ulong petInstanceId=0)
-        {ActorId=id;Amount=amount;Healing=healing;Hero=hero;Origin=origin;PhaseId=phaseId;PetInstanceId=petInstanceId;}
+        public readonly int CriticalLevel;
+        public CombatVitalFact(ulong id,GameNumber amount,bool healing,bool hero,CombatEventOrigin origin=CombatEventOrigin.DirectAttack,string phaseId=null,ulong petInstanceId=0,int criticalLevel=0)
+        {ActorId=id;Amount=amount;Healing=healing;Hero=hero;Origin=origin;PhaseId=phaseId;PetInstanceId=petInstanceId;CriticalLevel=criticalLevel;}
     }
     public sealed class CombatTimelineResult
     {
@@ -257,7 +258,7 @@ namespace IBM.Application
                 }
                 PeakP013=Math.Max(PeakP013,p013);PeakP020=Math.Max(PeakP020,p020);
             }
-            void RecordVital(CombatVitalFact v)=>Vitals.Add(new CombatVitalFact(v.ActorId,v.Amount,v.Healing,v.Hero,v.Origin,_combat.Boss.PhaseId.Value??"none"));
+            void RecordVital(CombatVitalFact v)=>Vitals.Add(new CombatVitalFact(v.ActorId,v.Amount,v.Healing,v.Hero,v.Origin,_combat.Boss.PhaseId.Value??"none",v.PetInstanceId,v.CriticalLevel));
 
             public OrdinaryAttackHandler(CombatState combat, SimulationScheduler scheduler, Pcg32 random,
                 ICombatStatsProvider stats, ICombatTargetPolicy targets, BalanceCatalog balance,
@@ -625,7 +626,7 @@ namespace IBM.Application
                     if (attacker.IsHero != target.IsHero) RecordBreathHit(target);
                     if(target.IsHero)_incoming=_incoming.Add(attack.Damage.ResolvedDamage);
                     if(attack.Damage.ActualHpLost.CompareTo(GameNumber.Zero)>0)RecordVital(new CombatVitalFact(target.InstanceId,attack.Damage.ActualHpLost,false,target.IsHero,
-                        extraAttackOwner == 0 ? CombatEventOrigin.DirectAttack : CombatEventOrigin.PetExtraAttack, petInstanceId: extraAttackOwner));
+                        extraAttackOwner == 0 ? CombatEventOrigin.DirectAttack : CombatEventOrigin.PetExtraAttack, petInstanceId: extraAttackOwner, criticalLevel: attack.CriticalLevel));
                     target.Hp = attack.Damage.FinalHp;
                     target.RegenAnchorAt = scheduler.Now;
                     target.RegenAnchorHp = target.Hp;

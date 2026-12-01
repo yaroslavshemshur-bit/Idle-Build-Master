@@ -6,6 +6,12 @@ namespace IBM.Application
 {
     public sealed class HeroScreenData
     {
+        public static IReadOnlyList<CombatStat> DerivedStatOrder { get; } = Array.AsReadOnly(new[]
+        {
+            CombatStat.MinDamage, CombatStat.MaxDamage, CombatStat.MaxHp, CombatStat.RegenPerSecond,
+            CombatStat.Block, CombatStat.Accuracy, CombatStat.Evasion, CombatStat.AttackSpeedRating,
+            CombatStat.CriticalChance, CombatStat.CriticalDamage
+        });
         public string RunId { get; internal set; }
         public string EquippedSkinId { get; internal set; }
         public string EncounterId { get; internal set; }
@@ -170,7 +176,7 @@ namespace IBM.Application
             var derived = resolver.ResolveDerived();
             var frequencyFormula=resolver.DescribeFrequency(out var ratingScale,out var flatFrequency);
             var derivedFormulas=new List<string>();
-            foreach(var stat in new[]{CombatStat.MinDamage,CombatStat.MaxDamage,CombatStat.MaxHp,CombatStat.RegenPerSecond,CombatStat.Block,CombatStat.Accuracy,CombatStat.Evasion,CombatStat.AttackSpeedRating})
+            foreach(var stat in HeroScreenData.DerivedStatOrder)
                 derivedFormulas.Add(resolver.DescribeBase(stat,balance.Contains(new ContentId("combat.hero.regen.base"))?balance.Require(new ContentId("combat.hero.regen.base"),BalanceValueKind.Number).Number:(GameNumber?)null)+(stat==CombatStat.AttackSpeedRating?"\n"+frequencyFormula:""));
             var inspections = includeParticipants ? ReadCombatParticipants(balance, target) : null;
             if(inspections!=null)foreach(var a in combat.Actors)if(a.IsHero)inspections[a.InstanceId].CurrentSources=statSources.AsReadOnly();

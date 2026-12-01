@@ -166,6 +166,8 @@ namespace IBM.Domain
                 case CombatStat.Evasion:return C("evasion.base")+" + {Agility}";
                 case CombatStat.RegenPerSecond:return C("regen.base")+" + {Vitality} × "+C("regen.vit_factor");
                 case CombatStat.AttackSpeedRating:return C("attack_speed.base_rating")+" + {Agility} × "+C("attack_speed.agi_factor");
+                case CombatStat.CriticalChance: return "0%";
+                case CombatStat.CriticalDamage: return "200%";
                 default:return "{"+stat+"}";
             }
         }

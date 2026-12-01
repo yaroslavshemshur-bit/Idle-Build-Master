@@ -1,5 +1,9 @@
 {
   "entries": [
+    {"key":"derived.8","text":"치명타 확률"},
+    {"key":"derived.9","text":"치명타 피해"},
+    {"key":"derived.info.8","text":"일반 공격 적중 시 치명타가 발생할 확률입니다."},
+    {"key":"derived.info.9","text":"일반 피해 대비 치명타 피해의 비율입니다."},
     {"key":"season.hud.title","text":"이벤트"},
     {"key":"r03.source.bundle","text":"구매한 패키지"},
     {"key":"shop.bundle.retry","text":"다시 시도"},

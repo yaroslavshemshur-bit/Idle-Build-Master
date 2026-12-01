@@ -199,7 +199,7 @@ namespace IBM.Presentation.UI
             var multiplierButton=view.multiplier.GetComponent<Button>()??view.multiplier.gameObject.AddComponent<Button>();
             view.multiplier.raycastTarget=true;multiplierButton.targetGraphic=view.multiplier;multiplierButton.onClick.AddListener(ShowExpInformation);
             view.expButton.onClick.AddListener(()=>{if(InputBusy())return;if(view.GetComponent<UnifiedCombatHeaderLayout>()!=null)ShowDialog(catalog.Text("exp"),catalog.Text("exp.info"),false);else SelectTab((int)GameplayPanel.Hero);});
-            for(int i=0;i<8;i++){int index=i;view.derivedInfo[i].onClick.AddListener(()=>ShowStatInformation(index,true));}
+            for(int i=0;i<view.derivedInfo.Length;i++){int index=i;view.derivedInfo[i].onClick.AddListener(()=>ShowStatInformation(index,true));}
             view.settingsButton.onClick.AddListener(ShowSettings);
             view.locationButton.onClick.AddListener(OpenWorld);
             view.stageButton.onClick.AddListener(OpenWorld);
@@ -597,8 +597,8 @@ namespace IBM.Presentation.UI
              view.statPrices[i].text=pending==p.Stat?"...":UiNumber.Format(p.Cost)+" "+catalog.Text("exp");
              view.purchases[i].GetComponent<Button>().interactable=p.Affordable&&!pending.HasValue;view.purchases[i].allowRepeat=mode==1&&guide!=Guide.Stats;}
             var d=model.Derived;
-            var values=new[]{UiNumber.Format(d.MinDamage),UiNumber.Format(d.MaxDamage),UiNumber.Format(d.MaxHp),UiNumber.Format(d.RegenPerSecond)+catalog.Text("per.second"),UiNumber.Format(d.Block),UiNumber.Format(d.Accuracy),UiNumber.Format(d.Evasion),d.AttacksPerSecond.ToString("0.#",UiNumber.Culture(GameLocalization.Language))+catalog.Text("per.second")};
-            for(int i=0;i<8;i++)view.derivedValues[i].text=values[i];
+            var values=new[]{UiNumber.Format(d.MinDamage),UiNumber.Format(d.MaxDamage),UiNumber.Format(d.MaxHp),UiNumber.Format(d.RegenPerSecond)+catalog.Text("per.second"),UiNumber.Format(d.Block),UiNumber.Format(d.Accuracy),UiNumber.Format(d.Evasion),d.AttacksPerSecond.ToString("0.#",UiNumber.Culture(GameLocalization.Language))+catalog.Text("per.second"),UiNumber.StatPercent(d.CriticalChance),UiNumber.StatPercent(d.CriticalDamage)};
+            for(int i=0;i<values.Length;i++)view.derivedValues[i].text=values[i];
             if(model.PrimaryParameters!=null)for(int i=0;i<4;i++)view.primaryValues[i].text=UiNumber.Format(model.PrimaryParameters[i].Value);
             SyncActors();
             if(choiceDialog && !browsingChoicePowers && model.PowerOffer.Count>0 && model.PowerOfferContext!=offerKey)PowerChoice();

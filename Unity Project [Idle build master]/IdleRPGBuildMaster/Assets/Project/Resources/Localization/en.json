@@ -1,5 +1,13 @@
 {
   "entries": [
+    {"key":"derived.8","text":"Crit chance"},
+    {"key":"derived.9","text":"Crit damage"},
+    {"key":"derived.info.8","text":"Chance for a landed basic attack to crit. The normal roll caps at 100%. Divine Critical can use excess chance to add critical levels."},
+    {"key":"derived.info.9","text":"Damage of a critical hit as a percentage of normal damage. Bonuses add percentage points."},
+    {"key":"r03.source.nursery","text":"Nursery"},
+    {"key":"r03.source.pet","text":"Pet"},
+    {"key":"r03.source.pet_trait","text":"Pet trait"},
+    {"key":"r03.source.pet_ability","text":"Pet ability"},
     {"key":"swap.protect.unique","text":"Confirm unique item sales"},
     {"key":"swap.protect.unique.title","text":"Sell unique item"},
     {"key":"swap.protect.unique.prompt","text":"Are you sure you want to sell this item?"},

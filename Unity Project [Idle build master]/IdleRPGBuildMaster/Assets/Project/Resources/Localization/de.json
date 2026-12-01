@@ -1,5 +1,9 @@
 {
   "entries": [
+    {"key":"derived.8","text":"Kritchance"},
+    {"key":"derived.9","text":"Kritschaden"},
+    {"key":"derived.info.8","text":"Chance auf einen kritischen Treffer mit einem normalen Angriff."},
+    {"key":"derived.info.9","text":"Kritischer Schaden in Prozent des normalen Schadens."},
     {"key":"season.hud.title","text":"Event"},
     {"key":"r03.source.bundle","text":"Gekaufte Pakete"},
     {"key":"shop.bundle.retry","text":"Erneut versuchen"},

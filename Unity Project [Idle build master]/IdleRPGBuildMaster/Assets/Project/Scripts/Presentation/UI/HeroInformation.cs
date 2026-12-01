@@ -40,7 +40,7 @@ namespace IBM.Presentation.UI
         }
         public void ShowStatInformation(int index,bool derived)
         {
-            if(model==null||index<0||index>=(derived?8:4)||!BeginInformation())return;
+            if(model==null||index<0||index>=(derived?view.derivedValues.Length:4)||!BeginInformation())return;
             if (derived && index >= 4 && index <= 6 && port is IHeroHudPort) model = port.Read(mode);
             OpenInformation((derived?"derived:":"stat:")+index,()=>{
                 var id=(derived?"derived.":"stat.")+index;
@@ -57,7 +57,7 @@ namespace IBM.Presentation.UI
                     }
                 }
                 if(!derived && model.PrimaryParameters!=null)AddTotalStatMultiplier(content,model.PrimaryParameters[index]);
-                if(derived&&model.DerivedFormulas!=null)
+                if(derived&&model.DerivedFormulas!=null&&index<model.DerivedFormulas.Count)
                 {
                     string formula=model.DerivedFormulas[index];
                     if(index==1)
@@ -79,7 +79,7 @@ namespace IBM.Presentation.UI
                         formula=formula.Replace("{"+stat+"}",catalog.Text((int)stat<4?"r03.primary."+(int)stat:"r03.field."+stat));
                     content.Add(GameLocalization.Text("stat.formula"),formula);
                     content.Description+="\n\n"+GameLocalization.Text("stat.derived.note");
-                    var target=new[]{CombatStat.MinDamage,CombatStat.MaxDamage,CombatStat.MaxHp,CombatStat.RegenPerSecond,CombatStat.Block,CombatStat.Accuracy,CombatStat.Evasion,CombatStat.AttackSpeedRating}[index];
+                    var target=HeroScreenData.DerivedStatOrder[index];
                     AddStatSources(content,model.StatSources.Where(x=>x.Modifier.Target==target&&x.Condition!="frequency").ToArray(),catalog);
                     if(index==7){content.Description+="\n\n"+GameLocalization.Text("stat.frequency.note");AddStatSources(content,model.StatSources.Where(x=>x.Condition=="frequency").ToArray(),catalog);}
                 }
@@ -111,7 +111,17 @@ namespace IBM.Presentation.UI
             {
                 var source=group.First();var m=source.Modifier;
                 string label=GameLocalization.Text("r03.source."+source.Category);
-                if(!string.IsNullOrEmpty(source.Id))label+=" · "+catalog.Text(source.Id);
+                if(!string.IsNullOrEmpty(source.Id))
+                {
+                    string id = source.Category switch
+                    {
+                        "pet" => "pets.species." + source.Id,
+                        "pet_trait" => "pets.trait." + source.Id,
+                        "pet_ability" => "pets.ability." + source.Id,
+                        _ => source.Id
+                    };
+                    label += " · " + GameLocalization.Text(id, catalog.Text(source.Id));
+                }
                 if(source.InstanceId!=0)label+=" #"+source.InstanceId;
                 if(source.Condition=="primary_missing_hp")label+=" · "+GameLocalization.Text("stat.condition.missing.hp");
                 if(source.Condition=="while_active")label+=" · "+GameLocalization.Text("stat.condition.active");
@@ -121,6 +131,10 @@ namespace IBM.Presentation.UI
                     m.Kind==StatModifierKind.Conversion?UiNumber.Format(amount.Multiply(GameNumber.FromInt64(100)))+"% "+GameLocalization.Text("r03.from")+" "+catalog.Text((int)m.Source<4?"r03.primary."+(int)m.Source:"r03.field."+m.Source):
                     m.Kind==StatModifierKind.ReplaceMinimum?GameLocalization.Text("stat.replacement")+" "+catalog.Text((int)m.Source<4?"r03.primary."+(int)m.Source:"r03.field."+m.Source):
                     (amount.CompareTo(GameNumber.Zero)>=0?"+":"")+UiNumber.Format(amount);
+                if (m.Kind == StatModifierKind.Flat && m.Target is CombatStat.CriticalChance or CombatStat.CriticalDamage)
+                    value = (amount.CompareTo(GameNumber.Zero) >= 0 ? "+" : "") +
+                        UiNumber.Format(amount.Multiply(GameNumber.FromInt64(100)), NumberProfile.Detail, GameLocalization.Language) +
+                        GameLocalization.LegacyText(" п.п.", " pp");
                 content.Add(label,value);
             }
         }
