@@ -50,7 +50,6 @@ namespace IBM.Editor.UI
                 BuildMeadow(view, inset);
                 BuildCollection(view, blue, inset);
                 BuildNests(view, inset, blue, neutral);
-                BuildNestDialog(view, surface.sprite, blue);
 
                 view.portraitFallback = Sprite(Pets + "Species/wolf_pup/WolfPup_Portrait.png");
                 view.worldFallback = Sprite(Pets + "Species/wolf_pup/WolfPup_Sprite.png");
@@ -362,39 +361,6 @@ namespace IBM.Editor.UI
                 row.upgrade = Button(Picture("Upgrade badge", nestRoot, hint, .80f, .77f, .966f, .97f));
             }
         }
-
-        private static void BuildNestDialog(PetsWindow view, Sprite surface, Sprite blue)
-        {
-            var overlay = Graphic("Incubator dialog overlay", (RectTransform)view.transform, null);
-            overlay.color = new Color(0, 0, 0, .48f);
-            overlay.raycastTarget = true;
-            view.nestDialog = overlay.gameObject;
-            var card = Sliced("Incubator dialog", overlay.rectTransform, surface);
-            Bounds(card.rectTransform, .11f, .35f, .89f, .66f);
-            card.raycastTarget = true;
-            view.nestDialogTitle = Label("Title", card.rectTransform, view.shared, .06f, .73f, .82f, .95f, 52, Ink);
-            view.nestDialogMessage = Label("Message", card.rectTransform, view.shared, .05f, .48f, .95f, .72f, 42, Ink);
-            view.nestDialogClose = Button(Picture("Close dialog", card.rectTransform,
-                Sprite(Art + "Settings/Owner/settings_close_red_base.png"), .85f, .76f, .96f, .95f));
-            Picture("Cross", (RectTransform)view.nestDialogClose.transform,
-                Sprite(Art + "Settings/Owner/settings_close_cross.png"), .20f, .19f, .80f, .82f);
-            view.nestDialogChoices = new Button[5];
-            view.nestDialogLabels = new TMP_Text[5];
-            view.nestDialogIcons = new Image[5];
-            for (int i = 0; i < view.nestDialogChoices.Length; i++)
-            {
-                var button = Sliced("Choice " + (i + 1), card.rectTransform, blue);
-                button.pixelsPerUnitMultiplier = 2.4f;
-                float left = .065f + i * .176f;
-                Bounds(button.rectTransform, left, .11f, left + .166f, .46f);
-                view.nestDialogChoices[i] = Button(button);
-                view.nestDialogChoices[i].transition = Selectable.Transition.ColorTint;
-                view.nestDialogIcons[i] = Picture("Icon", button.rectTransform, null, .11f, .45f, .89f, .92f);
-                view.nestDialogLabels[i] = Label("Caption", button.rectTransform, view.shared, .05f, .08f, .95f, .43f, 39, Color.white);
-            }
-            overlay.gameObject.SetActive(false);
-        }
-
 
         private static ScrollRect Scroll(RectTransform viewport, bool horizontal, out RectTransform content)
         {

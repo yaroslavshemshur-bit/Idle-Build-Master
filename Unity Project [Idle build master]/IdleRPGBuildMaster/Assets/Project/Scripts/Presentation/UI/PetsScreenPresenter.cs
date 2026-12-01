@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using IBM.Application;
 using IBM.Domain;
 using UnityEngine;
@@ -85,14 +87,13 @@ namespace IBM.Presentation.UI
             {
                 window = Instantiate(prefab, safeArea.transform);
                 window.close.onClick.AddListener(Close);
+                window.BindPopups(ExecutePopup, root.StartPetIncubationAdvertisement, ReadAdvertisement);
             }
             selectedTab = hero.SelectedTab;
             openedRun = session.CurrentRunId;
             window.transform.SetAsLastSibling();
             EventSystem.current?.SetSelectedGameObject(null);
-            window.Open(session.PetContent, data, Claim,
-                (slot, egg) => ExecuteNest(PetAction.StartIncubation, slot, egg: egg),
-                slot => ExecuteNest(PetAction.UpgradeNest, slot));
+            window.Open(session.PetContent, data, Claim);
             if (data.HasUnseenPet) Execute(PetAction.AcknowledgeCollection);
             FitWindow();
             RefreshWindow();
@@ -123,19 +124,43 @@ namespace IBM.Presentation.UI
         {
             var session = root.Session;
             if (session == null || session.PetIncubationRemaining(slot) > TimeSpan.Zero) return;
-            ExecuteNest(PetAction.Claim, slot, id);
+            var before = session.ReadPets();
+            if (ExecutePopup(PetAction.Claim, slot, id, default, null).Status != CommandStatus.Applied)
+            {
+                hero.view.feedback.text = PetsWindow.T("Не удалось забрать питомца", "Could not claim the pet");
+                return;
+            }
+            var after = session.ReadPets();
+            if (after.LifetimeObtained <= before.LifetimeObtained) return;
+            var received = after.Instances.Keys.FirstOrDefault(key => !before.Instances.ContainsKey(key));
+            if (received != 0) window.Reward(received);
         }
 
-        private bool ExecuteNest(PetAction action, int slot, ulong id = 0, PetRarity egg = default)
+        private CommandResult ExecutePopup(PetAction action, int slot, ulong id, PetRarity egg, IEnumerable<ulong> selected)
         {
-            var result = Execute(action, slot, id, egg);
+            var result = Execute(action, slot, id, egg, selected);
             RefreshWindow();
             RefreshEntry();
-            return result.Status == CommandStatus.Applied;
+            return result;
         }
 
-        private CommandResult Execute(PetAction action, int slot = 0, ulong id = 0, PetRarity egg = default) =>
-            root.Execute(new PetCommand(Guid.NewGuid().ToString("N"), root.CommandRevision, action, egg: egg, slot: slot, targetId: id));
+        private (bool Available, bool Busy, string Error) ReadAdvertisement(ulong incubationId)
+        {
+            var ads = root.Advertisements;
+            var state = root.Session.ReadAdvertisements();
+            var attempt = state.Attempt;
+            bool matching = attempt?.Placement == GameSession.PetIncubationAdPlacement &&
+                attempt.TargetId == incubationId.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            string error = matching && (attempt.State is AdvertisementState.Failed or AdvertisementState.Cancelled or
+                AdvertisementState.Abandoned) ? "AdNotConfirmed" : null;
+            return (ads?.AvailableFor(GameSession.PetIncubationAdPlacement) == true,
+                ads?.Busy == true || state.Pending, error);
+        }
+
+        private CommandResult Execute(PetAction action, int slot = 0, ulong id = 0, PetRarity egg = default,
+            IEnumerable<ulong> selected = null) =>
+            root.Execute(new PetCommand(Guid.NewGuid().ToString("N"), root.CommandRevision, action, egg: egg,
+                slot: slot, targetId: id, selectedPets: selected));
 
         private void Close()
         {

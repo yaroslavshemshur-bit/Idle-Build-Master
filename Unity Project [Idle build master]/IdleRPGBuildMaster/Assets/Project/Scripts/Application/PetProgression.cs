@@ -121,11 +121,22 @@ namespace IBM.Application
         internal long RemainingTicks(PetCatalog catalog, PetNest nest, long utcTicks)
         {
             if (!nest.Occupied || nest.Skipped) return 0;
-            var tuning = catalog.Incubation;
-            int reduction = GlobalUpgradeLevel * tuning.GlobalReductionBp + nest.UpgradeLevel * tuning.LocalReductionBp;
-            long duration = tuning.BaseSeconds[EggIndex(nest.Egg)] * (TimeSpan.TicksPerSecond / 10_000) * (10_000 - reduction);
             long elapsed = Math.Max(0, Math.Max(utcTicks, UtcFloor) - nest.StartedUtcTicks);
-            return Math.Max(0, duration - elapsed - nest.AdsUsed * (long)tuning.AdSeconds * TimeSpan.TicksPerSecond);
+            return Math.Max(0, IncubationTicks(catalog, nest.UpgradeLevel, nest.Egg) - elapsed -
+                nest.AdsUsed * (long)catalog.Incubation.AdSeconds * TimeSpan.TicksPerSecond);
+        }
+
+        internal long IncubationTicks(PetCatalog catalog, int localLevel, PetRarity egg)
+        {
+            var tuning = catalog.Incubation;
+            int reduction = GlobalUpgradeLevel * tuning.GlobalReductionBp + localLevel * tuning.LocalReductionBp;
+            return tuning.BaseSeconds[EggIndex(egg)] * (TimeSpan.TicksPerSecond / 10_000) * (10_000 - reduction);
+        }
+
+        internal static long SkipPrice(PetIncubationTuning tuning, long remainingTicks)
+        {
+            long unit = tuning.SkipSecondsPerCrystal * TimeSpan.TicksPerSecond;
+            return (remainingTicks + unit - 1) / unit;
         }
 
         internal void Validate(PetCatalog catalog)
@@ -353,8 +364,7 @@ namespace IBM.Application
                     if (command.Action == PetAction.Skip)
                     {
                         if (left == 0) return "IncubationAlreadyReady";
-                        long unit = tuning.SkipSecondsPerCrystal * TimeSpan.TicksPerSecond;
-                        long price = (left + unit - 1) / unit;
+                        long price = PetAccountState.SkipPrice(tuning, left);
                         if (draft.Account.Rewards.Balance < price) return "InsufficientCrystals";
                         SpendPetCrystals(draft.Account.Rewards, price);
                         nest.Skipped = true;
