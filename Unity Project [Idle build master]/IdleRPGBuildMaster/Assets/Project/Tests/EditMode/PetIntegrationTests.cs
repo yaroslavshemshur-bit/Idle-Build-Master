@@ -49,6 +49,10 @@ namespace IBM.Tests.EditMode
             var old = session.CaptureAtSafePoint().Combat.Actors.Single(actor => actor.IsHero);
             var result = session.Execute(new PetCommand("equip-bear", session.ReadView().Revision, PetAction.Equip, targetId: 1));
             Assert.That(result.Status, Is.EqualTo(CommandStatus.Applied), result.Reason);
+            var hud = session.ReadHeroHud(binding.Balance, 1);
+            Assert.That(hud.RearPet.Species.Value, Is.EqualTo("pet_bear_cub"));
+            Assert.That(hud.RearPet.InstanceId, Is.EqualTo(1UL));
+            Assert.That(hud.FrontPet.InstanceId, Is.Zero);
             var after = RoundTrip(session.CaptureAtSafePoint()).Combat.Actors.Single(actor => actor.IsHero);
             Assert.That(after.Hp, Is.EqualTo(old.Hp));
             Assert.That(after.MaxHp, Is.EqualTo(old.MaxHp.Multiply(GameNumber.Create(105, -2))));
@@ -124,6 +128,7 @@ namespace IBM.Tests.EditMode
             var session = binding.CreateSession(WithPet(fixture.State(2), "pet_thunder_sprite", "overcharge", true));
             var prepared = Prepare(session, delayOrdinaryAttacks: true);
             var results = Advance(session, 2_100_000);
+            Assert.That(results.PetAbilityActivations, Is.EqualTo(new[] { 1UL }));
             Assert.That(results.Attacks.Count, Is.EqualTo(4));
             Assert.That(results.Attacks.All(hit => hit.Origin == CombatEventOrigin.PetExtraAttack && hit.PetInstanceId == 1), Is.True);
             var restored = RoundTrip(session.CaptureAtSafePoint());

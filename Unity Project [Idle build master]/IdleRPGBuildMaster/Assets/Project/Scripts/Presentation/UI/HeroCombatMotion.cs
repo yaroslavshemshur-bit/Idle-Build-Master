@@ -118,7 +118,10 @@ namespace IBM.Presentation.UI
         }
         void MotionCommitted(CombatTimelineResult result)
         {
-            if(model==null || !isActiveAndEnabled || !Motion.enabled)return;
+            if(model==null || !isActiveAndEnabled)return;
+            // The current session publishes each committed slice once, including chained clears.
+            combatPets?.Pulse(result.PetAbilityActivations);
+            if(!Motion.enabled)return;
             if(result.PresentationRunId!=motionRun || !ReferenceEquals(result.EncounterToken,motionEncounter))
             {
                 var current=port?.Read(mode);

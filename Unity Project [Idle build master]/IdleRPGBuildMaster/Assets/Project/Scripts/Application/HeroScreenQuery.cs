@@ -14,6 +14,8 @@ namespace IBM.Application
         });
         public string RunId { get; internal set; }
         public string EquippedSkinId { get; internal set; }
+        public CombatPetData RearPet { get; internal set; }
+        public CombatPetData FrontPet { get; internal set; }
         public string EncounterId { get; internal set; }
         public object EncounterToken { get; internal set; }
         public bool EncounterActive { get; internal set; }
@@ -53,6 +55,16 @@ namespace IBM.Application
         public long BossBreakRequired { get; internal set; }
         public double BossSeconds { get; internal set; }
     }
+    public readonly struct CombatPetData
+    {
+        public ulong InstanceId { get; }
+        public ContentId Species { get; }
+        public PetRarity Rarity { get; }
+
+        internal CombatPetData(ulong instanceId, ContentId species, PetRarity rarity) =>
+            (InstanceId, Species, Rarity) = (instanceId, species, rarity);
+    }
+
     public readonly struct PrimaryParameterData
     {
         public readonly PrimaryStatKind Stat;
@@ -137,6 +149,17 @@ namespace IBM.Application
         public HeroScreenData ReadHeroScreen(BalanceCatalog balance, int buyMode) => ReadHeroScreen(balance, buyMode, true);
 
         public HeroScreenData ReadHeroHud(BalanceCatalog balance, int buyMode) => ReadHeroScreen(balance, buyMode, false);
+
+        private CombatPetData ReadCombatPet(int slot)
+        {
+            var pets = _state.Account.Pets;
+            if (_petCatalog == null || !pets.Unlocked ||
+                (slot == 1 && pets.LifetimeObtained < _petCatalog.SecondPetLifetime) ||
+                !pets.Instances.TryGetValue(pets.EquippedAt(slot), out var instance) ||
+                !_petCatalog.Pets.TryGetValue(instance.DefinitionId, out var species))
+                return default;
+            return new CombatPetData(pets.EquippedAt(slot), species.Id, species.Rarity);
+        }
 
         private HeroScreenData ReadHeroScreen(BalanceCatalog balance, int buyMode, bool includeParticipants)
         {
@@ -225,6 +248,7 @@ namespace IBM.Application
             var candidates=new List<PowerDescriptionData>();foreach(var id in offers)candidates.Add(ReadPowerDescription(id));
             int offerPoint=ResolveMilestone(run.ActivePowerOfferMilestoneId)?.Point??0;
             return new HeroScreenData { RunId=run.RunId, EquippedSkinId=_state.Account.Skins.Equipped.Value, EncounterId=combat.EncounterId.Value, EncounterToken=combat.InspectionIdentity, EncounterActive=combat.Active, PowerOfferContext=PowerChoiceIdentity.For(run),
+                RearPet=ReadCombatPet(0), FrontPet=ReadCombatPet(1),
                 PowerOfferMilestoneId=run.ActivePowerOfferMilestoneId.Value,PowerOfferPoint=offerPoint,PowerCandidates=candidates.AsReadOnly(),
                 Appearance=0, Revision=_state.Revision, LocationId=stage.LocationId.Value,
                 Stage=EndlessContent.IsStage(stage.Id)?_state.Run.EndlessLevel:index+1, StageCount=location.ProgressStageCount, Clears=clears, Required=required,

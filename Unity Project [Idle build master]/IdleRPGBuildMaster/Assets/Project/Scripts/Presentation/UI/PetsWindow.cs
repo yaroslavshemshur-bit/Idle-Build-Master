@@ -373,10 +373,8 @@ namespace IBM.Presentation.UI
         {
             if (!art.TryGetValue(species, out var pair))
             {
-                string folder = species.Value.StartsWith("pet_", StringComparison.Ordinal) ? species.Value.Substring(4) : species.Value;
-                var sprites = Resources.LoadAll<Sprite>("PetsUI/Species/" + folder);
-                pair = (sprites.FirstOrDefault(sprite => sprite.name.EndsWith("_Portrait", StringComparison.Ordinal)) ?? portraitFallback,
-                    sprites.FirstOrDefault(sprite => sprite.name.EndsWith("_Sprite", StringComparison.Ordinal)) ?? worldFallback);
+                var sprites = PetSpeciesArt.Load(species);
+                pair = (sprites.Portrait ?? portraitFallback, sprites.World ?? worldFallback);
                 art.Add(species, pair);
             }
             return pair;

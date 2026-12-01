@@ -65,6 +65,21 @@ namespace IBM.Application
 
         internal PetAbilityState Find(ulong instanceId) => Abilities.Find(row => row.InstanceId == instanceId);
 
+        // Only successful activations move the deadline of an existing ability forward.
+        // Report each pet once per presentation slice, including loot abilities.
+        internal IReadOnlyList<ulong> ActivationsSince(PetBattleState before)
+        {
+            if (before == null) return Array.Empty<ulong>();
+            List<ulong> activated = null;
+            foreach (var ability in Abilities)
+            {
+                var previous = before.Find(ability.InstanceId);
+                if (previous != null && ability.ReadyAt > previous.ReadyAt)
+                    (activated ??= new List<ulong>(2)).Add(ability.InstanceId);
+            }
+            return activated == null ? Array.Empty<ulong>() : activated.AsReadOnly();
+        }
+
         internal bool IsActive(string id, long now) =>
             Abilities.Exists(state => state.Definition.HandlerId.Value == id && state.Active(now));
 

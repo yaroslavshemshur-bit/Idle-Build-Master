@@ -59,6 +59,7 @@ namespace IBM.Application
         public IReadOnlyList<ReactiveDamageRecord> Reactions { get; }
         public IReadOnlyList<HitTakenAction> HitTakenActions { get; }
         public IReadOnlyList<CombatVitalFact> Vitals { get; }
+        public IReadOnlyList<ulong> PetAbilityActivations { get; internal set; } = Array.Empty<ulong>();
         public GameNumber OverkillPacket { get; internal set; }
         public bool HeroWasDowned { get; internal set; }
         public ScheduledEvent? DeferredAttackDuringRecovery { get; internal set; }

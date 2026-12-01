@@ -21,6 +21,7 @@ namespace IBM.Presentation.UI
         public ActorHudView hudPrefab;
         public SettingsRuntime settingsRuntime;
         public HeroCombatFeedback combatFeedback;
+        private CombatPetVisuals combatPets;
         private IHeroScreenPort port;
         private ShopPanel shop;
         private HeroScreenData model;
@@ -246,7 +247,7 @@ namespace IBM.Presentation.UI
             foreach(var p in view.purchases){p.delay=catalog.holdDelay;p.interval=catalog.holdInterval;}
         }
         private void OnEnable() {GameLocalization.Changed+=LanguageChanged;EnableMotion();}
-        private void OnDisable() {GameLocalization.Changed-=LanguageChanged;DisableMotion();if(tutorialRoot!=null)ChangeGuide(Guide.None);}
+        private void OnDisable() {GameLocalization.Changed-=LanguageChanged;DisableMotion();combatPets?.Hide();if(tutorialRoot!=null)ChangeGuide(Guide.None);}
         private void LanguageChanged()
         {
             // Static catalog labels update in the same event. Refresh dynamic fields
@@ -768,6 +769,7 @@ namespace IBM.Presentation.UI
             Vector2 top=RectTransformUtility.WorldToScreenPoint(uiCamera,combatCorners[2]);
             var rect=new Rect(bottom,top-bottom);
             float s=rect.width/1206f;
+            bool petsPlaced = false;
             foreach(var pair in actors)
             {
                 var a=pair.Value;bool boss=model!=null&&model.IsBoss&&!a.data.Hero;
@@ -783,6 +785,13 @@ namespace IBM.Presentation.UI
                 a.visual.transform.localScale=Vector3.one*(pixelsPerUnit/worldCamera.pixelHeight*(worldCamera.orthographicSize*2));
                 ApplyMotion(a,visible,pixelsPerUnit);
                 a.visual.body.sortingOrder=CombatComposition.UpperRow(a.slot,combatSlots.InitialEnemyCount)?19:20;
+                if (a.data.Hero && model != null &&
+                    (combatPets != null || model.RearPet.Species.Value != null || model.FrontPet.Species.Value != null))
+                {
+                    combatPets ??= new CombatPetVisuals(worldRoot);
+                    combatPets.Place(model.RearPet, model.FrontPet, a.visual.body, worldCamera, rect, foot, bodyHeight);
+                    petsPlaced = true;
+                }
                 float hudTop=foot.y+bodyHeight+80*s;
                 float clickWidth=Mathf.Max(Mathf.Max(visible.width*pixelsPerUnit,205*s),44*rect.width/360f);
                 RectTransformUtility.ScreenPointToLocalPointInRectangle(view.actorHudLayer,new Vector2(foot.x,foot.y),uiCamera,out var localFoot);
@@ -795,6 +804,7 @@ namespace IBM.Presentation.UI
                 bool mild=settingsRuntime!=null&&settingsRuntime.Preferences!=null&&settingsRuntime.Preferences.Current.reduceFlashes;
                 a.visual.body.color=(a.data.Hero ? HeroPalettes[model.Appearance] : catalog.ActorTint(a.data.DefinitionId))*(Time.unscaledTime<a.flash?(mild?new Color(1,.90f,.88f):new Color(1,.65f,.65f)):Color.white);
             }
+            if (!petsPlaced) combatPets?.Hide();
             RenderRewardedRevive();
         }
         public void PulseActor(ulong id,float seconds){if(actors.TryGetValue(id,out var a))a.flash=Time.unscaledTime+seconds;}
@@ -810,6 +820,6 @@ namespace IBM.Presentation.UI
             return RectTransformUtility.ScreenPointToWorldPointInRectangle(view.actorHudLayer,worldCamera.WorldToScreenPoint(position),uiCamera,out point);
         }
         public bool IsHeroActor(ulong id)=>actors.TryGetValue(id,out var actor)&&actor.data.Hero;
-        private void OnDestroy(){UnbindTutorial();DestroyMotion();if(port is IDeferredPurchasePort purchases)purchases.PurchaseCompleted-=Result;foreach(var a in actors.Values)if(a.visual!=null)Destroy(a.visual.gameObject);foreach(var a in pool)if(a.visual!=null)Destroy(a.visual.gameObject);}
+        private void OnDestroy(){UnbindTutorial();DestroyMotion();combatPets?.Dispose();if(port is IDeferredPurchasePort purchases)purchases.PurchaseCompleted-=Result;foreach(var a in actors.Values)if(a.visual!=null)Destroy(a.visual.gameObject);foreach(var a in pool)if(a.visual!=null)Destroy(a.visual.gameObject);}
     }
 }

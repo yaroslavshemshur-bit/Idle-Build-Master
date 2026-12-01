@@ -1230,6 +1230,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                 }
             }
             CreditPetKills(draft);
+            result.PetAbilityActivations = draft.Combat.PetBattle?.ActivationsSince(_state.Combat.PetBattle) ?? Array.Empty<ulong>();
             if(result.HeroWasDowned&&!draft.Account.HeroWasDowned){draft.Account.HeroWasDowned=true;draft.Revision=checked(draft.Revision+1);}
             foreach(var actor in draft.Combat.Actors)if(actor.IsHero&&actor.Life==ActorLifeState.Downed)draft.Account.HeroWasDowned=true;
             if(achievements!=null)
