@@ -60,6 +60,17 @@ namespace IBM.Tests.EditMode
             Assert.That(session.ReadPowersBrowser().NextChoice,Is.Null);
         }
         [Test]
+        public void PastBattleDoesNotAdvertiseTheStarterChoiceAgain()
+        {
+            var state = State(1);
+            state.Run.StageRequiredClears[content.StartingStageId] = 2;
+            state.Run.StageEncounterRequirements[content.StartingStageId] = 10;
+            var data = new GameSession(state, content).ReadPowersBrowser();
+            Assert.That(data.NextChoice, Is.Not.Null);
+            Assert.That(data.NextChoice, Is.Not.EqualTo((1, 1, 2)));
+        }
+
+        [Test]
         public void EndlessChoiceHintShowsFloorUntilTheOfferIsReadyThenClearsAfterChoosing()
         {
             WithPanel((panel, port) =>

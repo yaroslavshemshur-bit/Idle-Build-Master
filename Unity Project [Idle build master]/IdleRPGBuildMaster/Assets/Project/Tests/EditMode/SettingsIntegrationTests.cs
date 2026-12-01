@@ -576,6 +576,32 @@ namespace IBM.Tests.EditMode
                 Assert.That(Encode(game.Session),Is.EqualTo(before));Call(hero.combatFeedback,"OnDisable");Assert.That(((IList)Get(hero.combatFeedback,"active")).Count,Is.Zero);
             });
         }
+        [Test] public void CriticalDamageKeepsItsRedLabelAndIconWhenNumbersAreReduced()
+        {
+            WithUI((hero,game,store,account,saves)=>
+            {
+                Advance(game,1);
+                Call(hero,"Refresh");
+                var enemy = game.Session.CaptureAtSafePoint().Combat.Actors.Find(actor => !actor.IsHero).InstanceId;
+                var feedback = hero.combatFeedback;
+                feedback.ClearPresentation();
+                hero.settingsRuntime.Preferences.Update(settings => settings.reducedNumbers = true);
+                feedback.Observe(enemy,GameNumber.FromInt64(10),false,false);
+                feedback.Observe(enemy,GameNumber.FromInt64(70),false,false,2);
+                feedback.FlushActor(enemy);
+                Call(feedback,"LateUpdate");
+
+                var marker = hero.view.actorHudLayer.GetComponentsInChildren<UnityEngine.UI.Image>()
+                    .Single(image => image.name == "Critical impact");
+                var criticalText = marker.GetComponentInParent<TMPro.TMP_Text>();
+                Assert.That(marker.sprite.name, Is.EqualTo("CriticalImpact"));
+                Assert.That(criticalText.text, Is.EqualTo("−70"));
+                Assert.That(criticalText.color.r, Is.GreaterThan(criticalText.color.g));
+                Assert.That(criticalText.color.g, Is.LessThan(.35f));
+                Assert.That(((IList)Get(feedback,"active")).Count, Is.EqualTo(2));
+            });
+        }
+
         [Test] public void OppositePresentationPreferencesProduceIdenticalSeededBattleAndRng()
         {
             byte[] baseline=null;

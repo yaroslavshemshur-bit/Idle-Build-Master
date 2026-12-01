@@ -49,6 +49,10 @@ namespace IBM.Tests.EditMode
             var old = session.CaptureAtSafePoint().Combat.Actors.Single(actor => actor.IsHero);
             var result = session.Execute(new PetCommand("equip-bear", session.ReadView().Revision, PetAction.Equip, targetId: 1));
             Assert.That(result.Status, Is.EqualTo(CommandStatus.Applied), result.Reason);
+            var hud = session.ReadHeroHud(binding.Balance, 1);
+            Assert.That(hud.RearPet.Species.Value, Is.EqualTo("pet_bear_cub"));
+            Assert.That(hud.RearPet.InstanceId, Is.EqualTo(1UL));
+            Assert.That(hud.FrontPet.InstanceId, Is.Zero);
             var after = RoundTrip(session.CaptureAtSafePoint()).Combat.Actors.Single(actor => actor.IsHero);
             Assert.That(after.Hp, Is.EqualTo(old.Hp));
             Assert.That(after.MaxHp, Is.EqualTo(old.MaxHp.Multiply(GameNumber.Create(105, -2))));
@@ -69,12 +73,62 @@ namespace IBM.Tests.EditMode
             Assert.That(session.ReadPets().EggCount(PetRarity.Common), Is.EqualTo(common));
         }
 
+        [TestCase("111d0bffbac5bbbcf5b815162b26ed84d85a92d4c438855c4618b477323bdc2a")]
+        [TestCase("a23ff4bed73864117282c8fe0205061fc78dc42bbe17b1e837ce5d0cdafc8e0c")]
+        public void LegacyPhoenixRestoresAsKirinWithTheSameInstanceAndCombatState(string oldHash)
+        {
+            var state = WithPet(fixture.State(2), "pet_celestial_kirin", "temporal_surge", true, "swift", "healing");
+            var session = binding.CreateSession(state);
+            Prepare(session, delayOrdinaryAttacks: true);
+            var canonical = session.CaptureAtSafePoint();
+            var dto = GameSnapshotDto.FromState(canonical, binding.Content.MechanicalHash, binding.Pets);
+            dto.pets.catalogHash = oldHash;
+            dto.pets.instances.Single().species = "pet_eternal_phoenix";
+
+            var restored = dto.ToState(binding.Content, binding.Versions, petCatalog: binding.Pets);
+            var pet = restored.Account.Pets.Instances[1];
+            Assert.That(pet.DefinitionId.Value, Is.EqualTo("pet_celestial_kirin"));
+            Assert.That(pet.Traits.Select(trait => trait.Value), Is.EqualTo(new[] { "swift", "healing" }));
+            Assert.That(pet.AbilityId.Value, Is.EqualTo("temporal_surge"));
+            Assert.That(restored.Account.Pets.EquippedAt(0), Is.EqualTo(1));
+            Assert.That(restored.Account.Pets.LifetimeObtained, Is.EqualTo(1));
+            var rewritten = binding.Codec.Encode(restored, binding.Content);
+            Assert.That(rewritten, Is.EqualTo(binding.Codec.Encode(canonical, binding.Content)));
+            Assert.That(binding.Codec.Decode(rewritten, binding.Content, binding.Versions).Account.Pets.Instances[1].DefinitionId,
+                Is.EqualTo(pet.DefinitionId));
+        }
+
+        [Test]
+        public void NewEncounterRestoresMaxHpWithoutHealingAfterEnemyVitalityDebuff()
+        {
+            var state = Version(fixture.State(2));
+            state = binding.CreateSession(state).CaptureAtSafePoint();
+            var factory = new CatalogEncounterFactory(binding.Content, binding.Balance, 0, 3);
+            var provider = new CatalogHeroStatSnapshotProvider(binding.Content, binding.Balance);
+            var baseline = provider.Resolve(state).MaxHp;
+
+            var previous = factory.Prepare(state).Combat;
+            previous = new EffectLifetimeController(binding.Content, 2).Apply(previous, new ContentId("P020.debuff"), 2, 1);
+            CE12Fixture.Set(state, "Combat", previous);
+            var hero = previous.Actors.Single(actor => actor.IsHero);
+            hero.Hp = hero.MaxHp = provider.Resolve(state).MaxHp;
+            fixture.Cleared(state);
+
+            var next = factory.Prepare(state).Combat;
+            var nextHero = next.Actors.Single(actor => actor.IsHero);
+            Assert.That(hero.MaxHp, Is.LessThan(baseline));
+            Assert.That(nextHero.MaxHp, Is.EqualTo(baseline));
+            Assert.That(nextHero.Hp, Is.EqualTo(hero.Hp));
+            Assert.That(next.Effects, Is.Empty);
+        }
+
         [Test]
         public void OverchargeUsesFourOrdinaryAttacksAndDoesNotRestartHeroClock()
         {
             var session = binding.CreateSession(WithPet(fixture.State(2), "pet_thunder_sprite", "overcharge", true));
             var prepared = Prepare(session, delayOrdinaryAttacks: true);
             var results = Advance(session, 2_100_000);
+            Assert.That(results.PetAbilityActivations, Is.EqualTo(new[] { 1UL }));
             Assert.That(results.Attacks.Count, Is.EqualTo(4));
             Assert.That(results.Attacks.All(hit => hit.Origin == CombatEventOrigin.PetExtraAttack && hit.PetInstanceId == 1), Is.True);
             var restored = RoundTrip(session.CaptureAtSafePoint());
@@ -82,6 +136,23 @@ namespace IBM.Tests.EditMode
                 Is.EqualTo(prepared.Combat.Actors.Single(actor => actor.IsHero).NextAttackAt));
             var dto = GameSnapshotDto.FromState(restored, binding.Content.MechanicalHash, binding.Pets);
             Assert.That(dto.petBattle.abilities.Single().ready, Is.EqualTo("4000000"));
+        }
+
+        [Test]
+        public void DivineCriticalCarriesTheCriticalLevelToTheDamageNumberEvent()
+        {
+            var source = fixture.State(2);
+            CE06Fixture.Primary(source, PrimaryStatKind.Vitality, 100_000);
+            CE06Fixture.Primary(source, PrimaryStatKind.Dexterity, 100);
+            var session = binding.CreateSession(WithPet(source, "pet_celestial_dragon", "divine_critical", true, "lethal", "brutal"));
+            Prepare(session, delayOrdinaryAttacks: true, firstOrdinaryAttack: 35_100_000);
+            var result = Advance(session, 36_000_000);
+
+            var attacks = result.Attacks.Where(hit => hit.AttackerId == 1 && hit.Result.CriticalLevel > 0).ToArray();
+            Assert.That(attacks, Is.Not.Empty);
+            foreach (var hit in attacks)
+                Assert.That(result.Vitals.Any(fact => fact.ActorId == hit.TargetId && !fact.Healing &&
+                    fact.CriticalLevel == hit.Result.CriticalLevel && fact.Amount == hit.Result.Damage.ActualHpLost), Is.True);
         }
 
         [Test]
@@ -96,8 +167,70 @@ namespace IBM.Tests.EditMode
                 Is.EqualTo(PetModeFeatures.All));
             Assert.That(rewards.Where(reward => reward.Kind == SeasonRewardKind.Egg).Select(reward => reward.RequiredDepth),
                 Is.EqualTo(new[] { 20, 60 }));
+            Assert.That(rewards.Where(reward => reward.Kind == SeasonRewardKind.Egg).Select(reward => reward.TargetId.Value),
+                Is.EqualTo(new[] { "Uncommon", "Epic" }));
             Assert.That(rewards.Count(reward => reward.Kind == SeasonRewardKind.Skin), Is.EqualTo(2));
             Assert.That(rewards.Count(reward => reward.Kind == SeasonRewardKind.Power), Is.EqualTo(2));
+        }
+
+        [Test]
+        public void BossEggCollectionClaimsOnceAndPersistsTheStockBadge()
+        {
+            var source = Version(fixture.BossReady(8, false));
+            source.Account.DefeatedBosses.Add(EndlessContent.GateId);
+            var session = binding.CreateSession(source);
+            var row = session.ReadCollections().Rows.Single(x => x.Definition.Id == CollectionRules.BossEggTrackId);
+            Assert.That(row.Available, Is.EqualTo(5));
+
+            for (int tier = 1; tier <= 5; tier++)
+            {
+                var claim = session.Execute(new ClaimCollectionCommand("boss-egg-" + tier, session.ReadView().Revision, row.Definition.Id, tier));
+                Assert.That(claim.Status, Is.EqualTo(CommandStatus.Applied), claim.Reason);
+            }
+            session = binding.CreateSession(RoundTrip(session.CaptureAtSafePoint()));
+            Assert.That(session.ReadPets().TotalEggCount, Is.EqualTo(5m));
+            Assert.That(session.ReadPets().EggCount(PetRarity.Epic), Is.EqualTo(2));
+            Assert.That(session.ReadPets().HasUnseenEggs, Is.True);
+            var duplicate = session.Execute(new ClaimCollectionCommand("duplicate-boss-egg", session.ReadView().Revision, row.Definition.Id, 5));
+            Assert.That(duplicate.Status, Is.EqualTo(CommandStatus.Rejected));
+
+            var visited = session.Execute(new PetCommand("view-eggs", session.ReadView().Revision, PetAction.AcknowledgeEggs));
+            Assert.That(visited.Status, Is.EqualTo(CommandStatus.Applied), visited.Reason);
+            Assert.That(RoundTrip(session.CaptureAtSafePoint()).Account.Pets.HasUnseenEggs, Is.False);
+        }
+
+        [Test]
+        public void PreviousWinterEggSaveRetainsItsActiveRunAndResavesWithCurrentHashes()
+        {
+            var winter = new ProductionCatalogBinding(fixture.Asset,
+                AssetDatabase.LoadAssetAtPath<BalanceTuningAsset>(CE12PublicationTests.BalancePath), fixture.Binding.ResetTuning,
+                Resources.Load<SkinCatalogAsset>("SkinCatalog"), Resources.Load<SeasonCatalogAsset>("SeasonCatalog"),
+                Resources.Load<TextAsset>("PetCatalog"));
+            var source = GameSession.CreateFreshState(winter.Content, winter.Versions, "winter-egg-save", 12, now);
+            var session = winter.CreateSession(source, confirmedUtc: () => now);
+            var rules = winter.RunRulesets.All.Single(r => r.SeasonId != null);
+            var draft = session.CaptureAtSafePoint();
+            CE12Fixture.Set(draft.Account, "ResetUnlocked", true);
+            CE12Fixture.Set(draft.Account, "CompletedRunCount", 1L);
+            session = winter.CreateSession(draft, confirmedUtc: () => now);
+            var preparation = session.ReadResetPreparation(winter.Balance);
+            var reset = new ConfirmResetCommand("enter-winter", session.ReadView().Revision, preparation.RunId, preparation.ContextId,
+                Array.Empty<ContentId>(), "winter-egg-run", 13, now, rules.Id, rules.Revision);
+            var entered = session.Execute(reset, purchaseBalance: winter.Balance);
+            Assert.That(entered.Status, Is.EqualTo(CommandStatus.Applied), entered.Reason);
+
+            var previous = GameSnapshotDto.FromState(session.CaptureAtSafePoint(), winter.Content.MechanicalHash, winter.Pets);
+            previous.pets.catalogHash = "a23ff4bed73864117282c8fe0205061fc78dc42bbe17b1e837ce5d0cdafc8e0c";
+            previous.runRulesetHash = "b007f411f9b21aa7af6dae0cfacd9f19a55cce313de49a62735211b438f0d038";
+            previous.collectionTuningSignature = previous.collectionTuningSignature.Split(new[] { ";boss-eggs:" }, StringSplitOptions.None)[0];
+            previous.pets.eggs[0] = "2";
+            previous.pets.unlocked = previous.pets.nests[0].unlocked = true;
+            var restored = winter.CreateSession(previous.ToState(winter.Content, winter.Versions, winter.Skins, winter.Pets, winter.RunRulesets));
+            Assert.That(restored.ReadPets().TotalEggCount, Is.EqualTo(2m));
+            var resaved = GameSnapshotDto.FromState(restored.CaptureAtSafePoint(), winter.Content.MechanicalHash, winter.Pets);
+            Assert.That(resaved.runRulesetHash, Is.EqualTo(rules.MechanicalHash));
+            Assert.That(resaved.pets.catalogHash, Is.EqualTo(winter.Pets.MechanicalHash));
+            Assert.That(resaved.collectionTuningSignature, Is.EqualTo(CollectionRules.Signature));
         }
 
         [Test]
@@ -235,7 +368,7 @@ namespace IBM.Tests.EditMode
             new GameState(source.Account, source.Run, source.Combat, binding.Versions,
                 source.Random, new OfflineAccountingState { AccountedThroughUtc = now.ToString("O") });
 
-        private GameState WithPet(GameState source, string species, string ability, bool equipped)
+        private GameState WithPet(GameState source, string species, string ability, bool equipped, params string[] traits)
         {
             var dto = GameSnapshotDto.FromState(Version(source), binding.Content.MechanicalHash, binding.Pets);
             dto.pets.unlocked = true;
@@ -244,7 +377,7 @@ namespace IBM.Tests.EditMode
             dto.pets.nextInstanceId = "2";
             dto.pets.hatchRandom = new RngDto { state = "1", increment = "3" };
             dto.pets.instances = new[] { new GameSnapshotDto.PetDto { id = "1", species = species,
-                ability = ability, traits = Array.Empty<string>() } };
+                ability = ability, traits = traits } };
             if (equipped) dto.pets.equipped[0] = "1";
             return dto.ToState(binding.Content, binding.Versions, petCatalog: binding.Pets);
         }

@@ -186,8 +186,8 @@ namespace IBM.Editor.UI
                 header.stageProgress = progress;
             }
             progress.standard = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Project/Art/UI/CombatR17Unified/location_01_plaque.png");
-            progress.inactive = Sprite(13);
-            progress.completed = Sprite(14);
+            progress.inactive = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Project/Art/UI/CombatR17Unified/pip_pending.png");
+            progress.completed = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Project/Art/UI/CombatR17Unified/pip_complete.png");
             progress.boss = Sprite(15);
             progress.inactiveConnector = Sprite(16);
             progress.completedConnector = Sprite(17);

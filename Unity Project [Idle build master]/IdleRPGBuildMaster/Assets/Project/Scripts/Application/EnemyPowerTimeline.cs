@@ -180,7 +180,17 @@ namespace IBM.Application
                 if(a.IsHero)return;
                 if(OwnerHas(a,"N21")&&EC(a,"deferral.until")>_scheduler.Now.Microseconds){a.PowerCounters["deferral.until"]=0;a.PowerCounters["deferral.fatal"]=0;EnemyHeal(a,a.MaxHp);}
                 RefreshHarvest(a,victim);
-                if(OwnerHas(a,"N64")){var keys=a.PowerCounters.Keys.Where(k=>k.StartsWith("feast.",StringComparison.Ordinal)&&a.PowerCounters[k]>_scheduler.Now.Microseconds).ToArray();if(keys.Length==5)a.PowerCounters.Remove(keys.OrderBy(k=>a.PowerCounters[k]).First());a.PowerCounters["feast."+_scheduler.Now.Microseconds]=_scheduler.Now.Add(SimDuration.FromSeconds(30)).Microseconds;EnemyTick(a,"N64",_scheduler.Now.Add(SimDuration.FromSeconds(30)));}
+                if (OwnerHas(a, "N64"))
+                {
+                    var before = ResolveStats(_stats, a, _combat);
+                    var keys = a.PowerCounters.Keys.Where(k => k.StartsWith("feast.", StringComparison.Ordinal) &&
+                        a.PowerCounters[k] > _scheduler.Now.Microseconds).ToArray();
+                    if (keys.Length == 5) a.PowerCounters.Remove(keys.OrderBy(k => a.PowerCounters[k]).First());
+                    var expiry = _scheduler.Now.Add(SimDuration.FromSeconds(30));
+                    a.PowerCounters["feast." + _scheduler.Now.Microseconds] = expiry.Microseconds;
+                    EnemyTick(a, "N64", expiry);
+                    Transition(a, before, ResolveStats(_stats, a, _combat));
+                }
             }
             void EnemyDeath(ActorState a,ActorState attacker)
             {

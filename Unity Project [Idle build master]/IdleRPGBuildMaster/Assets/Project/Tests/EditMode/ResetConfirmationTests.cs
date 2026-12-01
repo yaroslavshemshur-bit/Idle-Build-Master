@@ -86,6 +86,9 @@ namespace IBM.Tests.EditMode
             {var original=state.Run.Inventory.Single(x=>x.InstanceId==item.InstanceId);Assert.That(item.DefinitionId,Is.EqualTo(original.DefinitionId));Assert.That(item.ItemLevel,Is.EqualTo(original.ItemLevel));Assert.That(item.AffixIds,Is.EqualTo(original.AffixIds));Assert.That(item.SourceLocationId,Is.EqualTo(original.SourceLocationId));}
             Assert.That(s.ReadResetResult(balance).Kept.Count,Is.EqualTo(kept));Assert.That(s.ReadResetResult(balance).Lost.Count,Is.EqualTo(6-kept));
             Assert.That(next.Run.OwnedPowers,Is.EqualTo(new[]{new ContentId("P001")}));
+            Assert.That(s.ReadResetPreparation(balance).RememberedPowers, Is.EqualTo(new[] { "P001" }));
+            Assert.That(next.Run.CarrySelection.Count, Is.EqualTo(guaranteed ? 2 : 0));
+            Assert.That(next.Run.CarrySelection.IsSubsetOf(state.Run.CarrySelection), Is.True);
         }
         [Test] public void IntermediateRetentionIsDeterministicIndependentAndDoesNotUseNewSeed()
         {

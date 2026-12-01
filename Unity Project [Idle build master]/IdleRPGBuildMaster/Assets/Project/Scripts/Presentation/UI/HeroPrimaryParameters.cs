@@ -1,3 +1,5 @@
+using System;
+using IBM.Application;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -8,7 +10,7 @@ namespace IBM.Presentation.UI
     public static class HeroPrimaryParameters
     {
         static readonly string[] primaryIcons={"str","Heart","agi","Accuracy"};
-        static readonly string[] combatIcons={"Sword","Sword","Heart","Regen","Shield","Accuracy","Evasion","AttackSpeed"};
+        static readonly string[] combatIcons={"Sword","Sword","Heart","Regen","Shield","Accuracy","Evasion","AttackSpeed","CriticalChance","CriticalDamage"};
         public static Sprite Icon(int index,bool combat)=>Resources.Load<Sprite>("HeroStatIcons/"+(combat?combatIcons:primaryIcons)[index]);
 
         public static void Ensure(HeroScreenView view,HeroScreenCatalog catalog)
@@ -20,7 +22,7 @@ namespace IBM.Presentation.UI
             view.primaryValues=new TMP_Text[4];view.primaryInfo=new Button[4];
             for(int i=0;i<4;i++)
             {
-                var cell=Object.Instantiate(original[0].gameObject,content).transform;
+                var cell=UnityEngine.Object.Instantiate(original[0].gameObject,content).transform;
                 cell.name="PrimaryParameter_"+i;
                 var label=cell.Find("Name").GetComponent<TMP_Text>();
                 var localized=label.GetComponent<UiCatalogLabel>();
@@ -50,11 +52,41 @@ namespace IBM.Presentation.UI
                 icon.color=Color.white;icon.preserveAspect=true;
                 original[order[i]].SetSiblingIndex(4+i);
             }
+            int derivedCount = HeroScreenData.DerivedStatOrder.Count;
+            var values = view.derivedValues;
+            var buttons = view.derivedInfo;
+            Array.Resize(ref values, derivedCount);
+            Array.Resize(ref buttons, derivedCount);
+            view.derivedValues = values;
+            view.derivedInfo = buttons;
+            for (int i = original.Length; i < derivedCount; i++)
+            {
+                var cell = UnityEngine.Object.Instantiate(original[0].gameObject, content).transform;
+                cell.name = "Derived_" + i;
+                var label = cell.Find("Name").GetComponent<TMP_Text>();
+                var localized = label.GetComponent<UiCatalogLabel>();
+                if (localized) localized.key = "derived." + i;
+                label.text = catalog.Text("derived." + i);
+                label.enableAutoSizing = true;
+                label.fontSizeMin = 24;
+                LowerWindowLayout.Bounds(label.rectTransform, .15f, 0, .64f, 1);
+                var value = cell.Find("Value").GetComponent<TMP_Text>();
+                LowerWindowLayout.Bounds(value.rectTransform, .65f, 0, .98f, 1);
+                value.enableAutoSizing = true;
+                value.fontSizeMin = 24;
+                value.textWrappingMode = TextWrappingModes.NoWrap;
+                var icon = cell.Find("StatIcon").GetComponent<Image>();
+                icon.sprite = Icon(i, true);
+                icon.preserveAspect = true;
+                buttons[i] = cell.GetComponent<Button>();
+                buttons[i].onClick.RemoveAllListeners();
+                values[i] = value;
+            }
             var grid=content.GetComponent<GridLayoutGroup>();grid.startAxis=GridLayoutGroup.Axis.Horizontal;
-            content.GetComponent<ResponsiveStatGrid>().rows=6;
+            content.GetComponent<ResponsiveStatGrid>().rows=(4 + derivedCount)/2;
             var panel=(RectTransform)content.parent;
             var layout=panel.GetComponent<LayoutElement>();
-            float oldHeight=layout.preferredHeight,newHeight=oldHeight+150;
+            float oldHeight=layout.preferredHeight,newHeight=oldHeight+225;
             layout.preferredHeight=newHeight;
             float header=oldHeight*.21f/newHeight;
             var heading=(RectTransform)panel.Find("DerivedHeader");

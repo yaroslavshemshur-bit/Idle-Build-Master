@@ -41,7 +41,7 @@ namespace IBM.Application
             bool choiceReady=_state.Run.PendingPowerOffer.Count>0;
             var nextChoice=choiceReady||EndlessContent.IsStage(_state.Run.SelectedStageId)?null:NextPowerChoice();
             var endlessChoice=EndlessProgression.PowerChoice;
-            int? nextEndlessChoice=!choiceReady && !nextChoice.HasValue && EndlessProgression.Accessible(_state.Run) &&
+            int? nextEndlessChoice=!choiceReady && !nextChoice.HasValue && _state.Run.SeasonId == null && EndlessProgression.Accessible(_state.Run) &&
                 _catalog.Stages.ContainsKey(EndlessContent.StageId) && !_state.Run.TriggeredMilestones.Contains(endlessChoice.Id)
                 ? endlessChoice.Point : (int?)null;
             if(cachedBrowser!=null && (_achievements == null || ReferenceEquals(browserProgressState,_state)) && cachedBrowser.RunId==_state.Run.RunId &&
@@ -81,24 +81,31 @@ namespace IBM.Application
         (int location,int stage,int battle)? NextPowerChoice()
         {
             int number=0;
-            bool firstRun=_state.Account.CompletedRunCount==0;
-            foreach(var location in _catalog.Locations.Values.OrderBy(l=>l.Id))
+            var run = _state.Run;
+            var rules = ActiveRuleset(run);
+            if (rules.SeasonId != null && !rules.UseLocationMilestones) return null;
+            bool firstRun = rules.SeasonId == null && _state.Account.CompletedRunCount == 0;
+            foreach(var location in _catalog.Locations.Values.Where(location => rules.SeasonId == null
+                ? !location.SeasonOnly : rules.IndexOf(location.StageIds[0]) >= 0).OrderBy(l=>l.Id))
             {
                 number++;
-                var milestone=location.Milestones.Where(m=>m.Kind==ProgressMilestoneKind.PowerChoice&&
+                foreach (var milestone in location.Milestones.Where(m=>m.Kind==ProgressMilestoneKind.PowerChoice&&
                     (firstRun||!m.FirstRunOnly)&&!_state.Run.TriggeredMilestones.Contains(m.Id))
-                    .OrderBy(m=>m.Point).FirstOrDefault();
-                if(string.IsNullOrEmpty(milestone.Id.Value))continue;
+                    .OrderBy(m=>m.Point))
+                {
 
-                long position=(long)milestone.Point*location.ProgressStageCount;
-                int index=(int)((position-1)/location.ProgressUnits);
-                var stage=_catalog.Stages[location.StageIds[index]];
-                int required=StageTraversal.Required(_state.Run,stage,_state.Account);
-                int sourceCount=stage.EncounterIds.Count==stage.BaseRequiredEncounters?stage.EncounterIds.Count:required;
-                long progressWithinStage=position-(long)index*location.ProgressUnits;
-                long sourceSlot=(progressWithinStage*sourceCount+location.ProgressUnits-1)/location.ProgressUnits;
-                int battle=(int)((sourceSlot-1)*required/sourceCount)+1;
-                return (number,index+1,battle);
+                    long position=(long)milestone.Point*location.ProgressStageCount;
+                    int index=(int)((position-1)/location.ProgressUnits);
+                    var stage=_catalog.Stages[location.StageIds[index]];
+                    int required=StageTraversal.Required(run,stage,_state.Account);
+                    int sourceCount=stage.EncounterIds.Count==stage.BaseRequiredEncounters?stage.EncounterIds.Count:required;
+                    long progressWithinStage=position-(long)index*location.ProgressUnits;
+                    long sourceSlot=(progressWithinStage*sourceCount+location.ProgressUnits-1)/location.ProgressUnits;
+                    int battle=(int)((sourceSlot-1)*required/sourceCount)+1;
+                    if (run.CompletedStages.Contains(stage.Id) ||
+                        run.StageRequiredClears.TryGetValue(stage.Id, out long cleared) && cleared >= battle) continue;
+                    return (number,index+1,battle);
+                }
             }
             return null;
         }

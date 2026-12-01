@@ -1,5 +1,9 @@
 {
   "entries": [
+    {"key":"derived.8","text":"暴击率"},
+    {"key":"derived.9","text":"暴击伤害"},
+    {"key":"derived.info.8","text":"普通攻击命中后触发暴击的概率。"},
+    {"key":"derived.info.9","text":"暴击伤害相对于普通伤害的百分比。"},
     {"key":"season.hud.title","text":"活动"},
     {"key":"r03.source.bundle","text":"已购礼包"},
     {"key":"shop.bundle.retry","text":"重试"},

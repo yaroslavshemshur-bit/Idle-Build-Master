@@ -1,5 +1,9 @@
 {
   "entries": [
+    {"key":"derived.8","text":"クリティカル率"},
+    {"key":"derived.9","text":"クリティカルダメージ"},
+    {"key":"derived.info.8","text":"通常攻撃が命中したときにクリティカルになる確率。"},
+    {"key":"derived.info.9","text":"通常ダメージに対するクリティカル時のダメージの割合。"},
     {"key":"season.hud.title","text":"イベント"},
     {"key":"r03.source.bundle","text":"購入済みパック"},
     {"key":"shop.bundle.retry","text":"再試行"},

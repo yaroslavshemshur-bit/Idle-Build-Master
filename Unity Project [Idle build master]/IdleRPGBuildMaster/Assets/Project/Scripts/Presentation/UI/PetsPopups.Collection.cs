@@ -18,7 +18,7 @@ namespace IBM.Presentation.UI
         private void ResetSelection()
         {
             if (route.Page == Page.Exchange) selectedPets.Clear();
-            if (route.Page == Page.Egg)
+            if (route.Page is Page.Egg or Page.EggStock)
             {
                 selectedEgg = default;
                 for (int i = 1; i <= window.eggSprites.Length; i++)
@@ -33,16 +33,20 @@ namespace IBM.Presentation.UI
 
         private void BuildEggs()
         {
-            heading.text = T("Выбор яйца", "Choose an egg");
-            Label(body, T("Выберите яйцо для инкубации", "Choose an egg to incubate"), 42, .03f, .845f, .97f, .98f);
-            var details = Panel(body, inset, "Egg details", .02f, .23f, .98f, .50f);
-            var name = Label(details, "", 37, .02f, .51f, .98f, .99f);
-            Picture(details, window.clockIcon, "Clock", .075f, .12f, .147f, .45f);
-            var duration = Label(details, "", 32, .16f, .035f, .98f, .50f, Ink, TextAlignmentOptions.MidlineLeft);
-            var start = Button(body, gold, T("Начать инкубацию", "Start incubation"), .15f, .055f, .85f, .196f, () =>
-            {
-                if (selectedEgg != default && Commit(PetAction.StartIncubation, route.Slot, egg: selectedEgg)) Back();
-            });
+            bool stock = route.Page == Page.EggStock;
+            if (stock && selectedEgg == default) selectedEgg = PetRarity.Common;
+            heading.text = stock ? T("Запасы яиц", "Egg inventory") : T("Выбор яйца", "Choose an egg");
+            Label(body, stock ? T("Свободные яйца", "Available eggs") : T("Выберите яйцо для инкубации", "Choose an egg to incubate"),
+                SectionText, .03f, .83f, .97f, .98f);
+            var details = Panel(body, inset, "Egg details", .02f, BodyY(FooterActionBottom + FooterActionHeight + 26), .98f, .495f);
+            var name = Label(details, "", 46, .02f, .52f, .98f, .98f);
+            var timeIcon = Picture(details, window.clockIcon, "Clock", .095f, .075f, .176f, .466f);
+            var duration = Label(details, "", BodyText, .191f, .04f, .98f, .49f, Ink, TextAlignmentOptions.MidlineLeft);
+            var start = stock ? Footer(T("Закрыть", "Close"), () => Back())
+                : Footer(T("Начать инкубацию", "Start incubation"), () =>
+                {
+                    if (selectedEgg != default && Commit(PetAction.StartIncubation, route.Slot, egg: selectedEgg)) Back();
+                });
             var rims = new Image[window.eggSprites.Length];
             var eggs = new Image[rims.Length];
             var buttons = new Button[rims.Length];
@@ -51,19 +55,21 @@ namespace IBM.Presentation.UI
             if (!eggCountMaterial)
             {
                 eggCountMaterial = new Material(window.shared.font.material) { name = "Egg count outline" };
-                eggCountMaterial.SetFloat(ShaderUtilities.ID_OutlineWidth, .23f);
-                eggCountMaterial.SetColor(ShaderUtilities.ID_OutlineColor, new Color(.19f,.10f,.12f));
+                eggCountMaterial.EnableKeyword("OUTLINE_ON");
+                eggCountMaterial.SetFloat(ShaderUtilities.ID_OutlineWidth, .17f);
+                eggCountMaterial.SetColor(ShaderUtilities.ID_OutlineColor, new Color(.12f,.07f,.08f));
             }
             for (int i = 0; i < rims.Length; i++)
             {
                 int index = i;
                 var rarity = (PetRarity)(i + 1);
                 float x = .02f + i * .194f;
-                var rim = Panel(body, window.rarityTiles[(int)PetRarity.Rare - 1], "Selection",
+                var rim = Panel(body, softFrame, "Selection",
                     x, .69f - halfTileHeight, x + .184f, .69f + halfTileHeight);
                 rims[i] = rim.GetComponent<Image>();
-                rims[i].pixelsPerUnitMultiplier = 3;
-                var choice = Button(rim, window.rarityTiles[i], "", .028f, .028f, .972f, .972f, () =>
+                rims[i].pixelsPerUnitMultiplier = 1.22f;
+                rims[i].color = new Color(.08f,.43f,.94f);
+                var choice = Button(rim, window.rarityTiles[i], "", .048f, .048f, .952f, .952f, () =>
                 {
                     selectedEgg = (PetRarity)(index + 1);
                     tick?.Invoke();
@@ -72,25 +78,35 @@ namespace IBM.Presentation.UI
                 buttons[i] = choice.button;
                 var tile = (RectTransform)choice.button.transform;
                 eggs[i] = Picture(tile, window.eggSprites[i], EggName(rarity), .085f, .09f, .915f, .96f);
-                counts[i] = Label(tile, "", 30, .07f, .025f, .95f, .33f, Color.white, TextAlignmentOptions.MidlineRight);
+                counts[i] = Label(tile, "", 42, .045f, .028f, .95f, .40f, Color.white, TextAlignmentOptions.MidlineRight);
                 counts[i].fontSharedMaterial = eggCountMaterial;
+                counts[i].UpdateMeshPadding();
                 counts[i].textWrappingMode = TextWrappingModes.NoWrap;
             }
             tick = () =>
             {
-                var nest = Account.Nest(route.Slot);
                 for (int i = 0; i < rims.Length; i++)
                 {
                     var rarity = (PetRarity)(i + 1);
                     long count = Account.EggCount(rarity);
-                    buttons[i].interactable = count > 0;
+                    buttons[i].interactable = stock || count > 0;
                     eggs[i].color = count > 0 ? Color.white : new Color(.59f,.53f,.46f,.78f);
                     counts[i].text = "×" + UiNumber.Exact(count, GameLocalization.Language);
                     rims[i].enabled = rarity == selectedEgg;
                 }
+                if (stock)
+                {
+                    name.text = EggName(selectedEgg);
+                    LowerWindowLayout.Bounds(name.rectTransform, .02f, .05f, .98f, .98f);
+                    timeIcon.enabled = false;
+                    return;
+                }
+                var nest = Account.Nest(route.Slot);
                 bool selected = selectedEgg != default && Account.EggCount(selectedEgg) > 0;
                 start.button.interactable = nest.Unlocked && !nest.Occupied && selected;
                 name.text = selected ? EggName(selectedEgg) : T("Нет доступных яиц", "No eggs available");
+                LowerWindowLayout.Bounds(name.rectTransform, .02f, selected ? .52f : .05f, .98f, .98f);
+                timeIcon.enabled = selected;
                 duration.text = selected ? T("Время инкубации: ", "Incubation time: ") +
                     DurationLabel(PetScreenQuery.IncubationDuration(Catalog, Account, route.Slot, selectedEgg)) : "";
             };
@@ -113,7 +129,7 @@ namespace IBM.Presentation.UI
             var rect = (RectTransform)control.button.transform;
             tile.Portrait = Picture(rect, null, "Portrait", .09f, .07f, .91f, .93f);
             tile.Mark = Picture(rect, window.checkIcon, "Selected", .69f, .68f, .98f, .98f);
-            tile.Plus = Label(rect, "+", 53, 0, 0, 1, 1, Muted);
+            tile.Plus = Label(rect, "+", 83, 0, 0, 1, 1, Muted);
             return tile;
         }
 
@@ -121,9 +137,15 @@ namespace IBM.Presentation.UI
         {
             tile.Id = id;
             bool present = Account.Instances.TryGetValue(id, out var pet);
-            tile.Button.image.sprite = present ? window.rarityTiles[(int)Catalog.Pets[pet.DefinitionId].Rarity - 1] : inset;
+            tile.Button.image.sprite = present ? window.rarityTiles[(int)Catalog.Pets[pet.DefinitionId].Rarity - 1] : surface;
             tile.Button.image.type = Image.Type.Sliced;
-            tile.Button.image.pixelsPerUnitMultiplier = 3;
+            tile.Button.image.pixelsPerUnitMultiplier = present ? 3 : 1.65f;
+            var theme = tile.Button.colors;
+            theme.normalColor = present ? Color.white : WarmSurface;
+            theme.highlightedColor = theme.normalColor;
+            theme.selectedColor = theme.normalColor;
+            theme.disabledColor = present ? new Color(.60f,.57f,.54f) : WarmSurface;
+            tile.Button.colors = theme;
             tile.Button.interactable = enabled;
             tile.Portrait.gameObject.SetActive(present);
             if (present) tile.Portrait.sprite = window.PetArt(pet.DefinitionId).Portrait;
@@ -136,16 +158,17 @@ namespace IBM.Presentation.UI
         {
             heading.text = T("Обмен питомцев", "Pet exchange");
             var description = Label(body, T("Обменяйте трёх питомцев одной редкости на яйцо следующей редкости",
-                "Exchange three pets of the same rarity for an egg of the next rarity"), 35, .035f, .886f, .965f, .994f);
-            var top = Panel(body, inset, "Exchange result", .015f, .532f, .985f, .88f);
-            var resultEgg = Picture(top, window.eggSprites[0], "Result egg", .15f, .047f, .36f, .32f);
-            var result = Label(top, "", 34, .38f, .025f, .95f, .35f, Ink, TextAlignmentOptions.MidlineLeft);
-            Label(top, "↓", 47, .40f, .325f, .60f, .535f, new Color(.82f,.52f,.08f));
-            var band = Panel(body, blueButton, "Selection heading", .015f, .474f, .985f, .524f);
-            Label(band, T("Выберите питомцев", "Choose pets"), 35, .030f, 0, .79f, 1, Color.white, TextAlignmentOptions.MidlineLeft);
-            var count = Label(band, "", 36, .79f, 0, .966f, 1, Color.white, TextAlignmentOptions.MidlineRight);
+                "Exchange three pets of the same rarity for an egg of the next rarity"), BodyText, .035f, .85f, .965f, .994f);
+            var top = Panel(body, inset, "Exchange result", .015f, .549f, .985f, .844f);
+            var resultEgg = Picture(top, window.eggSprites[0], "Result egg", .16f, .045f, .36f, .335f);
+            var result = Label(top, "", 43, .38f, .025f, .97f, .35f, Ink, TextAlignmentOptions.MidlineLeft);
+            var arrow = Picture(top, window.shared.Sprite("shop.icon_arrow"), "Result arrow", .452f, .323f, .548f, .542f);
+            arrow.rectTransform.localRotation = Quaternion.Euler(0, 0, -90);
+            var band = Panel(body, blueButton, "Selection heading", .015f, .476f, .985f, .536f);
+            Label(band, T("Выберите питомцев", "Choose pets"), BodyText, .030f, 0, .79f, 1, Color.white, TextAlignmentOptions.MidlineLeft);
+            var count = Label(band, "", 43, .79f, 0, .966f, 1, Color.white, TextAlignmentOptions.MidlineRight);
             var empty = Label(body, T("Нет питомцев для обмена", "No pets available for exchange"), 38, .07f, .185f, .93f, .45f);
-            var grid = Scroll(.133f, .461f, out var scroll);
+            var grid = Scroll(BodyY(FooterActionBottom + FooterActionHeight + 16), .461f, out var scroll);
             Canvas.ForceUpdateCanvases();
             float gap = 9;
             float tileSize = (scroll.viewport.rect.width - 4 * gap) / 5;
@@ -155,7 +178,7 @@ namespace IBM.Presentation.UI
             IReadOnlyDictionary<ulong, PetInstance> previous = null;
             ulong first = ulong.MaxValue, second = ulong.MaxValue;
             var slots = new ExchangeTile[Catalog.ExchangeCount];
-            var perform = Button(body, gold, T("Обменять", "Exchange"), .15f, .053f, .85f, .121f, () =>
+            var perform = Footer(T("Обменять", "Exchange"), () =>
             {
                 if (selectedPets.Count != Catalog.ExchangeCount) return;
                 var exchanged = Catalog.Pets[Account.Instances[selectedPets[0]].DefinitionId].Rarity;
@@ -183,11 +206,11 @@ namespace IBM.Presentation.UI
 
             for (int i = 0; i < slots.Length; i++)
             {
-                float x = .115f + .257f * i;
+                float x = .15f + .263f * i;
                 slots[i] = CreateExchangeTile(top, SetSelection);
                 var rect = (RectTransform)slots[i].Button.transform;
-                float halfSlotHeight = top.rect.width * .207f / Mathf.Max(1, top.rect.height) / 2;
-                LowerWindowLayout.Bounds(rect, x, .75f - halfSlotHeight, x + .207f, .75f + halfSlotHeight);
+                float halfSlotHeight = top.rect.width * .175f / Mathf.Max(1, top.rect.height) / 2;
+                LowerWindowLayout.Bounds(rect, x, .745f - halfSlotHeight, x + .175f, .745f + halfSlotHeight);
             }
 
             void DrawGrid()

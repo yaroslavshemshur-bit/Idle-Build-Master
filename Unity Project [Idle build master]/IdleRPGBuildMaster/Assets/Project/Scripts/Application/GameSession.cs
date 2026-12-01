@@ -722,7 +722,8 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                 if(!_state.Account.SkinBonuses.Contains(id))throw new IncompatibleSaveException("Paid skin definition is unavailable: "+id);
             if(!_runRulesets.TryResolve(_state.Run.RulesetId,_state.Run.RulesetRevision,out var activeRuleset) ||
                 activeRuleset.ProgressScopeId!=_state.Run.ProgressScopeId || activeRuleset.SeasonId!=_state.Run.SeasonId ||
-                !string.IsNullOrEmpty(_state.Run.RulesetHash) && _state.Run.RulesetHash!=activeRuleset.MechanicalHash)
+                !string.IsNullOrEmpty(_state.Run.RulesetHash) && _state.Run.RulesetHash!=activeRuleset.MechanicalHash &&
+                !IsPreviousWinterEggRuleset(_state.Run, activeRuleset))
                 throw new IncompatibleSaveException("Active run ruleset revision is unavailable.");
             if(activeRuleset.SeasonId!=null &&
                 (!_seasonRewards.TryGetValue(activeRuleset.SeasonId,out var activeRewards)||
@@ -1229,6 +1230,7 @@ HealedBars = other.HealedBars; BlockedStrikes = other.BlockedStrikes;           
                 }
             }
             CreditPetKills(draft);
+            result.PetAbilityActivations = draft.Combat.PetBattle?.ActivationsSince(_state.Combat.PetBattle) ?? Array.Empty<ulong>();
             if(result.HeroWasDowned&&!draft.Account.HeroWasDowned){draft.Account.HeroWasDowned=true;draft.Revision=checked(draft.Revision+1);}
             foreach(var actor in draft.Combat.Actors)if(actor.IsHero&&actor.Life==ActorLifeState.Downed)draft.Account.HeroWasDowned=true;
             if(achievements!=null)

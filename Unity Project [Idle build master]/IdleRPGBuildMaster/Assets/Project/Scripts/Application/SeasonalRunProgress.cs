@@ -5,6 +5,11 @@ namespace IBM.Application
 {
     public sealed partial class GameSession
     {
+        private static bool IsPreviousWinterEggRuleset(RunState run, RunRulesetDefinition current) =>
+            current.Id == "run.event.winter.2026" && current.Revision == "4" &&
+            current.MechanicalHash == "7497fa7816d54eb818b83cb2163680af74cd798700a4a6cdc71f11f02f545790" &&
+            run.RulesetHash == "b007f411f9b21aa7af6dae0cfacd9f19a55cce313de49a62735211b438f0d038";
+
         private RunRulesetDefinition ActiveRuleset(RunState run)
         {
             if(!_runRulesets.TryResolve(run.RulesetId,run.RulesetRevision,out var definition)||

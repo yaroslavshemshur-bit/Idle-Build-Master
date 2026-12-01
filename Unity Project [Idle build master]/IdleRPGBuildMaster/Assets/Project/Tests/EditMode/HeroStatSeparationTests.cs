@@ -184,12 +184,12 @@ namespace IBM.Tests.EditMode
         }
         [TestCase(1206,2622,"ru",false)][TestCase(1206,2622,"en",true)]
         [TestCase(1080,1920,"ru",true)][TestCase(1080,1920,"en",false)]
-        public void ContentReflowsIntoSixRowsAndKeepsR01Geometry(int width,int height,string lang,bool inset)
+        public void ContentReflowsIntoSevenRowsAndKeepsR01Geometry(int width,int height,string lang,bool inset)
         {
             GameLocalization.SetLanguage(lang);var state=State();foreach(PrimaryStatKind stat in Enum.GetValues(typeof(PrimaryStatKind)))state.Run.PurchasedStats[PrimaryStatProgression.Id(stat)]=long.MaxValue;
             Bonuses(state);var hero=View(state,width,height,inset);var view=hero.view;
             Assert.That(view.panel.anchorMin,Is.EqualTo(new Vector2(0,LowerWindowLayout.Bottom)));Assert.That(view.panel.anchorMax,Is.EqualTo(new Vector2(1,LowerWindowLayout.Top)));
-            var content=view.derivedContent.transform;Assert.That(content.childCount,Is.EqualTo(12));
+            var content=view.derivedContent.transform;Assert.That(content.childCount,Is.EqualTo(14));
             for(int i=0;i<4;i++)
             {
                 Assert.That(content.GetChild(i).name,Is.EqualTo("PrimaryParameter_"+i));
@@ -199,7 +199,15 @@ namespace IBM.Tests.EditMode
                 Assert.That(view.primaryInfo[i].GetComponentInChildren<UiCatalogLabel>().key,Is.EqualTo("r03.primary."+i));
             }
             var grid=content.GetComponent<GridLayoutGroup>();Assert.That(grid.startAxis,Is.EqualTo(GridLayoutGroup.Axis.Horizontal));
-            Assert.That(grid.cellSize.y*6+grid.spacing.y*5,Is.EqualTo(((RectTransform)content).rect.height).Within(.1));
+            Assert.That(grid.cellSize.y*7+grid.spacing.y*6,Is.EqualTo(((RectTransform)content).rect.height).Within(.1));
+            Assert.That(view.derivedValues[8].text, Is.EqualTo("0%"));
+            Assert.That(view.derivedValues[9].text, Is.EqualTo("200%"));
+            foreach (int index in new[] { 8, 9 })
+            {
+                var icon = view.derivedInfo[index].transform.Find("StatIcon").GetComponent<Image>();
+                Assert.That(icon.sprite, Is.Not.Null);
+                Assert.That(icon.sprite, Is.SameAs(HeroPrimaryParameters.Icon(index, true)));
+            }
             var scroll=view.panel.GetComponentInChildren<ScrollRect>();Assert.That(scroll.content.rect.height,Is.GreaterThan(scroll.viewport.rect.height));
             scroll.verticalNormalizedPosition=0;Canvas.ForceUpdateCanvases();Assert.That(scroll.verticalNormalizedPosition,Is.EqualTo(0).Within(.01));
         }

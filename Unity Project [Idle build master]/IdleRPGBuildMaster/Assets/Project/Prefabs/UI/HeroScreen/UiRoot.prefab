@@ -22577,8 +22577,8 @@ MonoBehaviour:
   markersRoot: {fileID: 2242701240408392878}
   connectorsRoot: {fileID: 1149242653326415438}
   standard: {fileID: 21300000, guid: ad8c47f0b6ea78f47bbb873a7526fa6e, type: 3}
-  inactive: {fileID: 21300000, guid: 75cfe9541931e4240974d641df67a03f, type: 3}
-  completed: {fileID: 21300000, guid: a88d4cb78729ba44892278a85bf40f68, type: 3}
+  inactive: {fileID: 21300000, guid: 1bb02c4a9af1bc84784d52850f76d11a, type: 3}
+  completed: {fileID: 21300000, guid: 2ffe1132e3acbb0489c7d793b9213672, type: 3}
   boss: {fileID: 21300000, guid: 98ddf5f6d9231fa4a9e90b826fe39fe9, type: 3}
   inactiveConnector: {fileID: 21300000, guid: 2d5283a1c54dd0d4aafeb648facd7c3a, type: 3}
   completedConnector: {fileID: 21300000, guid: bce2e2e9d7a1c6145b4434ec3b2e20e8, type: 3}

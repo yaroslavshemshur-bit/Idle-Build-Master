@@ -52,7 +52,10 @@ namespace IBM.Application
                 encounterId = stage.EncounterIds[StageTraversal.SourceIndex(stage,required,clears)];
             }
             var encounter = _content.Encounters[encounterId];
-            var heroStats = new CatalogHeroStatSnapshotProvider(_content, _balance).Resolve(state);
+            // Resolve the new encounter without modifiers belonging to the previous enemy.
+            var opening = new CombatState { Time = state.Combat.Time, PetBattle = state.Combat.PetBattle?.Carry() };
+            PetBattleState.Sync(opening, state.Account.Pets);
+            var heroStats = new CatalogHeroStatSnapshotProvider(_content, _balance).Resolve(state.Run, opening, state.Account);
             var actors = new List<ActorState>();
             GameNumber heroHp = heroStats.MaxHp;
             foreach (var previous in state.Combat.Actors)
@@ -90,8 +93,7 @@ namespace IBM.Application
             }
             var combat = new CombatState(encounterId, state.Combat.Time, actors) {
                 Collections=new CollectionCombatRecord {StartedAt=state.Combat.Time.Microseconds}, StartHp = heroStats.MaxHp };
-            combat.PetBattle = state.Combat.PetBattle?.Carry();
-            PetBattleState.Sync(combat, state.Account.Pets);
+            combat.PetBattle = opening.PetBattle;
             if (state.Run.OwnedPowers.Contains(new ContentId("N03"))) ReviewPowers.StartCover(combat.Actors[0],combat.Time);
             if (state.Run.OwnedPowers.Contains(new ContentId("N72")))
             {

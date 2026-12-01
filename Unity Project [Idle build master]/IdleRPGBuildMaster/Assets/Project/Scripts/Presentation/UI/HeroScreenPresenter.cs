@@ -21,6 +21,7 @@ namespace IBM.Presentation.UI
         public ActorHudView hudPrefab;
         public SettingsRuntime settingsRuntime;
         public HeroCombatFeedback combatFeedback;
+        private CombatPetVisuals combatPets;
         private IHeroScreenPort port;
         private ShopPanel shop;
         private HeroScreenData model;
@@ -193,13 +194,13 @@ namespace IBM.Presentation.UI
                 view.equipmentSwap.Inspect+=(title,body)=>ShowCardInformation(view.equipmentSwap.InspectionCard);
                 view.equipmentSwap.EquipmentRequested+=ShowEquippedItems;
                 view.equipmentSwap.EquipRequested+=id=>DecideEquipment(id,false);
-                view.equipmentSwap.SellRequested+=id=>DecideEquipment(id,true);
+                view.equipmentSwap.SellRequested+=RequestEquipmentSale;
                 view.swapResume.onClick.AddListener(ResumeEquipmentSwap);
             }
             var multiplierButton=view.multiplier.GetComponent<Button>()??view.multiplier.gameObject.AddComponent<Button>();
             view.multiplier.raycastTarget=true;multiplierButton.targetGraphic=view.multiplier;multiplierButton.onClick.AddListener(ShowExpInformation);
             view.expButton.onClick.AddListener(()=>{if(InputBusy())return;if(view.GetComponent<UnifiedCombatHeaderLayout>()!=null)ShowDialog(catalog.Text("exp"),catalog.Text("exp.info"),false);else SelectTab((int)GameplayPanel.Hero);});
-            for(int i=0;i<8;i++){int index=i;view.derivedInfo[i].onClick.AddListener(()=>ShowStatInformation(index,true));}
+            for(int i=0;i<view.derivedInfo.Length;i++){int index=i;view.derivedInfo[i].onClick.AddListener(()=>ShowStatInformation(index,true));}
             view.settingsButton.onClick.AddListener(ShowSettings);
             view.locationButton.onClick.AddListener(OpenWorld);
             view.stageButton.onClick.AddListener(OpenWorld);
@@ -246,7 +247,7 @@ namespace IBM.Presentation.UI
             foreach(var p in view.purchases){p.delay=catalog.holdDelay;p.interval=catalog.holdInterval;}
         }
         private void OnEnable() {GameLocalization.Changed+=LanguageChanged;EnableMotion();}
-        private void OnDisable() {GameLocalization.Changed-=LanguageChanged;DisableMotion();if(tutorialRoot!=null)ChangeGuide(Guide.None);}
+        private void OnDisable() {GameLocalization.Changed-=LanguageChanged;DisableMotion();combatPets?.Hide();if(tutorialRoot!=null)ChangeGuide(Guide.None);}
         private void LanguageChanged()
         {
             // Static catalog labels update in the same event. Refresh dynamic fields
@@ -492,6 +493,30 @@ namespace IBM.Presentation.UI
             var p=model.Purchases[index];if(p.Affordable)Result(port is IStatBatchPurchasePort batches?batches.BuyBatch(p.Stat,mode):port.Buy(p.Stat,p.Count));
         }
         public event Action ResetPreparationRequested;
+        private void RequestEquipmentSale(ulong id)
+        {
+            var swap = view.equipmentSwap;
+            var candidate = swap.Data?.Candidate;
+            if (!swap.ConfirmUniqueSale || candidate == null ||
+                candidate.Rarity != ItemRarity.Unique && !CollectionRules.IsNamedItem(new ContentId(candidate.DefinitionId)))
+            {
+                DecideEquipment(id, true);
+                return;
+            }
+            swap.SetBusy(false);
+            if (!BeginInformation()) return;
+            int bindingVersion = swap.BindingVersion;
+            InformationPopup.Ensure(view, catalog).Show("sell:unique:" + id,
+                () => swap.gameObject.activeInHierarchy && swap.BindingVersion == bindingVersion && swap.Data?.Candidate?.InstanceId == id
+                    ? new InformationContent(GameLocalization.Text("swap.protect.unique.title"), GameLocalization.Text("swap.protect.unique.prompt"))
+                    : null,
+                () =>
+                {
+                    if (swap.gameObject.activeInHierarchy && swap.BindingVersion == bindingVersion && swap.Data?.Candidate?.InstanceId == id)
+                        DecideEquipment(id, true);
+                }, "swap.sell");
+        }
+
         private void ConfirmResetUpgradeRefund(string runId)
         {
             if(!(port is IResetUpgradeRefundPort refund)||!BeginInformation())return;
@@ -573,8 +598,8 @@ namespace IBM.Presentation.UI
              view.statPrices[i].text=pending==p.Stat?"...":UiNumber.Format(p.Cost)+" "+catalog.Text("exp");
              view.purchases[i].GetComponent<Button>().interactable=p.Affordable&&!pending.HasValue;view.purchases[i].allowRepeat=mode==1&&guide!=Guide.Stats;}
             var d=model.Derived;
-            var values=new[]{UiNumber.Format(d.MinDamage),UiNumber.Format(d.MaxDamage),UiNumber.Format(d.MaxHp),UiNumber.Format(d.RegenPerSecond)+catalog.Text("per.second"),UiNumber.Format(d.Block),UiNumber.Format(d.Accuracy),UiNumber.Format(d.Evasion),d.AttacksPerSecond.ToString("0.#",UiNumber.Culture(GameLocalization.Language))+catalog.Text("per.second")};
-            for(int i=0;i<8;i++)view.derivedValues[i].text=values[i];
+            var values=new[]{UiNumber.Format(d.MinDamage),UiNumber.Format(d.MaxDamage),UiNumber.Format(d.MaxHp),UiNumber.Format(d.RegenPerSecond)+catalog.Text("per.second"),UiNumber.Format(d.Block),UiNumber.Format(d.Accuracy),UiNumber.Format(d.Evasion),d.AttacksPerSecond.ToString("0.#",UiNumber.Culture(GameLocalization.Language))+catalog.Text("per.second"),UiNumber.StatPercent(d.CriticalChance),UiNumber.StatPercent(d.CriticalDamage)};
+            for(int i=0;i<values.Length;i++)view.derivedValues[i].text=values[i];
             if(model.PrimaryParameters!=null)for(int i=0;i<4;i++)view.primaryValues[i].text=UiNumber.Format(model.PrimaryParameters[i].Value);
             SyncActors();
             if(choiceDialog && !browsingChoicePowers && model.PowerOffer.Count>0 && model.PowerOfferContext!=offerKey)PowerChoice();
@@ -744,6 +769,7 @@ namespace IBM.Presentation.UI
             Vector2 top=RectTransformUtility.WorldToScreenPoint(uiCamera,combatCorners[2]);
             var rect=new Rect(bottom,top-bottom);
             float s=rect.width/1206f;
+            bool petsPlaced = false;
             foreach(var pair in actors)
             {
                 var a=pair.Value;bool boss=model!=null&&model.IsBoss&&!a.data.Hero;
@@ -759,6 +785,13 @@ namespace IBM.Presentation.UI
                 a.visual.transform.localScale=Vector3.one*(pixelsPerUnit/worldCamera.pixelHeight*(worldCamera.orthographicSize*2));
                 ApplyMotion(a,visible,pixelsPerUnit);
                 a.visual.body.sortingOrder=CombatComposition.UpperRow(a.slot,combatSlots.InitialEnemyCount)?19:20;
+                if (a.data.Hero && model != null &&
+                    (combatPets != null || model.RearPet.Species.Value != null || model.FrontPet.Species.Value != null))
+                {
+                    combatPets ??= new CombatPetVisuals(worldRoot);
+                    combatPets.Place(model.RearPet, model.FrontPet, a.visual.body, worldCamera, rect, foot, bodyHeight);
+                    petsPlaced = true;
+                }
                 float hudTop=foot.y+bodyHeight+80*s;
                 float clickWidth=Mathf.Max(Mathf.Max(visible.width*pixelsPerUnit,205*s),44*rect.width/360f);
                 RectTransformUtility.ScreenPointToLocalPointInRectangle(view.actorHudLayer,new Vector2(foot.x,foot.y),uiCamera,out var localFoot);
@@ -771,6 +804,7 @@ namespace IBM.Presentation.UI
                 bool mild=settingsRuntime!=null&&settingsRuntime.Preferences!=null&&settingsRuntime.Preferences.Current.reduceFlashes;
                 a.visual.body.color=(a.data.Hero ? HeroPalettes[model.Appearance] : catalog.ActorTint(a.data.DefinitionId))*(Time.unscaledTime<a.flash?(mild?new Color(1,.90f,.88f):new Color(1,.65f,.65f)):Color.white);
             }
+            if (!petsPlaced) combatPets?.Hide();
             RenderRewardedRevive();
         }
         public void PulseActor(ulong id,float seconds){if(actors.TryGetValue(id,out var a))a.flash=Time.unscaledTime+seconds;}
@@ -786,6 +820,6 @@ namespace IBM.Presentation.UI
             return RectTransformUtility.ScreenPointToWorldPointInRectangle(view.actorHudLayer,worldCamera.WorldToScreenPoint(position),uiCamera,out point);
         }
         public bool IsHeroActor(ulong id)=>actors.TryGetValue(id,out var actor)&&actor.data.Hero;
-        private void OnDestroy(){UnbindTutorial();DestroyMotion();if(port is IDeferredPurchasePort purchases)purchases.PurchaseCompleted-=Result;foreach(var a in actors.Values)if(a.visual!=null)Destroy(a.visual.gameObject);foreach(var a in pool)if(a.visual!=null)Destroy(a.visual.gameObject);}
+        private void OnDestroy(){UnbindTutorial();DestroyMotion();combatPets?.Dispose();if(port is IDeferredPurchasePort purchases)purchases.PurchaseCompleted-=Result;foreach(var a in actors.Values)if(a.visual!=null)Destroy(a.visual.gameObject);foreach(var a in pool)if(a.visual!=null)Destroy(a.visual.gameObject);}
     }
 }

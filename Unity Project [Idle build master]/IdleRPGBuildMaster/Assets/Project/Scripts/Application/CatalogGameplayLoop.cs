@@ -85,6 +85,7 @@ namespace IBM.Application
                 boss, _effects, attackModifiers, null, null, hitActions, onHitControl);
             var packet=EndlessContent.IsStage(state.Run.SelectedStageId)?GameNumber.Zero:result.OverkillPacket;
             if(packet.IsZero)return result;
+            var previousPets = state.Combat.PetBattle;
             var vitals=new System.Collections.Generic.List<CombatVitalFact>(result.Vitals);
             int remaining=ResetRules.OverkillLimit(state.Account);
             while(true)
@@ -102,7 +103,11 @@ namespace IBM.Application
             }
             state=_session.CaptureAtSafePoint();
             return new CombatTimelineResult(state.Combat,state.Random,result.Advance,result.Attacks,result.Reactions,result.HitTakenActions,vitals.AsReadOnly())
-                {HeroWasDowned=result.HeroWasDowned,DeferredAttackDuringRecovery=result.DeferredAttackDuringRecovery};
+            {
+                HeroWasDowned = result.HeroWasDowned,
+                DeferredAttackDuringRecovery = result.DeferredAttackDuringRecovery,
+                PetAbilityActivations = state.Combat.PetBattle?.ActivationsSince(previousPets) ?? result.PetAbilityActivations
+            };
         }
 
         private BossCycleController FindBoss(CombatState combat)

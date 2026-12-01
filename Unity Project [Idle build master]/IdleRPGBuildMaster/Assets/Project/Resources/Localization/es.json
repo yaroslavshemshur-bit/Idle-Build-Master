@@ -1,5 +1,9 @@
 {
   "entries": [
+    {"key":"derived.8","text":"Prob. de crítico"},
+    {"key":"derived.9","text":"Daño crítico"},
+    {"key":"derived.info.8","text":"Probabilidad de crítico tras acertar un ataque básico."},
+    {"key":"derived.info.9","text":"Daño crítico en porcentaje del daño normal."},
     {"key":"season.hud.title","text":"Evento"},
     {"key":"r03.source.bundle","text":"Paquetes comprados"},
     {"key":"shop.bundle.retry","text":"Reintentar"},

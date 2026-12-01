@@ -84,6 +84,7 @@ namespace IBM.Presentation.UI
             return sign+Fixed(mantissa,significant-1,language)+Exponent(order);
         }
         public static string Range(GameNumber a,GameNumber b,NumberProfile profile,string language)=>Format(a,profile,language)+"–"+Format(b,profile,language);
+        public static string StatPercent(GameNumber ratio) => Format(ratio.Multiply(GameNumber.FromInt64(100)), NumberProfile.Detail, GameLocalization.Language) + "%";
         public static string Percent(double ratio,string language)=> (Math.Max(0,Math.Min(1,ratio))*100).ToString("0.#",Culture(language))+"%";
         public static string Multiplier(GameNumber n,string language)
         {

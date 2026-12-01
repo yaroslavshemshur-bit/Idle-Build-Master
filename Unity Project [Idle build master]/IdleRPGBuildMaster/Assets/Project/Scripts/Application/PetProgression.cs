@@ -67,6 +67,8 @@ namespace IBM.Application
         public PetNest Nest(int index) => Nests[index];
         public ulong EquippedAt(int index) => Equipped[index];
         public long EggCount(PetRarity rarity) => Eggs[EggIndex(rarity)];
+        public bool HasUnseenEggs { get; internal set; }
+        public decimal TotalEggCount => Eggs.Sum(count => (decimal)count);
         public bool HasUnseenPet => Instances.Keys.Any(id => id > LastViewedInstanceId);
         internal static bool IsEgg(PetRarity rarity) => rarity >= PetRarity.Common && rarity <= PetRarity.Legendary;
         internal static int EggIndex(PetRarity rarity) => IsEgg(rarity) ? (int)rarity - 1 :
@@ -88,6 +90,7 @@ namespace IBM.Application
             int index = EggIndex(rarity);
             if (Eggs[index] == long.MaxValue) return false;
             Eggs[index]++;
+            HasUnseenEggs = true;
             Unlocked = true;
             Nests[0].Unlocked = true;
             return true;
@@ -216,7 +219,7 @@ namespace IBM.Application
         }
     }
 
-    public enum PetAction { BuyEgg = 1, Equip, Unequip, Exchange, StartIncubation, Claim, Skip, UpgradeNest, UpgradeGlobal, AcknowledgeCollection }
+    public enum PetAction { BuyEgg = 1, Equip, Unequip, Exchange, StartIncubation, Claim, Skip, UpgradeNest, UpgradeGlobal, AcknowledgeCollection, AcknowledgeEggs }
 
     public readonly struct PetNotifications
     {
@@ -318,6 +321,9 @@ namespace IBM.Application
                     return ExchangePets(pets, command.SelectedPets);
                 case PetAction.UpgradeGlobal:
                     return UpgradePetIncubation(draft);
+                case PetAction.AcknowledgeEggs:
+                    pets.HasUnseenEggs = false;
+                    return null;
                 case PetAction.AcknowledgeCollection:
                     pets.LastViewedInstanceId = pets.NextInstanceId - 1;
                     return null;

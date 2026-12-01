@@ -30,7 +30,7 @@
     {"id":"pet_treasure_mimic","rarity":"Epic","specialization":"Economy","bonuses":[{"stat":"EquipmentDrop","basisPoints":1800},{"stat":"EggDrop","basisPoints":1800}],"optionalBonus":[{"stat":"EquipmentRarity","basisPoints":1800}],"abilityId":"fortunes_favor"},
     {"id":"pet_celestial_dragon","rarity":"Legendary","specialization":"Attack","bonuses":[{"stat":"MaxDamage","basisPoints":2500},{"stat":"CriticalChance","basisPoints":1000},{"stat":"CriticalDamage","basisPoints":2500}]},
     {"id":"pet_ancient_world_turtle","rarity":"Legendary","specialization":"Defense","bonuses":[{"stat":"Vitality","basisPoints":2500},{"stat":"MaxHp","basisPoints":2500},{"stat":"Block","basisPoints":2500}]},
-    {"id":"pet_eternal_phoenix","rarity":"Legendary","specialization":"Support","bonuses":[{"stat":"AttackSpeedRating","basisPoints":2500},{"stat":"Regeneration","basisPoints":2500},{"stat":"Agility","basisPoints":2500}]},
+    {"id":"pet_celestial_kirin","rarity":"Legendary","specialization":"Support","bonuses":[{"stat":"AttackSpeedRating","basisPoints":2500},{"stat":"Regeneration","basisPoints":2500},{"stat":"Agility","basisPoints":2500}]},
     {"id":"pet_astral_djinn","rarity":"Legendary","specialization":"Economy","bonuses":[{"stat":"EggRarity","basisPoints":2500},{"stat":"Experience","basisPoints":2500},{"stat":"EquipmentRarity","basisPoints":2500}]}
   ],
   "traits": [
@@ -274,13 +274,13 @@
         "id": "event.winter.egg.2",
         "mode": "event.winter",
         "depth": 2,
-        "rarity": "Common"
+        "rarity": "Uncommon"
       },
       {
         "id": "event.winter.egg.6",
         "mode": "event.winter",
         "depth": 6,
-        "rarity": "Rare"
+        "rarity": "Epic"
       }
     ],
     "store": [
