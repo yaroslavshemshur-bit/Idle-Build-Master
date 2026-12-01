@@ -24,6 +24,15 @@ namespace IBM.Presentation.UI
         private static readonly Color Muted = new(.50f, .37f, .29f);
         private static readonly Color Green = new(.12f, .47f, .07f);
         private static readonly Color ErrorColor = new(.65f, .15f, .13f);
+        private static readonly Color WarmSurface = new(1f, .957f, .905f);
+        private static readonly Color WarmStripe = new(.96f, .884f, .794f, .47f);
+        private static readonly Color ButtonDisabled = new(.84f, .80f, .75f);
+        private const float CaptionText = 34;
+        private const float BodyText = 40;
+        private const float SectionText = 47;
+        private const float ActionText = 48;
+        private const float FooterActionHeight = 86;
+        private const float FooterActionBottom = 42;
         private static readonly Color[] RarityColors =
         {
             new(.44f,.46f,.52f), new(.24f,.56f,.23f), new(.16f,.45f,.76f),
@@ -37,6 +46,7 @@ namespace IBM.Presentation.UI
         private readonly Stack<Route> parents = new();
         private readonly RectTransform overlay, dimmer, card;
         private readonly Sprite cream, inset, blue, blueButton, gold, info, closeSprite, barTrack, barFill, scrollSkin;
+        private readonly Sprite surface, softFrame, softMask;
         private Material eggCountMaterial;
         private Texture2D glowTexture;
         private Sprite glow;
@@ -65,9 +75,12 @@ namespace IBM.Presentation.UI
             barTrack = owner.shared.Sprite("combat.back");
             barFill = owner.shared.Sprite("combat.hp");
             scrollSkin = Skin("CombatParticipant/Sprites/scroll_thumb");
+            surface = Skin("CombatParticipant/Sprites/card_surface");
+            softFrame = Skin("CombatParticipant/Sprites/rounded_frame");
+            softMask = Skin("CombatParticipant/Sprites/rounded_mask");
             overlay = Node("Pets modal input blocker", (RectTransform)owner.transform, 0, 0, 1, 1);
             dimmer = Node("Backdrop", overlay, 0, 0, 1, 1);
-            var shade = Paint(dimmer, null, new Color(0, 0, 0, .54f));
+            var shade = Paint(dimmer, null, new Color(0, 0, 0, .60f));
             shade.raycastTarget = true;
             card = Node("Pets popup", overlay, .08f, .20f, .92f, .80f);
             Paint(card, cream).raycastTarget = true;
@@ -210,23 +223,27 @@ namespace IBM.Presentation.UI
             }
             var size = route.Page switch
             {
-                Page.Egg => (.84f, .43f), Page.Incubation => (.83f, .59f),
-                Page.Upgrade => (.79f, .55f), Page.Replace => (.73f, .38f),
+                Page.Egg => (.84f, .43f), Page.Incubation => (.84f, .60f),
+                Page.Upgrade => (.81f, .54f), Page.Replace => (.75f, .39f),
                 Page.Pet or Page.Reward => DetailSize(), _ => (.85f, .76f)
             };
             boxWidth = size.Item1;
             boxHeight = size.Item2;
             LowerWindowLayout.Bounds(card, .5f - boxWidth / 2, .5f - boxHeight / 2,
                 .5f + boxWidth / 2, .5f + boxHeight / 2);
-            float headerHeight = Mathf.Min(.22f, .085f / boxHeight);
+            float headerHeight = Mathf.Clamp(card.rect.width * .144f, 100, 136) / Mathf.Max(1, card.rect.height);
             var header = Panel(card, blue, "Header", 0, 1 - headerHeight, 1, 1);
             Picture(header, info, "Information", .025f, .16f, .102f, .84f);
-            heading = Label(header, "", 53, .12f, .04f, .86f, .96f, Color.white, TextAlignmentOptions.MidlineLeft);
-            var close = Button(header, closeSprite, "", .89f, .14f, .978f, .86f, () => Back());
+            heading = Label(header, "", 61, .12f, .04f, .87f, .96f, Color.white, TextAlignmentOptions.MidlineLeft);
+            heading.enableAutoSizing = true;
+            heading.fontSizeMin = 52;
+            heading.fontSizeMax = 61;
+            heading.textWrappingMode = TextWrappingModes.NoWrap;
+            var close = Button(header, closeSprite, "", .89f, .09f, .98f, .91f, () => Back());
             close.button.image.type = Image.Type.Simple;
             close.button.image.preserveAspect = true;
             body = Node("Popup content", card, .025f, .022f, .975f, 1 - headerHeight - .015f);
-            feedback = Label(body, "", 25, .03f, 0, .97f, .050f, ErrorColor);
+            feedback = Label(body, "", 29, .03f, 0, .97f, 38 / Mathf.Max(1, body.rect.height), ErrorColor);
             switch (route.Page)
             {
                 case Page.Pet: case Page.Reward: BuildDetail(); break;
@@ -258,10 +275,12 @@ namespace IBM.Presentation.UI
             image.raycastTarget = false;
             return image;
         }
-        private static RectTransform Panel(RectTransform parent, Sprite sprite, string name, float x, float y, float right, float top, Color? tint = null)
+        private RectTransform Panel(RectTransform parent, Sprite sprite, string name, float x, float y, float right, float top, Color? tint = null)
         {
             var rect = Node(name, parent, x, y, right, top);
-            Paint(rect, sprite, tint);
+            bool nested = sprite == inset;
+            var image = Paint(rect, nested ? surface : sprite, tint ?? (nested ? WarmSurface : null));
+            if (nested) image.pixelsPerUnitMultiplier = 1.7f;
             return rect;
         }
         private static Image Picture(RectTransform parent, Sprite sprite, string name, float x, float y, float right, float top)
@@ -273,10 +292,10 @@ namespace IBM.Presentation.UI
             return image;
         }
         private TMP_Text Label(RectTransform parent, string value, float size, float x, float y, float right, float top,
-            Color? color = null, TextAlignmentOptions align = TextAlignmentOptions.Center)
+            Color? color = null, TextAlignmentOptions align = TextAlignmentOptions.Center, bool prose = false)
         {
             var text = Node("Text", parent, x, y, right, top).gameObject.AddComponent<TextMeshProUGUI>();
-            text.font = window.shared.font;
+            text.font = prose ? window.shared.bodyFont ?? window.shared.font : window.shared.font;
             text.fontSize = size;
             text.text = value;
             text.color = color ?? Ink;
@@ -288,18 +307,33 @@ namespace IBM.Presentation.UI
         private (Button button, TMP_Text text) Button(RectTransform parent, Sprite sprite, string value,
             float x, float y, float right, float top, Action action, Color? color = null)
         {
-            var rect = Panel(parent, sprite, "Button", x, y, right, top);
+            bool styled = sprite == gold || sprite == blueButton || sprite == inset;
+            var rect = Panel(parent, styled ? surface : sprite, "Button", x, y, right, top);
             var image = rect.GetComponent<Image>();
+            if (styled) image.pixelsPerUnitMultiplier = 1.85f;
             image.raycastTarget = true;
             var button = rect.gameObject.AddComponent<Button>();
             button.targetGraphic = image;
             button.navigation = new Navigation { mode = Navigation.Mode.None };
             var colors = button.colors;
-            colors.disabledColor = new Color(.62f, .59f, .55f, .85f);
+            Color tint = sprite == gold ? new Color(1f, .79f, .20f) :
+                sprite == blueButton ? new Color(.18f, .43f, .81f) : sprite == inset ? WarmSurface : Color.white;
+            colors.normalColor = tint;
+            colors.highlightedColor = Color.Lerp(tint, Color.white, .13f);
+            colors.selectedColor = tint;
+            colors.pressedColor = Color.Lerp(tint, Ink, .15f);
+            colors.disabledColor = styled ? ButtonDisabled : new Color(.55f, .51f, .48f);
+            colors.fadeDuration = 0;
             button.colors = colors;
             button.onClick.AddListener(() => action());
-            return (button, Label(rect, value, 38, .035f, 0, .965f, 1, color));
+            return (button, Label(rect, value, ActionText, .035f, 0, .965f, 1, color));
         }
+
+        private float BodyY(float pixels) => pixels / Mathf.Max(1, body.rect.height);
+
+        private (Button button, TMP_Text text) Footer(string label, Action action) =>
+            Button(body, gold, label, .135f, BodyY(FooterActionBottom), .865f,
+                BodyY(FooterActionBottom + FooterActionHeight), action);
         private RectTransform Scroll(float bottom, float top, out ScrollRect scroll)
         {
             var container = Node("Scroll region", body, .015f, bottom, .985f, top);
@@ -366,7 +400,19 @@ namespace IBM.Presentation.UI
             bool points = stat is PetStat.CriticalChance or PetStat.CriticalDamage;
             return (stat == PetStat.CooldownReduction ? "−" : "+") + Number(value) + (points ? T(" п.п.", " pp") : "%");
         }
-        private string StatName(PetStat stat) => PetsWindow.BonusStyle(stat).Label;
-        private Sprite StatIcon(PetStat stat) => window.NurseryIcon(stat);
+        private static string StatName(PetStat stat) => stat switch
+        {
+            PetStat.BaseAmplification => T("Характеристики питомцев", "Pet stats"),
+            PetStat.TraitAmplification => T("Дополнительные свойства", "Pet traits"),
+            PetStat.AbilityAmplification => T("Эффективность способностей", "Ability effectiveness"),
+            PetStat.CooldownReduction => T("Перезарядка способностей", "Ability cooldown"),
+            _ => PetsWindow.BonusStyle(stat).Label
+        };
+        private Sprite StatIcon(PetStat stat) => stat switch
+        {
+            PetStat.CriticalChance => window.shared.Sprite("derived.icon.Accuracy"),
+            PetStat.CriticalDamage => window.shared.Sprite("wardrobe.damage"),
+            _ => window.NurseryIcon(stat)
+        };
     }
 }

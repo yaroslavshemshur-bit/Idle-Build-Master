@@ -12,11 +12,11 @@ namespace IBM.Presentation.UI
     {
         private (float, float) DetailSize()
         {
-            if (!Account.Instances.TryGetValue(route.Id, out var pet)) return (.70f, .48f);
-            if (pet.AbilityId != default || pet.Traits.Count != 0) return (.70f, .77f);
+            if (!Account.Instances.TryGetValue(route.Id, out var pet)) return (.75f, .48f);
+            if (pet.AbilityId != default || pet.Traits.Count != 0) return (.75f, .78f);
             float ratio = overlay.rect.width / Mathf.Max(overlay.rect.height, 1);
             bool extra = route.Page == Page.Reward || Catalog.Pets[pet.DefinitionId].Bonuses.Count > 1;
-            return (.70f, Mathf.Clamp((extra ? 1.00f : .90f) * ratio, .40f, .61f));
+            return (.75f, Mathf.Clamp((extra ? 1.15f : .87f) * ratio, .40f, .64f));
         }
 
         private void BuildDetail()
@@ -30,34 +30,37 @@ namespace IBM.Presentation.UI
             var pet = Catalog.Pets[instance.DefinitionId];
             bool reward = route.Page == Page.Reward;
             heading.text = reward ? T("Новый питомец!", "New pet!") : PetName(pet);
-            bool compact = pet.AbilityId == default && instance.Traits.Count == 0;
-            float contentBottom = compact ? .185f : .133f;
+            float contentBottom = BodyY(FooterActionBottom + FooterActionHeight + 16);
             var content = Scroll(contentBottom, .985f, out _);
             float y = 0;
-            float artHeight = card.rect.width * .46f;
-            var artPanel = Line(content, ref y, artHeight, inset);
+            float artHeight = card.rect.width * .40f;
+            var artPanel = Line(content, ref y, artHeight, softMask);
             var color = RarityColors[(int)pet.Rarity - 1];
-            artPanel.GetComponent<UnityEngine.UI.Image>().color = Color.Lerp(Color.white, color, .15f);
+            artPanel.GetComponent<UnityEngine.UI.Image>().color = WarmSurface;
+            var rarityFrame = Panel(artPanel, softFrame, "Rarity frame", 0, 0, 1, 1, color);
+            rarityFrame.GetComponent<UnityEngine.UI.Image>().pixelsPerUnitMultiplier = 1.65f;
             if (reward)
             {
-                var aura = Picture(artPanel, RewardGlow(), "Rarity glow", .09f, -.05f, .91f, 1.05f);
+                var aura = Picture(artPanel, RewardGlow(), "Rarity glow", .04f, .015f, .96f, .985f);
                 aura.preserveAspect = false;
-                aura.color = new Color(color.r, color.g, color.b, .65f);
+                aura.color = Color.Lerp(color, new Color(1f, .77f, .27f), pet.Rarity == PetRarity.Legendary ? .34f : 0);
+                aura.color = new Color(aura.color.r, aura.color.g, aura.color.b, .86f);
             }
             Picture(artPanel, window.PetArt(instance.DefinitionId).World, "Full pet art", .04f, .045f, .96f, .955f);
             if (reward)
             {
-                var petName = Line(content, ref y, 57);
-                Label(petName, PetName(pet), 42, .04f, 0, .96f, 1);
+                var petName = Line(content, ref y, 76);
+                Label(petName, PetName(pet), 52, .035f, 0, .965f, 1);
             }
-            var rarity = Line(content, ref y, 82);
-            var badge = Panel(rarity, inset, "Rarity", .26f, .51f, .74f, .98f);
-            Label(badge, Rarity(pet.Rarity), 31, .02f, 0, .98f, 1, color);
-            Label(rarity, Specialization(pet.Specialization), 30, .04f, 0, .96f, .47f);
+            var rarity = Line(content, ref y, 104);
+            var badge = Panel(rarity, inset, "Rarity", .21f, .49f, .79f, .98f);
+            Label(badge, Rarity(pet.Rarity), BodyText, .02f, 0, .98f, 1, color);
+            Label(rarity, Specialization(pet.Specialization), 38, .04f, 0, .96f, .47f);
             if (reward)
             {
-                var progress = Line(content, ref y, 54, inset);
-                Label(progress, T("Прогресс питомника +1", "Nursery progress +1"), 29, .02f, 0, .98f, 1, Green);
+                var progress = Line(content, ref y, 63, inset);
+                Picture(progress, window.petBonusIcon, "Nursery", .045f, .10f, .13f, .90f);
+                Label(progress, T("Прогресс питомника +1", "Nursery progress +1"), 38, .13f, 0, .95f, 1, Green);
             }
 
             if (pet.Bonuses.Count > 0 || instance.HasOptionalBonus)
@@ -74,9 +77,9 @@ namespace IBM.Presentation.UI
                 {
                     var trait = Catalog.Traits[id];
                     var list = pet.Rarity == PetRarity.Epic ? trait.Epic : trait.Legendary;
-                    var row = Line(content, ref y, 53 + 48 * list.Count, inset);
-                    float titleArea = 53f / (53 + 48 * list.Count);
-                    Label(row, Local(trait.NameKey, Humanize(id.Value)), 31, .035f, 1 - titleArea, .965f, 1,
+                    var row = Line(content, ref y, 60 + 68 * list.Count, inset);
+                    float titleArea = 60f / (60 + 68 * list.Count);
+                    Label(row, Local(trait.NameKey, Humanize(id.Value)), BodyText, .035f, 1 - titleArea, .965f, 1,
                         Ink, TextAlignmentOptions.MidlineLeft);
                     for (int i = 0; i < list.Count; i++)
                     {
@@ -92,21 +95,30 @@ namespace IBM.Presentation.UI
                 string description = AbilityDescription(ability);
                 string cd = Delta(ability.CooldownSeconds, PetScreenQuery.CooldownSeconds(Account, ability), T(" сек.", " sec"));
                 string name = Local(ability.NameKey, Humanize(ability.Id.Value));
-                var measure = Label(content, description, 31, 0, 0, 1, 1);
-                float h = Mathf.Max(180, measure.GetPreferredValues(description, card.rect.width * .66f, 10000).y + 125);
+                const float textWidth = .73f;
+                var measure = Label(content, description, 39, 0, 0, 1, 1, prose: true);
+                float width = content.rect.width * .98f * textWidth;
+                float descriptionHeight = measure.GetPreferredValues(description, width, 10000).y + 12;
+                measure.font = window.shared.font;
+                measure.fontSize = 43;
+                float titleHeight = Mathf.Max(67, measure.GetPreferredValues(name, width, 10000).y + 12);
+                string cooldown = T("Перезарядка: ", "Cooldown: ") + cd;
+                measure.fontSize = 36;
+                float cooldownHeight = Mathf.Max(58, measure.GetPreferredValues(cooldown, width, 10000).y + 10);
+                float h = titleHeight + descriptionHeight + cooldownHeight + 18;
+                measure.gameObject.SetActive(false);
                 UnityEngine.Object.Destroy(measure.gameObject);
                 var region = Line(content, ref y, h, inset);
-                Picture(region, AbilityIcon(ability), "Ability icon", .03f, .55f, .22f, .96f);
-                Label(region, name, 36, .25f, 1 - 62 / h, .97f, .99f, Ink, TextAlignmentOptions.MidlineLeft);
-                Label(region, description, 31, .25f, 54 / h, .97f, 1 - 64 / h, Ink, TextAlignmentOptions.TopLeft);
-                Label(region, T("Перезарядка: ", "Cooldown: ") + cd, 30, .25f, 0, .97f, 52 / h, Ink, TextAlignmentOptions.MidlineLeft);
+                Picture(region, AbilityIcon(ability), "Ability icon", .024f, Mathf.Max(0, 1 - 144 / h), .209f, 1 - 12 / h);
+                Label(region, name, 43, .235f, 1 - (titleHeight + 8) / h, .965f, 1 - 8 / h, Ink, TextAlignmentOptions.MidlineLeft);
+                Label(region, description, 39, .235f, (cooldownHeight + 9) / h, .965f, 1 - (titleHeight + 8) / h, Ink, TextAlignmentOptions.TopLeft, true);
+                Label(region, cooldown, 36, .235f, 9 / h, .965f, (cooldownHeight + 9) / h, Ink, TextAlignmentOptions.MidlineLeft);
             }
             content.sizeDelta = new Vector2(0, y + 12);
             int equipped = EquippedSlot(instance.Id);
-            var primary = Button(body, gold, reward ? T("Отлично!", "Great!") :
+            Footer(reward ? T("Отлично!", "Great!") :
                 equipped >= 0 ? T("Снять", "Unequip") : T("Экипировать", "Equip"),
-                .13f, .051f, .87f, contentBottom - .012f, reward ? (Action)(() => Back()) : () => ChangeEquipment(instance.Id));
-            primary.text.fontSize = 38;
+                reward ? (Action)(() => Back()) : () => ChangeEquipment(instance.Id));
         }
 
         private string AbilityDescription(PetAbilityDefinition ability)
@@ -136,7 +148,7 @@ namespace IBM.Presentation.UI
             Number(basis) + suffix + (Math.Abs(basis - effective) < .00001 ? "" :
                 " → <color=#217813>" + Number(effective) + suffix + "</color>");
 
-        private static RectTransform Line(RectTransform target, ref float y, float height, Sprite sprite = null)
+        private RectTransform Line(RectTransform target, ref float y, float height, Sprite sprite = null)
         {
             var row = Panel(target, sprite, "Row", .01f, 1, .99f, 1, sprite ? null : (Color?)Color.clear);
             row.pivot = new Vector2(.5f, 1);
@@ -148,24 +160,24 @@ namespace IBM.Presentation.UI
 
         private void Section(RectTransform target, ref float y, string title)
         {
-            var row = Line(target, ref y, 49);
-            Label(row, title, 35, .015f, 0, .985f, 1, Ink, TextAlignmentOptions.MidlineLeft);
+            var row = Line(target, ref y, 65);
+            Label(row, title, SectionText, .015f, 0, .985f, 1, Ink, TextAlignmentOptions.MidlineLeft);
         }
 
         private void DetailStat(RectTransform target, ref float y, PetBonus value, bool trait) =>
-            StatContents(Line(target, ref y, 63, inset), value, trait);
+            StatContents(Line(target, ref y, 82, inset), value, trait);
 
         private void StatContents(RectTransform row, PetBonus value, bool trait)
         {
-            Picture(row, StatIcon(value.Stat), "Stat icon", .025f, .15f, .103f, .85f);
-            Label(row, StatName(value.Stat), 29, .125f, .015f, .54f, .985f, Ink, TextAlignmentOptions.MidlineLeft);
+            Picture(row, StatIcon(value.Stat), "Stat icon", .025f, .10f, .114f, .90f);
+            Label(row, StatName(value.Stat), 38, .133f, .015f, .469f, .985f, Ink, TextAlignmentOptions.MidlineLeft, true);
             double effective = PetScreenQuery.BonusPercent(Account, value, trait);
             string baseValue = BonusValue(value.Stat, value.BasisPoints / 100d);
             bool points = value.Stat is PetStat.CriticalChance or PetStat.CriticalDamage;
             string comparisonBase = points ? "+" + Number(value.BasisPoints / 100d) : baseValue;
             string result = Math.Abs(effective - value.BasisPoints / 100d) < .00001 ? baseValue :
                 comparisonBase + " → <color=#217813>" + BonusValue(value.Stat, effective) + "</color>";
-            var label = Label(row, result, 27, .54f, 0, .97f, 1, Ink, TextAlignmentOptions.MidlineRight);
+            var label = Label(row, result, 36, .469f, 0, .975f, 1, Ink, TextAlignmentOptions.MidlineRight);
             label.textWrappingMode = TextWrappingModes.NoWrap;
         }
 
@@ -193,18 +205,19 @@ namespace IBM.Presentation.UI
         private void BuildReplace()
         {
             heading.text = T("Выбор слота", "Choose a slot");
-            Label(body, T("Кого заменить?", "Which pet should be replaced?"), 38, .05f, .78f, .95f, .97f);
+            Label(body, T("Кого заменить?", "Which pet should be replaced?"), 47, .05f, .85f, .95f, .98f);
             int unlocked = Account.LifetimeObtained >= Catalog.SecondPetLifetime ? 2 : 1;
             for (int i = 0; i < unlocked; i++)
             {
                 int slot = i;
                 ulong oldId = Account.EquippedAt(i);
                 float left = unlocked == 1 ? .25f : .02f + .50f * i;
-                var option = Panel(body, inset, "Equipped slot", left, .075f, left + .46f, .77f);
+                var option = Panel(body, inset, "Equipped slot", left, .075f, left + .46f, .82f);
+                Label(option, T("Слот ", "Slot ") + (slot + 1), 37, .05f, .865f, .95f, .985f, Muted);
                 if (Account.Instances.TryGetValue(oldId, out var old))
                 {
-                    Picture(option, window.PetArt(old.DefinitionId).World, "Equipped pet", .08f, .33f, .92f, .96f);
-                    Label(option, PetName(Catalog.Pets[old.DefinitionId]), 30, .04f, .23f, .96f, .37f);
+                    Picture(option, window.PetArt(old.DefinitionId).World, "Equipped pet", .08f, .37f, .92f, .86f);
+                    Label(option, PetName(Catalog.Pets[old.DefinitionId]), 42, .035f, .225f, .965f, .385f);
                 }
                 Button(option, gold, T("Заменить", "Replace"), .05f, .04f, .95f, .225f, () =>
                 {
