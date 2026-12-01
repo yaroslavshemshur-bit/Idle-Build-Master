@@ -14,10 +14,10 @@ namespace IBM.Presentation.UI
         [Serializable] public sealed class NestView
         {
             public RectTransform art;
-            public Image egg, mark, statusIcon, statusBackground;
+            public Image egg, mark, statusIcon, statusBackground, upgradeBackground;
             public TMP_Text status, upgradeLabel;
             public Button action, upgrade;
-            public GameObject upgradeHint, plus;
+            public GameObject upgradeHint, hammer, plus;
             public Image[] pips;
         }
 
@@ -28,12 +28,12 @@ namespace IBM.Presentation.UI
         public Image progressFill;
         public ScrollRect bonusScroll, inventoryScroll;
         public Button[] filterButtons;
-        public Image[] activePets, lawnPets, slotLocks;
+        public Image[] activePets, lawnPets, slotLocks, pedestals;
         public NestView[] nests;
         public GameObject tileTemplate, bonusTemplate;
         public Sprite[] rarityTiles, eggSprites;
         public Sprite selectedFilter, idleFilter, portraitFallback, worldFallback, lockIcon, clockIcon, checkIcon,
-            emptyStatus, busyStatus, readyStatus;
+            emptyStatus, busyStatus, readyStatus, upgradeStatus, emptyPip, filledPip;
         public HeroScreenCatalog shared;
 
         private readonly List<(Image Frame, Image Portrait, Image Active)> tiles = new();
@@ -52,8 +52,8 @@ namespace IBM.Presentation.UI
         private string language;
         private ulong previousFirst, previousSecond;
         private float layoutWidth, layoutHeight, layoutAspect;
-        private static readonly Color Green = new(.16f, .65f, .055f);
         private static readonly Color Gray = new(.53f, .43f, .36f);
+        private static readonly Color InactiveInk = new(.39f, .29f, .23f);
 
         public void Open(PetCatalog content, PetAccountState state, Action<int, ulong> claimReady)
         {
@@ -75,6 +75,7 @@ namespace IBM.Presentation.UI
             gameObject.SetActive(true);
             RedrawLabels();
             RebuildInventory();
+            bonusScroll.StopMovement();
             bonusScroll.horizontalNormalizedPosition = 0;
         }
 
@@ -144,7 +145,8 @@ namespace IBM.Presentation.UI
             bool max = reached == catalog.Nursery.Count;
             long needed = max ? 1 : catalog.Nursery[reached].Lifetime - previous;
             long current = max ? 1 : lifetime - previous;
-            progressFill.fillAmount = (float)current / needed;
+            progressFill.enabled = current > 0;
+            LowerWindowLayout.Bounds(progressFill.rectTransform, .003f, .045f, Mathf.Lerp(.003f, .997f, (float)current / needed), .955f);
             progressText.text = max ? T("Макс.", "Max") : current + " / " + needed;
 
             int index = 0;
@@ -179,7 +181,7 @@ namespace IBM.Presentation.UI
             text.rectTransform.anchorMax = Vector2.one;
             text.rectTransform.offsetMin = new Vector2(icon ? 74 : 15, 4);
             text.rectTransform.offsetMax = new Vector2(-15, -4);
-            tile.GetComponent<LayoutElement>().preferredWidth = Mathf.Clamp(text.GetPreferredValues(label).x + (icon ? 89 : 30), 155, 475);
+            tile.GetComponent<LayoutElement>().preferredWidth = Mathf.Max(155, Mathf.Ceil(text.GetPreferredValues(label).x) + (icon ? 99 : 40));
         }
 
         private void RebuildInventory(bool resetScroll = true)
@@ -193,7 +195,11 @@ namespace IBM.Presentation.UI
                 filterButtons[i].image.sprite = (int)rarity == i ? selectedFilter : idleFilter;
             UpdateEmpty();
             ResizeContent();
-            if (resetScroll) inventoryScroll.verticalNormalizedPosition = 1;
+            if (resetScroll)
+            {
+                inventoryScroll.StopMovement();
+                inventoryScroll.verticalNormalizedPosition = 1;
+            }
             DrawTiles();
         }
 
@@ -286,17 +292,28 @@ namespace IBM.Presentation.UI
             view.status.text = !nest.Unlocked ? T("Закрыто", "Locked") :
                 !nest.Occupied ? T("Пусто", "Empty") : ready ? T("Готово", "Ready") : FormatTime(remaining);
             view.statusBackground.sprite = ready ? readyStatus : nest.Occupied ? busyStatus : emptyStatus;
-            view.statusBackground.color = Color.white;
+            view.statusBackground.pixelsPerUnitMultiplier = ready ? .48f : 1;
             LowerWindowLayout.Bounds(view.status.rectTransform, nest.Occupied ? .26f : .04f, .03f, .96f, .97f);
-            view.status.color = nest.Occupied ? Color.white : new Color(.33f, .21f, .13f);
+            view.status.color = nest.Occupied ? Color.white : InactiveInk;
             view.statusIcon.sprite = ready ? checkIcon : clockIcon;
             view.statusIcon.gameObject.SetActive(nest.Occupied);
             view.action.interactable = ready;
 
             bool maxLevel = nest.UpgradeLevel >= catalog.Incubation.LocalPrices.Count;
-            view.upgradeLabel.text = maxLevel ? T("Макс. уровень", "Max level") : T("Улучшить", "Upgrade");
-            view.upgradeHint.SetActive(nest.Unlocked && !maxLevel);
-            for (int i = 0; i < view.pips.Length; i++) view.pips[i].color = i < nest.UpgradeLevel ? Green : Gray;
+            bool showUpgrade = nest.Unlocked && !maxLevel;
+            view.upgradeLabel.text = !nest.Unlocked && index > 0 ? T("Победить босса ", "Defeat boss ") + catalog.NestBosses[index - 1] :
+                maxLevel ? T("Макс. уровень", "Max level") : T("Улучшить", "Upgrade");
+            view.upgradeLabel.color = showUpgrade ? Color.white : InactiveInk;
+            LowerWindowLayout.Bounds(view.upgradeLabel.rectTransform, showUpgrade ? .31f : .05f, .06f, .95f, .94f);
+            view.upgradeBackground.sprite = showUpgrade ? upgradeStatus : emptyStatus;
+            view.hammer.SetActive(showUpgrade);
+            view.upgradeHint.SetActive(showUpgrade);
+            for (int i = 0; i < view.pips.Length; i++)
+            {
+                bool filled = i < nest.UpgradeLevel;
+                view.pips[i].sprite = filled ? filledPip : emptyPip;
+                view.pips[i].color = filled ? Color.white : Gray;
+            }
         }
 
         private static string FormatTime(TimeSpan value)
@@ -315,19 +332,21 @@ namespace IBM.Presentation.UI
                 Mathf.Approximately(aspect, layoutAspect)) return;
             (layoutWidth, layoutHeight, layoutAspect) = (width, height, aspect);
             float tall = Mathf.InverseLerp(16f / 9, 2622f / 1206, aspect);
-            float L(float compact, float longScreen) => Mathf.Lerp(compact, longScreen, tall) * width;
-            Place(header, L(.029f, .029f), 0, L(.485f, .485f), L(.109f, .121f));
-            Place((RectTransform)close.transform, width - L(.122f, .124f), L(.015f, .021f), L(.099f, .099f), L(.089f, .092f));
+            float verticalScale = Mathf.Min(1, height / (width * Mathf.Lerp(1.40f, 1.73f, tall)));
+            float L(float compact, float longScreen) => Mathf.Lerp(compact, longScreen, tall) * width * verticalScale;
+            Place(header, .029f * width, 0, .485f * width, L(.109f, .121f));
+            Place((RectTransform)close.transform, width * (1 - Mathf.Lerp(.122f, .124f, tall)), L(.015f, .021f), .099f * width, L(.089f, .092f));
             Place(progress, .03f * width, L(.118f, .134f), .944f * width, L(.115f, .123f));
             Place(bonuses, .03f * width, L(.244f, .265f), .948f * width, L(.125f, .146f));
             Place(meadow, .019f * width, L(.389f, .430f), .962f * width, L(.202f, .275f));
-            Place(collectionHeader, .023f * width, L(.608f, .730f), .955f * width, .060f * width);
-            Place(filters, .023f * width, L(.680f, .805f), .955f * width, .070f * width);
+            FitPedestals();
+            Place(collectionHeader, .023f * width, L(.608f, .730f), .955f * width, L(.060f, .060f));
+            Place(filters, .023f * width, L(.680f, .805f), .955f * width, L(.070f, .070f));
             float nestHeight = L(.292f, .295f);
             float nestTop = height - nestHeight - L(.032f, .036f);
             Place(incubators, .025f * width, nestTop, .95f * width, nestHeight);
             float gridTop = L(.770f, .900f);
-            float gridHeight = Mathf.Max(.12f * width, nestTop - gridTop - .025f * width);
+            float gridHeight = nestTop - gridTop - L(.025f, .025f);
             Place(inventory, .026f * width, gridTop, .95f * width, gridHeight);
             gap = .008f * width;
             columnWidth = (inventoryScroll.viewport.rect.width - gap * 4) / 5;
@@ -335,6 +354,23 @@ namespace IBM.Presentation.UI
             rowHeight = (gridHeight - (rows - 1) * gap) / rows;
             ResizeContent();
             DrawTiles();
+        }
+
+        private void FitPedestals()
+        {
+            const float bottom = .075f;
+            const float halfWidth = .115f;
+            for (int i = 0; i < pedestals.Length; i++)
+            {
+                float x = i == 0 ? .35f : .65f;
+                var pedestal = pedestals[i];
+                var spriteSize = pedestal.sprite.rect.size;
+                float height = Mathf.Min(.48f, 2 * halfWidth * meadow.rect.width / meadow.rect.height * spriteSize.y / spriteSize.x);
+                float surface = bottom + .74f * height;
+                LowerWindowLayout.Bounds(pedestal.rectTransform, x - halfWidth, bottom, x + halfWidth, bottom + height);
+                LowerWindowLayout.Bounds(activePets[i].rectTransform, x - .092f, surface, x + .092f, Mathf.Min(.96f, surface + .55f));
+                LowerWindowLayout.Bounds(slotLocks[i].rectTransform, x - .035f, surface, x + .035f, Mathf.Min(.96f, surface + .27f));
+            }
         }
 
         private static void Place(RectTransform rect, float x, float y, float w, float h)

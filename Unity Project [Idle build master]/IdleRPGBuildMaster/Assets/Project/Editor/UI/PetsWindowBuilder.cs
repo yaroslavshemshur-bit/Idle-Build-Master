@@ -40,13 +40,14 @@ namespace IBM.Editor.UI
 
                 var blue = Sprite(Wardrobe + "WardrobeHeader.png");
                 var inset = Sprite(Wardrobe + "WardrobeStat.png");
-                var blueButton = shared.Sprite("owner.selected");
+                var cream = Sprite(Resources + "CombatParticipant/Sprites/panel_cream_flat.png");
+                var neutral = AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/Knob.psd");
                 BuildHeader(view, blue);
-                BuildProgress(view, inset);
+                BuildProgress(view, cream);
                 BuildBonuses(view, inset);
-                BuildMeadow(view, inset);
-                BuildCollection(view, blue, blueButton, inset);
-                BuildNests(view, inset, blueButton);
+                BuildMeadow(view, cream);
+                BuildCollection(view, blue, cream);
+                BuildNests(view, cream, blue, neutral);
 
                 view.portraitFallback = Sprite(Pets + "Species/wolf_pup/WolfPup_Portrait.png");
                 view.worldFallback = Sprite(Pets + "Species/wolf_pup/WolfPup_Sprite.png");
@@ -144,9 +145,9 @@ namespace IBM.Editor.UI
             view.level = Label("Level", view.progress, view.shared, .028f, .57f, .88f, .94f, 47, Ink, TextAlignmentOptions.MidlineLeft);
             var track = Sliced("Progress track", view.progress, Sprite(Art + "HeroScreen/Owner/Combat_Bar_Back.png"));
             Bounds(track.rectTransform, .031f, .14f, .864f, .51f);
-            view.progressFill = Graphic("Progress fill", track.rectTransform, Sprite(Art + "HeroScreen/Owner/Combat_HP_Fill.png"));
-            view.progressFill.type = Image.Type.Filled;
-            view.progressFill.fillMethod = Image.FillMethod.Horizontal;
+            track.pixelsPerUnitMultiplier = .54f;
+            view.progressFill = Sliced("Progress fill", track.rectTransform, Sprite(Art + "HeroScreen/Owner/Combat_HP_Fill.png"));
+            view.progressFill.pixelsPerUnitMultiplier = .48f;
             Bounds(view.progressFill.rectTransform, .003f, .045f, .997f, .955f);
             view.progressText = Label("Progress value", track.rectTransform, view.shared, 0, .01f, 1, .99f, 38, Color.white);
             var info = Picture("Nursery information", view.progress, Sprite(Resources + "InfoPopup/icon_info.png"), .914f, .41f, .974f, .88f);
@@ -191,17 +192,20 @@ namespace IBM.Editor.UI
             var mask = frame.gameObject.AddComponent<Mask>();
             mask.showMaskGraphic = false;
             var background = Graphic("Meadow artwork", view.meadow, Sprite(Pets + "Nursery/NurseryMeadow.png"));
-            background.rectTransform.pivot = new Vector2(.5f, .31f);
+            background.rectTransform.pivot = new Vector2(.5f, .48f);
             var aspect = background.gameObject.AddComponent<AspectRatioFitter>();
             aspect.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
-            aspect.aspectRatio = 3;
+            aspect.aspectRatio = background.sprite.rect.width / background.sprite.rect.height;
             view.activePets = new Image[2];
+            view.pedestals = new Image[2];
             view.slotLocks = new Image[2];
             var pedestal = Sprite(Pets + "Nursery/NurseryPedestal.png");
             for (int i = 0; i < 2; i++)
             {
                 float x = i == 0 ? .35f : .65f;
-                Picture("Pedestal " + (i + 1), view.meadow, pedestal, x - .128f, .067f, x + .128f, .41f);
+                view.pedestals[i] = Picture("Pedestal " + (i + 1), view.meadow, pedestal, x - .128f, .067f, x + .128f, .41f);
+                view.pedestals[i].rectTransform.pivot = new Vector2(.5f, 0);
+                Bounds(view.pedestals[i].rectTransform, x - .128f, .067f, x + .128f, .41f);
                 view.activePets[i] = Picture("Active pet " + (i + 1), view.meadow, null, x - .088f, .30f, x + .088f, .82f);
                 view.activePets[i].rectTransform.pivot = new Vector2(.5f, 0);
                 Bounds(view.activePets[i].rectTransform, x - .088f, .30f, x + .088f, .82f);
@@ -210,27 +214,29 @@ namespace IBM.Editor.UI
             view.lawnPets = new Image[8];
             var anchor = new[]
             {
-                new Vector2(.10f,.11f), new Vector2(.89f,.11f), new Vector2(.19f,.14f), new Vector2(.82f,.14f),
-                new Vector2(.06f,.29f), new Vector2(.93f,.29f), new Vector2(.18f,.34f), new Vector2(.79f,.34f)
+                new Vector2(.10f,.12f), new Vector2(.89f,.12f), new Vector2(.192f,.09f), new Vector2(.80f,.09f),
+                new Vector2(.06f,.32f), new Vector2(.94f,.32f), new Vector2(.176f,.36f), new Vector2(.824f,.36f)
             };
             for (int i = 0; i < anchor.Length; i++)
             {
                 var position = anchor[i];
-                view.lawnPets[i] = Picture("Lawn pet " + (i + 1), view.meadow, null, position.x - .036f, position.y,
-                    position.x + .036f, position.y + .265f);
+                float radius = i < 4 ? .036f : .026f;
+                float height = i < 4 ? .25f : .185f;
+                view.lawnPets[i] = Picture("Lawn pet " + (i + 1), view.meadow, null, position.x - radius, position.y,
+                    position.x + radius, position.y + height);
                 view.lawnPets[i].rectTransform.pivot = new Vector2(.5f, 0);
-                Bounds(view.lawnPets[i].rectTransform, position.x - .036f, position.y, position.x + .036f, position.y + .265f);
+                Bounds(view.lawnPets[i].rectTransform, position.x - radius, position.y, position.x + radius, position.y + height);
             }
         }
 
-        private static void BuildCollection(PetsWindow view, Sprite blue, Sprite blueButton, Sprite inset)
+        private static void BuildCollection(PetsWindow view, Sprite blue, Sprite inset)
         {
             view.collectionHeader = Node("Collection row", view.panel);
             var titleBar = Sliced("Collection heading", view.collectionHeader, blue);
             Bounds(titleBar.rectTransform, 0, 0, .742f, 1);
-            view.collectionTitle = Label("Collection", titleBar.rectTransform, view.shared, .033f, .06f, .83f, .94f, 46, Color.white, TextAlignmentOptions.MidlineLeft);
-            view.count = Label("Owned count", titleBar.rectTransform, view.shared, .82f, .06f, .975f, .94f, 49, Color.white, TextAlignmentOptions.MidlineRight);
-            var button = Sliced("Exchange", view.collectionHeader, blueButton);
+            view.collectionTitle = Label("Collection", titleBar.rectTransform, view.shared, .033f, .06f, .77f, .94f, 46, Color.white, TextAlignmentOptions.MidlineLeft);
+            view.count = Label("Owned count", titleBar.rectTransform, view.shared, .79f, .06f, .975f, .94f, 49, Color.white, TextAlignmentOptions.MidlineRight);
+            var button = Sliced("Exchange", view.collectionHeader, blue);
             Bounds(button.rectTransform, .768f, 0, 1, 1);
             view.exchange = Button(button);
             view.exchange.interactable = false;
@@ -239,12 +245,12 @@ namespace IBM.Editor.UI
 
             view.filters = Node("Rarity filters", view.panel);
             view.filterButtons = new Button[7];
-            view.selectedFilter = blueButton;
+            view.selectedFilter = blue;
             view.idleFilter = inset;
             for (int i = 0; i < view.filterButtons.Length; i++)
             {
                 string name = i == 0 ? "All" : ((PetRarity)i).ToString();
-                var buttonFace = Sliced("Filter " + name, view.filters, i == 0 ? blueButton : inset);
+                var buttonFace = Sliced("Filter " + name, view.filters, i == 0 ? blue : inset);
                 Bounds(buttonFace.rectTransform, i / 7f, 0, (i + 1) / 7f - .008f, 1);
                 view.filterButtons[i] = Button(buttonFace);
                 Picture("Rarity icon", buttonFace.rectTransform, Sprite(Pets + "RarityFilters/Filter_" + name + ".png"),
@@ -259,18 +265,26 @@ namespace IBM.Editor.UI
             grid.anchorMin = new Vector2(0, 1);
             grid.anchorMax = Vector2.one;
             grid.pivot = new Vector2(.5f, 1);
-            var track = Sliced("Scrollbar track", view.inventory, inset);
-            Bounds(track.rectTransform, .984f, 0, 1, 1);
-            track.color = new Color(.76f, .62f, .51f, .52f);
-            var sliding = Node("Sliding area", track.rectTransform);
-            var knob = Sliced("Thumb", sliding, inset);
-            knob.color = new Color(.64f, .45f, .33f);
-            var scrollbar = track.gameObject.AddComponent<Scrollbar>();
+            var scrollbarHit = Graphic("Scrollbar hit area", view.inventory, null);
+            Bounds(scrollbarHit.rectTransform, .974f, 0, 1, 1);
+            scrollbarHit.color = Color.clear;
+            scrollbarHit.raycastTarget = true;
+            var scrollGraphic = Sprite(Art + "HeroScreen/RoundedButton.png");
+            var track = Sliced("Scrollbar track", scrollbarHit.rectTransform, scrollGraphic);
+            Bounds(track.rectTransform, .21f, 0, .81f, 1);
+            track.pixelsPerUnitMultiplier = 2.8f;
+            track.color = new Color(.86f, .75f, .67f, .56f);
+            var knob = Sliced("Thumb", track.rectTransform, scrollGraphic);
+            knob.pixelsPerUnitMultiplier = 2.8f;
+            knob.color = new Color(.70f, .53f, .43f);
+            var scrollbar = scrollbarHit.gameObject.AddComponent<Scrollbar>();
             scrollbar.direction = Scrollbar.Direction.BottomToTop;
             scrollbar.handleRect = knob.rectTransform;
             scrollbar.targetGraphic = knob;
+            scrollbar.transition = Selectable.Transition.None;
+            scrollbar.navigation = new Navigation { mode = Navigation.Mode.None };
             view.inventoryScroll.verticalScrollbar = scrollbar;
-            view.inventoryScroll.verticalScrollbarVisibility = ScrollRect.ScrollbarVisibility.Permanent;
+            view.inventoryScroll.verticalScrollbarVisibility = ScrollRect.ScrollbarVisibility.AutoHide;
             view.empty = Label("Empty collection", view.inventory, view.shared, .05f, .18f, .94f, .82f, 45, Ink);
             var tile = Sliced("Tile template", view.panel, null);
             tile.pixelsPerUnitMultiplier = 2.8f;
@@ -280,17 +294,19 @@ namespace IBM.Editor.UI
             view.tileTemplate = tile.gameObject;
         }
 
-        private static void BuildNests(PetsWindow view, Sprite inset, Sprite blue)
+        private static void BuildNests(PetsWindow view, Sprite inset, Sprite blue, Sprite neutral)
         {
             view.incubators = Sliced("Incubator strip", view.panel, inset).rectTransform;
             view.emptyStatus = inset;
             view.busyStatus = blue;
             view.readyStatus = Sprite(Art + "HeroScreen/Owner/Combat_HP_Fill.png");
+            view.emptyPip = neutral;
+            view.filledPip = Sprite(Art + "MainHud/HUD14_Battle_Marker_Completed.png");
+            view.upgradeStatus = blue;
             view.nests = new PetsWindow.NestView[3];
             var nestSprite = Sprite(Pets + "Nursery/IncubatorNest.png");
             var hammer = Sprite(Resources + "CrystalStore/upgrades_tab.png");
             var hint = Sprite(Pets + "Icons/Icon_UpgradeAvailable.png");
-            var pip = Sprite(Art + "MainHud/HUD14_Battle_Marker_Completed.png");
             for (int i = 0; i < view.nests.Length; i++)
             {
                 var row = view.nests[i] = new PetsWindow.NestView();
@@ -309,7 +325,7 @@ namespace IBM.Editor.UI
                 var clip = Node("Near rim clip", row.art);
                 Bounds(clip, 0, 0, 1, .445f);
                 clip.gameObject.AddComponent<RectMask2D>();
-                Graphic("Nest foreground", clip, nestSprite).rectTransform.anchorMax = new Vector2(1, 1 / .445f);
+                Picture("Nest foreground", clip, nestSprite, 0, 0, 1, 1 / .445f);
                 var plus = Label("Plus", row.art, view.shared, .29f, .30f, .71f, .88f, 50, Color.white);
                 plus.text = "+";
                 row.plus = plus.gameObject;
@@ -318,7 +334,7 @@ namespace IBM.Editor.UI
                 for (int p = 0; p < row.pips.Length; p++)
                 {
                     float left = .265f + .09f * p;
-                    row.pips[p] = Picture("Level " + (p + 1), nestRoot, pip, left, .515f, left + .061f, .60f);
+                    row.pips[p] = Picture("Level " + (p + 1), nestRoot, neutral, left, .515f, left + .061f, .60f);
                 }
                 var status = Sliced("Status background", nestRoot, inset);
                 Bounds(status.rectTransform, .164f, .304f, .836f, .47f);
@@ -326,13 +342,13 @@ namespace IBM.Editor.UI
                 row.action = Button(status);
                 row.statusIcon = Picture("Status icon", status.rectTransform, null, .072f, .11f, .26f, .89f);
                 row.status = Label("Status", status.rectTransform, view.shared, .26f, .03f, .95f, .97f, 40, Ink);
-                var action = Sliced("Upgrade action", nestRoot, blue);
-                Bounds(action.rectTransform, .12f, .035f, .88f, .246f);
-                row.upgrade = Button(action);
+                row.upgradeBackground = Sliced("Upgrade action", nestRoot, blue);
+                Bounds(row.upgradeBackground.rectTransform, .12f, .035f, .88f, .246f);
+                row.upgrade = Button(row.upgradeBackground);
                 row.upgrade.interactable = false;
-                Picture("Hammer", action.rectTransform, hammer, .072f, .095f, .3f, .91f);
-                row.upgradeLabel = Label("Upgrade label", action.rectTransform, view.shared, .31f, .06f, .95f, .94f, 38, Color.white);
-                row.upgradeHint = Picture("Upgrade available", action.rectTransform, hint, .862f, .56f, 1.05f, 1.29f).gameObject;
+                row.hammer = Picture("Hammer", row.upgradeBackground.rectTransform, hammer, .072f, .095f, .3f, .91f).gameObject;
+                row.upgradeLabel = Label("Upgrade label", row.upgradeBackground.rectTransform, view.shared, .31f, .06f, .95f, .94f, 38, Color.white);
+                row.upgradeHint = Picture("Upgrade available", row.upgradeBackground.rectTransform, hint, .862f, .56f, 1.05f, 1.29f).gameObject;
             }
         }
 
