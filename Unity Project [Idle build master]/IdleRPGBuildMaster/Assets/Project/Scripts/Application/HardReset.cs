@@ -77,6 +77,7 @@ namespace IBM.Application
             var previous=before.Account;
             var fresh=CreateFreshState(_catalog,before.Versions,previous.ProfileId,seed,utcNow);
             var account=fresh.Account;
+            account.Pets.Catalog = _petCatalog;
             account.ResetTuning=previous.ResetTuning;
             account.ResetTuningHash=previous.ResetTuningHash;
             account.ShopCatalog=previous.ShopCatalog;

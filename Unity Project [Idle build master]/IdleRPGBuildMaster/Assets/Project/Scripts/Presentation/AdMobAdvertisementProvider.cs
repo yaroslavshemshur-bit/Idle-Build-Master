@@ -27,7 +27,7 @@ namespace IBM.Presentation
         static readonly string[] Placements =
         {
             "daily.crystals", "combat.revive", RefundResetUpgradesCommand.AdPlacement,
-            "offline.exp", CombatBoostRules.Placement, "reset.carry"
+            "offline.exp", CombatBoostRules.Placement, "reset.carry", GameSession.PetIncubationAdPlacement
         };
         readonly SynchronizationContext unity = SynchronizationContext.Current
             ?? throw new InvalidOperationException("AdMob must be created on the Unity thread.");
@@ -67,6 +67,8 @@ namespace IBM.Presentation
             RefundResetUpgradesCommand.AdPlacement => "ca-app-pub-4359333827926299/2985129591",
             // Carryover shares the offline ad unit until it gets a dedicated one.
             "offline.exp" or "reset.carry" => "ca-app-pub-4359333827926299/6978159584",
+            // Replace the shared offline unit after a dedicated incubation unit is created in AdMob.
+            GameSession.PetIncubationAdPlacement => "ca-app-pub-4359333827926299/6978159584",
             CombatBoostRules.Placement => "ca-app-pub-4359333827926299/3213194451",
             _ => null
         };

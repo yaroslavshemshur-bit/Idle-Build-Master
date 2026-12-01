@@ -23,8 +23,8 @@ namespace IBM.Presentation
                 if (!string.IsNullOrEmpty(isolated)) return ValidateOverride(isolated);
             }
 #endif
-            // November correction package: owner declined old-save compatibility; retain prior directories.
-            return Path.Combine(persistentDataPath, "saves-power-review-nov09-v3");
+            // Pets uses a new profile epoch. Prior directories remain available on disk.
+            return Path.Combine(persistentDataPath, "saves-pets-v2");
         }
 
         public static string ValidateOverride(string value)

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace IBM.Domain
 {
-    public enum ScheduledEventKind { Attack, EffectExpire, PeriodicTick, BossTransition, Revive }
+    public enum ScheduledEventKind { Attack, EffectExpire, PeriodicTick, BossTransition, Revive, PetBoundary }
     public enum AdvanceStatus { ReachedTarget, Yielded, Faulted }
 
     public readonly struct ScheduledEvent : IComparable<ScheduledEvent>
@@ -61,6 +61,7 @@ namespace IBM.Domain
         public SimTime Now { get; private set; }
         public ulong NextSequence => _nextSequence;
         public int PendingCount => _heap.Count;
+        public bool HasPending(Predicate<ScheduledEvent> match) => _heap.Exists(match);
 
         public SimulationScheduler(SimTime now, ulong nextSequence = 1)
         {

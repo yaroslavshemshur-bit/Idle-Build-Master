@@ -30,7 +30,17 @@ namespace IBM.Application
         public DerivedStats Resolve(ActorState actor, CombatState combat)
         {
             if (actor == null || combat == null) throw new ArgumentNullException();
-            return actor.IsHero ? _resolveHero.Value(combat).ResolveDerived() : _enemy is ICombatStateStatsProvider live ? live.Resolve(actor, combat) : _enemy.Resolve(actor);
+            if (actor.IsHero) return _resolveHero.Value(combat).ResolveDerived();
+            var stats = _enemy is ICombatStateStatsProvider live ? live.Resolve(actor, combat) : _enemy.Resolve(actor);
+            if (combat.PetBattle == null) return stats;
+            double rate = stats.AttacksPerSecond;
+            foreach (var ability in combat.PetBattle.Abilities)
+                if (ability.Target == actor.InstanceId && ability.Active(combat.Time.Microseconds) &&
+                    ability.Definition.HandlerId.Value == "frozen_armor")
+                    rate *= 1 - ability.Reserve.ToBoundedDouble();
+            return rate == stats.AttacksPerSecond ? stats : new DerivedStats(stats.MinDamage, stats.MaxDamage, stats.MaxHp,
+                stats.Block, stats.Accuracy, stats.Evasion, stats.RegenPerSecond, rate, stats.CriticalChance,
+                stats.CriticalDamage, stats.PetDamageReduction);
         }
     }
 }

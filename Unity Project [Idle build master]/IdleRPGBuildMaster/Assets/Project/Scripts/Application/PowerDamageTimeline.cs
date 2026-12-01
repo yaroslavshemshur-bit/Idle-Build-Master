@@ -66,6 +66,7 @@ namespace IBM.Application
             {
                 var damage = attack.Damage.ResolvedDamage;
                 if (fromEnemy && Has("N73") && HasAnyBarrier(hero)) damage = damage.Multiply(GameNumber.Create(5, -1));
+                damage = ProtectWithPets(hero, damage, fromEnemy);
                 var beforeBarriers = damage;
                 damage = ReviewPowers.AbsorbCover(hero,_scheduler.Now,damage);
                 _combat.BloodBarrier = Absorb(ref damage,_combat.BloodBarrier);
@@ -75,6 +76,10 @@ namespace IBM.Application
                 if (!plate.IsZero) hero.PowerAmounts[ReviewPowers.Plate] = Absorb(ref damage, plate);
                 var agile = HeroBarrierPool.AgileAmount(hero);
                 if (!agile.IsZero) hero.PowerAmounts[HeroBarrierPool.Agile] = Absorb(ref damage, agile);
+                if (PetBattle != null)
+                    foreach (var ability in PetBattle.Abilities)
+                        if (ability.Active(PetNow) && !ability.Barrier.IsZero)
+                            ability.Barrier = Absorb(ref damage, ability.Barrier);
                 bool barrierHit = beforeBarriers.CompareTo(damage) > 0;
                 if (Has("N42"))
                 {
@@ -117,6 +122,7 @@ namespace IBM.Application
 
             private GameNumber PreventDeath(ActorState hero, GameNumber proposed)
             {
+                if (PetBattle?.IsActive("last_stand", PetNow) == true) return hero.Hp;
                 var cutoff = hero.MaxHp.Multiply(GameNumber.Create(2,-1));
                 if (Has("N21") && !_combat.DeferralUsed && hero.Hp.CompareTo(cutoff) >= 0 && proposed.CompareTo(cutoff) < 0)
                 {
@@ -141,7 +147,7 @@ namespace IBM.Application
                         return hero.MaxHp.Multiply(GameNumber.Create(25,-2));
                     }
                 }
-                return GameNumber.Zero;
+                return TryPetLastStand(hero);
             }
 
             private void ObserveHealing(ActorState hero,GameNumber requested,GameNumber actual)
@@ -149,6 +155,7 @@ namespace IBM.Application
                 if (requested.IsZero) return;
                 _combat.HealBars = _combat.HealBars.Add(actual.Divide(hero.MaxHp));
                 var excess = GameNumber.Max(GameNumber.Zero,requested.Subtract(actual));
+                StorePetOverheal(excess);
                 _combat.Overheal = GameNumber.Min(_combat.StartHp,_combat.Overheal.Add(excess));
                 if (Has("N11"))
                     _combat.HealBarrier = HeroBarrierPool.Grant(_combat, hero, _scheduler.Now, _combat.HealBarrier,

@@ -32,6 +32,8 @@ namespace IBM.Authoring
         public bool replaceRoute,replaceRewards,replaceLocationMilestones,useLocationMilestones;
         public string[] routeStageIds;
         public SeasonRewardEntry[] rewards;
+        public bool replacePetRules;
+        public SeasonPetRulesEntry petRules;
     }
 
     [Serializable]
@@ -44,6 +46,19 @@ namespace IBM.Authoring
         public bool baseUseLocationMilestones;
         public SeasonWindowEntry[] windows;
         public SeasonRuleOverrideEntry[] yearlyOverrides;
+        public bool usePetRules;
+        public SeasonPetRulesEntry petRules;
+    }
+
+    [Serializable]
+    public sealed class SeasonPetRulesEntry
+    {
+        public PetModeFeatures enabled = PetModeFeatures.All;
+        public bool overrideDrop;
+        public int[] ordinaryChancePpm, bossChancePpm, firstChapterWeights, lastChapterWeights;
+
+        public PetModeRules Compile() => new PetModeRules(enabled, overrideDrop ?
+            PetCatalogCompiler.CompileDrop(8, ordinaryChancePpm, bossChancePpm, firstChapterWeights, lastChapterWeights) : null);
     }
 
     public sealed class CompiledSeasonContent
@@ -60,7 +75,8 @@ namespace IBM.Authoring
         public bool includeWinterCampaign;
         public SeasonTemplateEntry[] events;
 
-        public CompiledSeasonContent Compile(ContentCatalog content,SkinBonusCatalog skins, IReadOnlyList<ContentId> winterRoute = null)
+        public CompiledSeasonContent Compile(ContentCatalog content,SkinBonusCatalog skins, IReadOnlyList<ContentId> winterRoute = null,
+            PetCatalog pets = null)
         {
             if(content==null||skins==null)throw new ArgumentNullException();
             var rulesets=new List<RunRulesetDefinition>();
@@ -94,6 +110,7 @@ namespace IBM.Authoring
                 }
                 var rewards=template.baseRewards;
                 bool useMilestones=template.baseUseLocationMilestones;
+                var petRules = template.usePetRules ? template.petRules : null;
                 int changeIndex=0,priorYear=0;
                 foreach(var window in windows)
                 {
@@ -107,6 +124,7 @@ namespace IBM.Authoring
                         if(change.replaceRoute)route=change.routeStageIds;
                         if(change.replaceRewards)rewards=change.rewards;
                         if(change.replaceLocationMilestones)useMilestones=change.useLocationMilestones;
+                        if(change.replacePetRules)petRules=change.petRules;
                     }
                     if(route==null||route.Length<2||rewards==null)
                         throw new InvalidOperationException("Season route or reward list is missing.");
@@ -124,11 +142,16 @@ namespace IBM.Authoring
                         compiledRewards.Add(new SeasonRewardDefinition(reward.milestoneId,reward.rewardId,
                             reward.requiredDepth,reward.kind,target,reward.amount,reward.duplicateSkinCrystals));
                     }
-                    var rewardCatalog=new SeasonRewardCatalog(seasonId,revision,compiledRewards,content,skins);
+                    if (winterCampaign && pets != null)
+                        foreach (var reward in pets.Milestones.Where(row => row.Mode == WinterCampaign.EventId))
+                            compiledRewards.Add(new SeasonRewardDefinition("boss-" + reward.Depth, reward.Id.Value,
+                                reward.Depth * WinterCampaign.BossMilestoneInterval, SeasonRewardKind.Egg,
+                                new ContentId(reward.Rarity.ToString())));
+                    var rewardCatalog=new SeasonRewardCatalog(seasonId,revision,compiledRewards,content,skins,pets);
                     var ids=new List<ContentId>();foreach(var id in route)ids.Add(new ContentId(id));
                     var ruleset=new RunRulesetDefinition("run."+seasonId,revision,"progress."+seasonId,ids[0],
                         seasonId,opens,closes,ids,useMilestones,rewardCatalog.MechanicalHash,
-                        winterCampaign ? WinterCampaign.BossMilestoneInterval : 0);
+                        winterCampaign ? WinterCampaign.BossMilestoneInterval : 0, pets == null ? null : petRules?.Compile());
                     int finalDepth=ruleset.DepthAt(content,content.Stages[ids[ids.Count-1]],1,1);
                     var bossDepths = new HashSet<int>();
                     if (winterCampaign)

@@ -25,18 +25,23 @@ namespace IBM.Infrastructure
         private readonly ContentCatalog _additiveContentBase;
         private readonly string _additiveContentTarget;
         private readonly SkinBonusCatalog _skinBonuses;
+        private readonly PetCatalog _pets;
+        private readonly RunRulesetCatalog _runRulesets;
 
         public UnityJsonSaveCodec(ISaveCompatibilityHandler compatibility = null, string expectedResetTuningHash = null,
-            ContentCatalog additiveContentBase = null, string additiveContentTarget = null, SkinBonusCatalog skinBonuses = null)
+            ContentCatalog additiveContentBase = null, string additiveContentTarget = null, SkinBonusCatalog skinBonuses = null,
+            PetCatalog pets = null, RunRulesetCatalog runRulesets = null)
         {
             _compatibility = compatibility; _expectedResetTuningHash = expectedResetTuningHash;
             _additiveContentBase = additiveContentBase; _additiveContentTarget = additiveContentTarget;
             _skinBonuses = skinBonuses;
+            _pets = pets;
+            _runRulesets = runRulesets;
         }
 
         public byte[] Encode(GameState snapshot, ContentCatalog catalog)
         {
-            var dto = GameSnapshotDto.FromState(snapshot, catalog.MechanicalHash);
+            var dto = GameSnapshotDto.FromState(snapshot, catalog.MechanicalHash, _pets);
             string payload = JsonUtility.ToJson(dto);
             byte[] payloadBytes = Encoding.UTF8.GetBytes(payload);
             if (payloadBytes.Length > MaxPayloadBytes) throw new InvalidOperationException("Save payload exceeds size limit.");
@@ -151,7 +156,7 @@ namespace IBM.Infrastructure
                     throw new IncompatibleSaveException("Save requires a content/rules/schema migration before activation.");
                 dto = _compatibility.Transform(dto, expectedVersions, catalog.MechanicalHash);
             }
-            var state=dto.ToState(catalog, expectedVersions, _skinBonuses?.PriorUnbonused(dto.skinCatalogHash) ?? _skinBonuses);state.RequiresVerifiedMigration=needsTransform||expRebalance;return state;
+            var state=dto.ToState(catalog, expectedVersions, _skinBonuses?.PriorUnbonused(dto.skinCatalogHash) ?? _skinBonuses, _pets,_runRulesets);state.RequiresVerifiedMigration=needsTransform||expRebalance;return state;
         }
 
         private static string Sha256(byte[] bytes)

@@ -194,7 +194,7 @@ namespace IBM.Application
                     if(entry.Kind==ScheduledEventKind.Revive&&entry.Owner.Value==downedHero.InstanceId)
                     {recovery=entry;break;}
             var previousCombat=draft.Combat;
-            draft.Combat=new CombatState{Time=previousCombat.Time};
+            draft.Combat=new CombatState{Time=previousCombat.Time,PetBattle=previousCombat.PetBattle?.Carry()};
             var stage=_catalog.Stages[targetId];
             if(!stage.IsBossStage&&!draft.Run.StageEncounterRequirements.ContainsKey(stage.Id))
                 draft.Run.StageEncounterRequirements[stage.Id]=StageTraversal.Required(draft.Run,stage,draft.Account);

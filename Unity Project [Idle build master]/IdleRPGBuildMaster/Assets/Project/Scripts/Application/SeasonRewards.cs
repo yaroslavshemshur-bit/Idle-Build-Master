@@ -6,7 +6,7 @@ using IBM.Domain;
 
 namespace IBM.Application
 {
-    public enum SeasonRewardKind { Skin=1, Power=2, Crystals=3 }
+    public enum SeasonRewardKind { Skin=1, Power=2, Crystals=3, Egg=4, DirectPet=5 }
 
     public sealed class SeasonRewardDefinition
     {
@@ -39,7 +39,7 @@ namespace IBM.Application
         public string MechanicalHash { get; }
         public IReadOnlyList<SeasonRewardDefinition> Rewards { get; }
         public SeasonRewardCatalog(string seasonId,string revision,IEnumerable<SeasonRewardDefinition> rewards,
-            ContentCatalog content,SkinBonusCatalog skins)
+            ContentCatalog content,SkinBonusCatalog skins,PetCatalog pets=null)
         {
             if(string.IsNullOrWhiteSpace(seasonId)||string.IsNullOrWhiteSpace(revision)||rewards==null||content==null||skins==null)
                 throw new ArgumentException("Season reward catalog is incomplete.");
@@ -50,6 +50,10 @@ namespace IBM.Application
             {
                 if(reward==null||!keys.Add(SeasonProgressState.RewardKey(reward.MilestoneId,reward.RewardId))||
                     reward.Kind==SeasonRewardKind.Power&&!content.Powers.ContainsKey(reward.TargetId)||
+                    reward.Kind==SeasonRewardKind.Egg&&(!Enum.TryParse<PetRarity>(reward.TargetId.Value,out var rarity)||
+                        rarity.ToString()!=reward.TargetId.Value||!PetAccountState.IsEgg(rarity))||
+                    reward.Kind==SeasonRewardKind.DirectPet&&(pets==null||!pets.Pets.TryGetValue(reward.TargetId,out var pet)||
+                        pet.Rarity!=PetRarity.Unique)||
                     reward.Kind==SeasonRewardKind.Skin&&!skins.Contains(reward.TargetId))
                     throw new ArgumentException("Duplicate or unresolved season reward.",nameof(rewards));
                 sorted.Add(reward);
@@ -83,10 +87,11 @@ namespace IBM.Application
             if(depth<0||draft.Run.SeasonId!=catalog.SeasonId||draft.Run.RulesetRevision!=catalog.RulesetRevision||
                 !draft.Account.Seasons.TryGetValue(catalog.SeasonId,out var ledger)||ledger.RulesetRevision!=catalog.RulesetRevision)
                 throw new InvalidOperationException("Season progress does not match the active run revision.");
-            bool skinGranted=false;
+            bool buildChanged=false;
             foreach(var reward in catalog.Rewards)
             {
                 if(reward.RequiredDepth>depth)break;
+                if(reward.Kind is SeasonRewardKind.Egg or SeasonRewardKind.DirectPet && reward.RequiredDepth!=depth)continue;
                 var key=SeasonProgressState.RewardKey(reward.MilestoneId,reward.RewardId);
                 if(ledger.ProcessedRewards.ContainsKey(key))continue;
                 SeasonRewardOutcome outcome;
@@ -101,7 +106,7 @@ namespace IBM.Application
                         else
                         {
                             draft.Account.Skins.GrantGameplay(reward.TargetId);
-                            skinGranted=true;
+                            buildChanged=true;
                             outcome=SeasonRewardOutcome.SkinGranted;
                         }
                         break;
@@ -113,12 +118,22 @@ namespace IBM.Application
                         draft.Account.Rewards.Balance=AccountRewards.Credit(draft.Account.Rewards.Balance,reward.Amount);
                         outcome=SeasonRewardOutcome.CrystalsCredited;
                         break;
+                    case SeasonRewardKind.Egg:
+                        if (draft.Account.Pets.Catalog == null ||
+                            !draft.Account.Pets.GrantEgg(Enum.Parse<PetRarity>(reward.TargetId.Value))) continue;
+                        outcome = SeasonRewardOutcome.EggGranted;
+                        break;
+                    case SeasonRewardKind.DirectPet:
+                        if (!draft.Account.Pets.GrantUnique(reward.TargetId, draft.Account.Rewards, out bool compensated)) continue;
+                        outcome = compensated ? SeasonRewardOutcome.PetCompensated : SeasonRewardOutcome.PetGranted;
+                        buildChanged |= !compensated;
+                        break;
                     default:throw new InvalidOperationException("Unsupported season reward kind.");
                 }
                 ledger.RecordReward(reward.MilestoneId,reward.RewardId,outcome);
             }
             ledger.RecordOnlineDepth(depth);
-            return skinGranted;
+            return buildChanged;
         }
     }
 }

@@ -76,7 +76,7 @@ namespace IBM.Application
             long count=attacks>=long.MaxValue?long.MaxValue:(long)attacks;
             double hit=CombatMath.HitChance(hero,enemy,balance);
             long basis=(long)Math.Floor(hit*1000000d);
-            var perHit=CombatMath.ApplyBlock(hero.MinDamage,enemy.Block,balance);
+            var perHit=CombatMath.ApplyBlock(hero.MinDamage.Multiply(CriticalRules.Expected(hero)),enemy.Block,balance);
             var dealt=perHit.Multiply(GameNumber.FromInt64(count)).Multiply(GameNumber.FromInt64(basis))
                 .Divide(GameNumber.FromInt64(1000000));
             var needed=enemy.MaxHp.Add(enemy.RegenPerSecond.Multiply(GameNumber.FromInt64(2)));
@@ -85,7 +85,7 @@ namespace IBM.Application
             if(enemyAttacks>=long.MaxValue)return false;
             var incoming=CombatMath.ApplyBlock(enemy.MaxDamage,hero.Block,balance)
                 .Multiply(GameNumber.FromInt64((long)enemyAttacks));
-            return incoming.CompareTo(hero.MaxHp)<0;
+            return incoming.Multiply(PetDamageMultiplier(hero.PetDamageReduction)).CompareTo(hero.MaxHp)<0;
         }
 
         private OfflineTraversalPlan PlanOfflineTraversal(GameState frozen,BalanceCatalog balance,decimal eligibleSeconds)
@@ -159,7 +159,7 @@ namespace IBM.Application
             }
             var last=plan.CompletedCandidates[plan.CompletedCandidates.Count-1];
             // Replace the encounter while preserving the clock used by run-level power charges.
-            draft.Combat=new CombatState { Time=draft.Combat.Time };
+            draft.Combat=new CombatState { Time=draft.Combat.Time, PetBattle=draft.Combat.PetBattle?.Carry() };
             if(last.EndlessLevel>0)return;
             var completed=_catalog.Stages[last.StageId];
             if(last.CompletesStage)

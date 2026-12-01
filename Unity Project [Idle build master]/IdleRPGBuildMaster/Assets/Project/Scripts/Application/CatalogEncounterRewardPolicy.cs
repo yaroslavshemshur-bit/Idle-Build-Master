@@ -26,7 +26,8 @@ namespace IBM.Application
         public EncounterRewardPlan Resolve(EncounterDefinition encounter, GameState snapshot, IRandomStream lootRandom) =>
             Resolve(encounter,snapshot,lootRandom,0);
 
-        internal EncounterRewardPlan Resolve(EncounterDefinition encounter,GameState snapshot,IRandomStream lootRandom,int minimumItems)
+        internal EncounterRewardPlan Resolve(EncounterDefinition encounter,GameState snapshot,IRandomStream lootRandom,int minimumItems,
+            PetEquipmentLoot petLoot = null)
         {
             if (encounter == null || snapshot == null || lootRandom == null)
                 throw new ArgumentNullException("Reward encounter, state and RNG are required.");
@@ -36,6 +37,7 @@ namespace IBM.Application
             bool fastVictory = ReviewPowers.FastVictory(snapshot);
             if (fastVictory) exp = exp.Multiply(GameNumber.Create(18, -1));
             var items = new List<ItemInstanceState>();
+            int baseItemCount = 0;
             if (!_catalog.RewardProfiles.TryGetValue(encounter.Id, out var profile))
             {
                 if (!string.IsNullOrEmpty(encounter.LootTableId.Value))
@@ -44,6 +46,10 @@ namespace IBM.Application
             }
             int depth = EndlessProgression.RewardDepth(encounter, snapshot);
             RewardRollDefinition standardGear=null;
+            var petBonuses = snapshot.Offline.Suspended ? snapshot.Account.Pets.PassiveBonuses :
+                PetBattleState.Passive(snapshot.Account.Pets, snapshot.Combat, petLoot?.Time);
+            double dropFactor = petBonuses?.Factor(PetStat.EquipmentDrop).ToBoundedDouble() ?? 1;
+            double rarityFactor = petBonuses?.Factor(PetStat.EquipmentRarity).ToBoundedDouble() ?? 1;
             var saleExp=exp.Divide(GameNumber.FromInt64(encounter.EnemyIds.Count));
             foreach (var authored in profile.Rolls)
             {
@@ -53,25 +59,32 @@ namespace IBM.Application
                 for (int i = 0; i < group.RollCount; i++)
                 {
                     double chance = fastVictory ? Math.Min(1d, group.Chance * 2d) : group.Chance;
+                    if (group.Procedural) chance = Math.Min(1, chance * dropFactor);
                     if (chance <= 0) continue;
                     if (chance < 1 && lootRandom.NextUnitDouble() >= chance) continue;
-                    Grant(group);
+                    var origin = group.Procedural && group.Chance < 1
+                        ? PetEquipmentOrigin.Standard : PetEquipmentOrigin.Guaranteed;
+                    Grant(group, lootRandom, origin);
+                    int extra = petLoot != null ? petLoot.ExtraItems(origin) : 0;
+                    for (int copy = 0; copy < extra; copy++)
+                        Grant(group, petLoot.Random, PetEquipmentOrigin.Ability);
                 }
             }
-            if(items.Count<minimumItems&&standardGear==null)
+            if(baseItemCount<minimumItems&&standardGear==null)
                 throw new InvalidOperationException("First-run stage reward requires a standard gear roll.");
-            while(items.Count<minimumItems)Grant(standardGear);
-            return new EncounterRewardPlan(exp, items);
+            while(baseItemCount<minimumItems)Grant(standardGear, lootRandom, PetEquipmentOrigin.Guaranteed);
+            return new EncounterRewardPlan(exp, items, baseItemCount);
 
-            void Grant(RewardRollDefinition group)
+            void Grant(RewardRollDefinition group, IRandomStream random, PetEquipmentOrigin origin)
             {
-                var itemId=Select(_catalog.LootTables[group.LootTableId],lootRandom);
+                var itemId=Select(_catalog.LootTables[group.LootTableId],random);
                 ItemInstanceState item;
                 if(group.Procedural)
                 {
                     if(_procedural==null)throw new NotSupportedException("Procedural reward group has no item generator.");
-                    item=_procedural is ProceduralGearGenerator gear?gear.Generate(itemId,group,lootRandom,snapshot.Account.Shop):
-                        _procedural.Generate(itemId,group,lootRandom);
+                    item=_procedural is ProceduralGearGenerator gear?gear.Generate(itemId,group,random,snapshot.Account.Shop,rarityFactor,
+                        petLoot != null && origin == PetEquipmentOrigin.Standard ? rarity => petLoot.Upgrade(rarity, origin) : null):
+                        _procedural.Generate(itemId,group,random);
                     if(item==null||(item.DefinitionId!=itemId&&!(CollectionRules.IsNamedItem(item.DefinitionId)&&_catalog.Items.ContainsKey(item.DefinitionId)))||item.ItemLevel!=group.ItemLevel)
                         throw new InvalidOperationException("Procedural item generator returned a foreign item.");
                 }
@@ -79,6 +92,7 @@ namespace IBM.Application
                 // A drop is worth one original enemy's share of the encounter's EXP at award time.
                 item.SaleExp=saleExp;
                 items.Add(item);
+                if (origin != PetEquipmentOrigin.Ability) baseItemCount++;
             }
         }
 
@@ -98,6 +112,7 @@ namespace IBM.Application
             exp=exp.Multiply(snapshot.Account.Shop.BundleMultiplier);
             exp=exp.Multiply(EquipmentAffixRules.ExpFactor(snapshot.Run,catalog,snapshot.Account));
             exp=exp.Multiply(snapshot.Account.SkinBonuses.Factor(snapshot.Account.Skins,CombatStat.ExperienceMultiplier));
+            if (snapshot.Account.Pets.PassiveBonuses is { } pets) exp = exp.Multiply(pets.Factor(PetStat.Experience));
             var owned = new List<ContentId>(snapshot.Run.OwnedPowers);
             owned.Sort();
             foreach (var power in owned)

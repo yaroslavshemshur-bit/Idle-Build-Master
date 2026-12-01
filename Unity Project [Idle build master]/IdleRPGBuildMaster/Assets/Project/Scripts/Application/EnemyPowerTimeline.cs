@@ -46,12 +46,12 @@ namespace IBM.Application
                 if (reserveBreath) bonus=bonus.Add(stats.MinDamage.Multiply(GameNumber.Create(5,-1)));
                 var hit=BasicAttackResolver.ResolveHit(1,stats,stats,attacker.Hp,GameNumber.Zero,_random,_balance,Has("P008"),maximumRoll:maximum,bonus:bonus,
                     adjustRoll:(roll,block)=>(Amplify(attacker,roll.Add(bonus)),block));
-                hit=ProtectHero(attacker,hit,fromEnemy:false);Attacks.Add(new CombatAttackRecord(_scheduler.Now,attacker.InstanceId,attacker.InstanceId,hit));
+                hit=ProtectHero(attacker,hit,fromEnemy:false);Attacks.Add(new CombatAttackRecord(_scheduler.Now,attacker.InstanceId,attacker.InstanceId,hit,petInstanceId:extraAttackOwner));
                 if(!hit.Damage.ActualHpLost.IsZero)RecordVital(new CombatVitalFact(attacker.InstanceId,hit.Damage.ActualHpLost,false,true));
                 attacker.Hp=hit.Damage.FinalHp;attacker.RegenAnchorAt=_scheduler.Now;attacker.RegenAnchorHp=attacker.Hp;_combat.Momentum=0;_combat.AimCharges=0;
                 _executingAttacker=0;
                 if(attacker.Hp.IsZero){attacker.Life=ActorLifeState.Downed;ResolveDowning(attacker,_scheduler);}
-                else{attacker.AttackClockRevision++;var interval=CombatMath.AttackInterval(ResolveStats(_stats,attacker,_combat));attacker.NextAttackAt=_scheduler.Now.Add(interval);_scheduler.Schedule(attacker.NextAttackAt,_attackPriority,ScheduledEventKind.Attack,new InstanceId(attacker.InstanceId),attacker.AttackClockRevision,attacker.DefinitionId);}
+                else if(extraAttackOwner==0){attacker.AttackClockRevision++;var interval=CombatMath.AttackInterval(ResolveStats(_stats,attacker,_combat));attacker.NextAttackAt=_scheduler.Now.Add(interval);_scheduler.Schedule(attacker.NextAttackAt,_attackPriority,ScheduledEventKind.Attack,new InstanceId(attacker.InstanceId),attacker.AttackClockRevision,attacker.DefinitionId);}
                 FinishOrdinaryAttack(attacker);
             }
             void EnemyAttackPreparation(ActorState a,DerivedStats stats,DerivedStats targetStats,ref double chance,ref GameNumber block,ref bool maximum)
@@ -137,7 +137,7 @@ namespace IBM.Application
                 if(OwnerHas(a,"N20")&&!damage.IsZero){var debt=damage.Multiply(GameNumber.Create(25,-2));var third=debt.Divide(GameNumber.FromInt64(3));damage=damage.Subtract(debt);for(int i=1;i<=3;i++){var due=_scheduler.Now.Add(SimDuration.FromSeconds(i));string key="debt."+due.Microseconds;if(!a.PowerAmounts.ContainsKey(key))EnemyTick(a,"N20",due);a.PowerAmounts[key]=EA(a,key).Add(i==3?debt.Subtract(third.Add(third)):third);}}
                 var proposed=GameNumber.Max(GameNumber.Zero,a.Hp.Subtract(damage));
                 var hp=EnemyPreventDeath(a,proposed);
-                return new BasicAttackResult(true,attack.HitChance,new DamageResolution(attack.Damage.ResolvedDamage,proposed,hp,GameNumber.Max(GameNumber.Zero,a.Hp.Subtract(hp)),proposed.IsZero&&!hp.IsZero),attack.RolledDamage);
+                return new BasicAttackResult(true,attack.HitChance,new DamageResolution(attack.Damage.ResolvedDamage,proposed,hp,GameNumber.Max(GameNumber.Zero,a.Hp.Subtract(hp)),proposed.IsZero&&!hp.IsZero),attack.RolledDamage,attack.CriticalLevel);
             }
             GameNumber EnemyPreventDeath(ActorState a,GameNumber proposed)
             {
@@ -152,6 +152,8 @@ namespace IBM.Application
                 if(target.Life!=ActorLifeState.Alive)return;var damage=deferred?packet:ignoreBlock?Amplify(target,packet):Mitigate(source,target,packet,false);var previous=target.Hp;var proposed=GameNumber.Max(GameNumber.Zero,previous.Subtract(damage));
                 if(target.IsHero){var hit=ProtectHero(target,new BasicAttackResult(true,1,new DamageResolution(damage,proposed,proposed,GameNumber.Min(previous,damage),false),packet),source:source);target.Hp=hit.Damage.FinalHp;}else target.Hp=EnemyPreventDeath(target,deferred?proposed:GameNumber.Max(GameNumber.Zero,previous.Subtract(ReviewPowers.AbsorbCover(target,_scheduler.Now,damage))));
                 target.RegenAnchorHp=target.Hp;target.RegenAnchorAt=_scheduler.Now;if(previous.CompareTo(target.Hp)>0)RecordVital(new CombatVitalFact(target.InstanceId,previous.Subtract(target.Hp),false,target.IsHero,CombatEventOrigin.Periodic));
+                if (target.IsHero && previous.CompareTo(target.Hp) > 0)
+                    ReflectPetDamage(source, target, previous.Subtract(target.Hp));
                 if(target.Hp.IsZero){if(target.IsHero){target.Life=ActorLifeState.Downed;ResolveDowning(target,_scheduler);EnemyKill(source,target);}else FinishEnemy(target);}
             }
             void EnemyStun(ActorState source,ActorState target,SimDuration duration)

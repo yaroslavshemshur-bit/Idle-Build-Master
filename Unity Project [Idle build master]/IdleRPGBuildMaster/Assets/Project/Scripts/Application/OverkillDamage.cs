@@ -52,6 +52,7 @@ namespace IBM.Application
             var draft=_state.Copy();
             var stats=new CatalogCombatStatsProvider(draft.Run,_catalog,balance,new CatalogEnemyStatsProvider(_catalog,balance),draft.Account);
             var remaining=OverkillDamage.Apply(draft.Combat,packet,stats,targets,balance,ResetRules.OverkillFraction(draft.Account),vitals,_catalog);
+            CreditPetKills(draft);
             if (!draft.Combat.Active && draft.Run.OwnedPowers.Contains(new ContentId("N82")))
                 ReviewPowers.MarkVictory(draft.Combat, draft.Combat.Time);
             ObserveDraft(draft);

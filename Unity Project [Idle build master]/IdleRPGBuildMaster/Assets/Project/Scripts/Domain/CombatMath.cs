@@ -24,11 +24,18 @@ namespace IBM.Domain
         public GameNumber Evasion { get; }
         public GameNumber RegenPerSecond { get; }
         public double AttacksPerSecond { get; }
+        public GameNumber CriticalChance { get; }
+        public GameNumber CriticalDamage { get; }
+        public GameNumber PetDamageReduction { get; }
         public DerivedStats(GameNumber minDamage, GameNumber maxDamage, GameNumber maxHp, GameNumber block,
-            GameNumber accuracy, GameNumber evasion, GameNumber regenPerSecond, double attacksPerSecond)
+            GameNumber accuracy, GameNumber evasion, GameNumber regenPerSecond, double attacksPerSecond,
+            GameNumber criticalChance = default, GameNumber? criticalDamage = null, GameNumber petDamageReduction = default)
         {
             MinDamage = minDamage; MaxDamage = maxDamage; MaxHp = maxHp; Block = block;
             Accuracy = accuracy; Evasion = evasion; RegenPerSecond = regenPerSecond; AttacksPerSecond = attacksPerSecond;
+            CriticalChance = criticalChance;
+            CriticalDamage = criticalDamage ?? GameNumber.FromInt64(2);
+            PetDamageReduction = petDamageReduction;
         }
     }
 

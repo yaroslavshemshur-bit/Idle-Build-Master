@@ -196,6 +196,7 @@ namespace IBM.Application
             if(destination.ProgressScopeId==RunRulesetDefinition.StandardScope)
                 draft.Account.DiscoveredStages.Add(destination.StartingStageId);
             draft.Run=next;draft.Combat=new CombatState();draft.Random=SessionRandomState.Create(command.NewSeed);
+            draft.Account.Pets.ApplyMode(destination.Pets);
             next.StageEncounterRequirements[destination.StartingStageId]=StageTraversal.Required(next,_catalog.Stages[destination.StartingStageId],draft.Account);
             draft.Account.Advertisements.Offer=null;
             draft.Offline=new OfflineAccountingState{AccountedThroughUtc=startedAtUtc.ToString("O",CultureInfo.InvariantCulture)};

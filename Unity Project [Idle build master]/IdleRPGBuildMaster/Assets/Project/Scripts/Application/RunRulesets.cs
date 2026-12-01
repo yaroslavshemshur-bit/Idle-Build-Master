@@ -18,6 +18,7 @@ namespace IBM.Application
         public string SeasonId { get; }
         public string MechanicalHash { get; }
         public string RewardHash { get; }
+        public PetModeRules Pets { get; }
         public IReadOnlyList<ContentId> RouteStageIds { get; }
         public bool UseLocationMilestones { get; }
         public int BossMilestoneInterval { get; }
@@ -27,7 +28,8 @@ namespace IBM.Application
 
         public RunRulesetDefinition(string id, string revision, string scope, ContentId startingStage,
             string seasonId = null, DateTime? opensUtc = null, DateTime? closesUtc = null,
-            IEnumerable<ContentId> routeStageIds = null,bool useLocationMilestones=false,string rewardHash=null,int bossMilestoneInterval=0)
+            IEnumerable<ContentId> routeStageIds = null,bool useLocationMilestones=false,string rewardHash=null,int bossMilestoneInterval=0,
+            PetModeRules pets=null)
         {
             if (string.IsNullOrWhiteSpace(id) || string.IsNullOrWhiteSpace(revision) ||
                 string.IsNullOrWhiteSpace(scope) || string.IsNullOrWhiteSpace(startingStage.Value) ||
@@ -42,6 +44,7 @@ namespace IBM.Application
             SeasonId = seasonId; EntryOpensUtc = opensUtc; EntryClosesUtc = closesUtc;
             UseLocationMilestones=useLocationMilestones;
             RewardHash=rewardHash;
+            Pets = pets ?? PetModeRules.Default;
             BossMilestoneInterval=bossMilestoneInterval;
             var route=new List<ContentId>(routeStageIds??new[]{startingStage});
             if(route.Count==0||route[0]!=startingStage)throw new ArgumentException("Run route must start at its starting stage.");
@@ -55,6 +58,21 @@ namespace IBM.Application
                 .Append(rewardHash??"").Append('\n');
             if (BossMilestoneInterval > 0)
                 canonical.Append("boss-milestones:").Append(BossMilestoneInterval.ToString(CultureInfo.InvariantCulture)).Append('\n');
+            if (Pets.Enabled != PetModeFeatures.All || Pets.DropOverride != null)
+            {
+                canonical.Append("pets:").Append(((int)Pets.Enabled).ToString(CultureInfo.InvariantCulture)).Append('\n');
+                if (Pets.DropOverride is { } drop)
+                {
+                    canonical.Append(drop.Chapters.ToString(CultureInfo.InvariantCulture)).Append('\n');
+                    Write(drop.OrdinaryChancePpm); Write(drop.BossChancePpm);
+                    Write(drop.FirstChapterWeights); Write(drop.LastChapterWeights);
+                }
+                void Write(IReadOnlyList<int> values)
+                {
+                    foreach (int value in values) canonical.Append(value.ToString(CultureInfo.InvariantCulture)).Append('|');
+                    canonical.Append('\n');
+                }
+            }
             foreach(var stage in route)canonical.Append(stage.Value).Append('\n');
             using(var sha=SHA256.Create())MechanicalHash=BitConverter.ToString(sha.ComputeHash(
                 Encoding.UTF8.GetBytes(canonical.ToString()))).Replace("-","").ToLowerInvariant();

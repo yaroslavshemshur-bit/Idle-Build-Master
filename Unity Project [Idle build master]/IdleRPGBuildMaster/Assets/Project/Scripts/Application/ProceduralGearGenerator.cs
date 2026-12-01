@@ -44,13 +44,15 @@ namespace IBM.Application
         public ItemInstanceState Generate(ContentId itemDefinitionId, RewardRollDefinition roll,
             IRandomStream lootRandom) => Generate(itemDefinitionId,roll,lootRandom,null);
 
-        public ItemInstanceState Generate(ContentId itemDefinitionId,RewardRollDefinition roll,IRandomStream lootRandom,ShopState shop)
+        public ItemInstanceState Generate(ContentId itemDefinitionId,RewardRollDefinition roll,IRandomStream lootRandom,ShopState shop,
+            double rarityFactor = 1, Func<ItemRarity, ItemRarity> upgrade = null)
         {
             if (roll == null || !roll.Procedural || lootRandom == null ||
                 !_catalog.Items.ContainsKey(itemDefinitionId))
                 throw new ArgumentException("Invalid procedural gear roll.");
             bool unique = lootRandom.NextUnitDouble() < (EquipmentRarityRules.UniqueBaseChance*(shop?.Unique>0?2:1));
-            int rarity = (int)SelectRarity(lootRandom, shop);
+            var selectedRarity = SelectRarity(lootRandom, shop, rarityFactor);
+            int rarity = (int)(upgrade?.Invoke(selectedRarity) ?? selectedRarity);
             if(unique)
             {
                 if(_uniques.Count==0)throw new InvalidOperationException("Unique item pool is empty.");
@@ -138,14 +140,16 @@ namespace IBM.Application
         }
 
         // Independent conditional rolls, stopping at the first success. Common has no draw.
-        internal static ItemRarity SelectRarity(IRandomStream random, ShopState shop)
+        internal static ItemRarity SelectRarity(IRandomStream random, ShopState shop, double rarityFactor = 1)
         {
-            if(random.NextUnitDouble()<EquipmentRarityRules.BaseChance(ItemRarity.Godlike))return ItemRarity.Godlike;
-            if(random.NextUnitDouble()<(EquipmentRarityRules.BaseChance(ItemRarity.Legendary)*(shop?.Legendary>0?2:1)))return ItemRarity.Legendary;
-            if(random.NextUnitDouble()<(EquipmentRarityRules.BaseChance(ItemRarity.Epic)*(shop?.Epic>0?2:1)))return ItemRarity.Epic;
-            if(random.NextUnitDouble()<(EquipmentRarityRules.BaseChance(ItemRarity.Rare)*(shop?.Rare>0?2:1)))return ItemRarity.Rare;
-            if(random.NextUnitDouble()<EquipmentRarityRules.BaseChance(ItemRarity.Uncommon))return ItemRarity.Uncommon;
+            if(random.NextUnitDouble()<Chance(ItemRarity.Godlike))return ItemRarity.Godlike;
+            if(random.NextUnitDouble()<Chance(ItemRarity.Legendary, shop?.Legendary>0))return ItemRarity.Legendary;
+            if(random.NextUnitDouble()<Chance(ItemRarity.Epic, shop?.Epic>0))return ItemRarity.Epic;
+            if(random.NextUnitDouble()<Chance(ItemRarity.Rare, shop?.Rare>0))return ItemRarity.Rare;
+            if(random.NextUnitDouble()<Chance(ItemRarity.Uncommon))return ItemRarity.Uncommon;
             return ItemRarity.Common;
+            double Chance(ItemRarity rarity, bool doubled = false) =>
+                Math.Min(1, EquipmentRarityRules.BaseChance(rarity) * (doubled ? 2 : 1) * rarityFactor);
         }
     }
 }

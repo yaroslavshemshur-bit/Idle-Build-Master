@@ -7,7 +7,8 @@ namespace IBM.Domain
     {
         Strength, Vitality, Agility, Dexterity,
         MinDamage, MaxDamage, MaxHp, Block, Accuracy, Evasion,
-        AttackSpeedRating, RegenPerSecond, AttackFrequency, ExperienceMultiplier
+        AttackSpeedRating, RegenPerSecond, AttackFrequency, ExperienceMultiplier,
+        CriticalChance, CriticalDamage, PetDamageReduction
     }
 
     public enum StatModifierKind { Flat, Multiplier, Conversion, ReplaceMinimum }
@@ -37,7 +38,7 @@ namespace IBM.Domain
             public readonly List<(GameNumber factor, GameNumber value)> Steps = new List<(GameNumber, GameNumber)>();
         }
 
-        private readonly Chain[] chains = new Chain[(int)CombatStat.ExperienceMultiplier + 1];
+        private readonly Chain[] chains = new Chain[(int)CombatStat.PetDamageReduction + 1];
 
         internal GameNumber Apply(CombatStat stat, GameNumber input, List<StatModifier> modifiers)
         {
@@ -145,7 +146,8 @@ namespace IBM.Domain
             }
             return new DerivedStats(minimum, maximum,
                 Resolve(CombatStat.MaxHp), Resolve(CombatStat.Block), Resolve(CombatStat.Accuracy),
-                Resolve(CombatStat.Evasion), Resolve(CombatStat.RegenPerSecond), rate);
+                Resolve(CombatStat.Evasion), Resolve(CombatStat.RegenPerSecond), rate,
+                Resolve(CombatStat.CriticalChance), Resolve(CombatStat.CriticalDamage), Resolve(CombatStat.PetDamageReduction));
         }
 
         // Presentation reads this alongside Resolve; coefficients stay owned by the combat graph.
@@ -203,6 +205,9 @@ namespace IBM.Domain
                         .Add(Resolve(CombatStat.Agility).Multiply(N("combat.attack_speed.agi_factor")));
                 case CombatStat.AttackFrequency: return GameNumber.Zero;
                 case CombatStat.ExperienceMultiplier: return GameNumber.One;
+                case CombatStat.CriticalChance:
+                case CombatStat.PetDamageReduction: return GameNumber.Zero;
+                case CombatStat.CriticalDamage: return GameNumber.FromInt64(2);
                 case CombatStat.RegenPerSecond:
                     return N("combat.regen.base").Add(Resolve(CombatStat.Vitality).Multiply(N("combat.regen.vit_factor")));
                 default: throw new ArgumentOutOfRangeException(nameof(stat));
