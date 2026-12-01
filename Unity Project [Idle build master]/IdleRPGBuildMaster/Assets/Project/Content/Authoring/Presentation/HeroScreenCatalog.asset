@@ -9518,6 +9518,146 @@ MonoBehaviour:
       y: -2.045
       width: 5.04
       height: 4.09
+  - sprite: {fileID: 21300000, guid: 9e2e0dcf5266f6f1e82f179a56bffd82, type: 3}
+    local:
+      serializedVersion: 2
+      x: -2.48
+      y: -2.49
+      width: 4.96
+      height: 4.98
+  - sprite: {fileID: 21300000, guid: d7d2a5f9bf78ec3d93c12d6435b79340, type: 3}
+    local:
+      serializedVersion: 2
+      x: -2.5
+      y: -2.485
+      width: 4.99
+      height: 4.96
+  - sprite: {fileID: 21300000, guid: 04df7b08bdfba462427c03d9e52681c6, type: 3}
+    local:
+      serializedVersion: 2
+      x: -2.49
+      y: -2.365
+      width: 4.98
+      height: 4.73
+  - sprite: {fileID: 21300000, guid: f293e90d756cab2ef446bab9db39da18, type: 3}
+    local:
+      serializedVersion: 2
+      x: -2.5
+      y: -2.14
+      width: 4.99
+      height: 4.28
+  - sprite: {fileID: 21300000, guid: 7e9870023d471f77bd71935bc4e43929, type: 3}
+    local:
+      serializedVersion: 2
+      x: -2.5
+      y: -2.485
+      width: 4.99
+      height: 4.97
+  - sprite: {fileID: 21300000, guid: b8b2a5cc8e78a113fcddfdb108edefa9, type: 3}
+    local:
+      serializedVersion: 2
+      x: -2.5
+      y: -2.13
+      width: 4.99
+      height: 4.27
+  - sprite: {fileID: 21300000, guid: be43060c5d049224ecd80a98abdd3a55, type: 3}
+    local:
+      serializedVersion: 2
+      x: -2.47
+      y: -2.5
+      width: 4.93
+      height: 5
+  - sprite: {fileID: 21300000, guid: ea4b59aa3f941d882df9139a65da4181, type: 3}
+    local:
+      serializedVersion: 2
+      x: -2.5
+      y: -2.46
+      width: 4.99
+      height: 4.91
+  - sprite: {fileID: 21300000, guid: b33435ac9999cbc622fd676d0e483e60, type: 3}
+    local:
+      serializedVersion: 2
+      x: -1.735
+      y: -1.87
+      width: 3.47
+      height: 3.74
+  - sprite: {fileID: 21300000, guid: bcb2dfb9fd6594b1114a5f39a118ce5a, type: 3}
+    local:
+      serializedVersion: 2
+      x: -1.86
+      y: -1.79
+      width: 3.72
+      height: 3.58
+  - sprite: {fileID: 21300000, guid: 83f0b8c1077aa973c429d54c96c1d5da, type: 3}
+    local:
+      serializedVersion: 2
+      x: -1.53
+      y: -1.87
+      width: 3.06
+      height: 3.74
+  - sprite: {fileID: 21300000, guid: d41b5025a45e99e620768545b2166a33, type: 3}
+    local:
+      serializedVersion: 2
+      x: -1.77
+      y: -1.87
+      width: 3.54
+      height: 3.74
+  - sprite: {fileID: 21300000, guid: 04a99d7a94e5dd1f4ba561256fac74ae, type: 3}
+    local:
+      serializedVersion: 2
+      x: -1.68
+      y: -1.87
+      width: 3.36
+      height: 3.74
+  - sprite: {fileID: 21300000, guid: a0c9cf07434c8aae37dc03c848279c42, type: 3}
+    local:
+      serializedVersion: 2
+      x: -1.73
+      y: -1.87
+      width: 3.46
+      height: 3.74
+  - sprite: {fileID: 21300000, guid: 017b4add153785a7cb1b5eb061d497b1, type: 3}
+    local:
+      serializedVersion: 2
+      x: -1.87
+      y: -1.715
+      width: 3.74
+      height: 3.43
+  - sprite: {fileID: 21300000, guid: d504f0d0262f66287d6448eda62d15ae, type: 3}
+    local:
+      serializedVersion: 2
+      x: -1.87
+      y: -1.825
+      width: 3.73
+      height: 3.64
+  - sprite: {fileID: 21300000, guid: 28cf94089f656e7da34193f1f0aeff4b, type: 3}
+    local:
+      serializedVersion: 2
+      x: -1.57
+      y: -1.86
+      width: 3.14
+      height: 3.72
+  - sprite: {fileID: 21300000, guid: f067ddc96d80044cd9704813f447fc35, type: 3}
+    local:
+      serializedVersion: 2
+      x: -1.87
+      y: -1.77
+      width: 3.74
+      height: 3.54
+  - sprite: {fileID: 21300000, guid: dd2e51325af5ee5cda77ba794b8ce9e9, type: 3}
+    local:
+      serializedVersion: 2
+      x: -1.795
+      y: -1.87
+      width: 3.59
+      height: 3.74
+  - sprite: {fileID: 21300000, guid: 270fea7940b893bad8a438c2d1b6b483, type: 3}
+    local:
+      serializedVersion: 2
+      x: -1.87
+      y: -1.84
+      width: 3.74
+      height: 3.68
   actorWidths:
   - sprite: {fileID: 21300000, guid: b32d3c472f8e3fe41aaa1f1559760c04, type: 3}
     multiplier: 1.2
