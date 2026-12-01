@@ -79,13 +79,18 @@ namespace IBM.Application
             var baseline = BuildModifiers(run, new CombatState(), account, null, out bool targetDependent);
             var inputs = new List<(ContentId definition, int stacks)>();
             CombatStatResolver cached = null;
+            bool ownsMolt = run.OwnedPowers.Contains(new ContentId("N17"));
+            int cachedMolts = 0;
             long petRevision = -1;
             return combat =>
             {
                 long currentPetRevision = combat.PetBattle?.ModifierRevision ?? 0;
                 if (currentPetRevision != petRevision) { petRevision = currentPetRevision; cached = null; }
-                bool sealedPassive=combat.Actors.Exists(a=>a.IsHero&&!string.IsNullOrEmpty(a.SealedPassive.Value));
-                if (!targetDependent&&!sealedPassive)
+                int currentMolts = ownsMolt ? combat.Molts : 0;
+                if (currentMolts != cachedMolts) { cachedMolts = currentMolts; cached = null; }
+                bool sealedPassive = combat.Actors.Exists(a => a.IsHero && !string.IsNullOrEmpty(a.SealedPassive.Value));
+                bool canCache = !targetDependent && !sealedPassive;
+                if (canCache)
                 {
                     // Expiry timestamps and instance IDs do not affect stat values.
                     // Keep every ordered definition and stack count, including duplicates.
@@ -106,11 +111,13 @@ namespace IBM.Application
                     if (cached != null) return cached;
                 }
                 cached = null;
-                var modifiers = targetDependent||sealedPassive||combat.PetBattle?.Abilities.Count>0
+                var modifiers = !canCache || currentMolts != 0 || combat.PetBattle?.Abilities.Count > 0
                     ? BuildModifiers(run, combat, account, null, out _) : new List<StatModifier>(baseline);
                 AppendActive(modifiers, combat, null, account);
                 AppendCombatBoost(modifiers,account);
-                return cached = new CombatStatResolver(primary, _balance, modifiers, _multipliers, AttackRateFactor(run, combat), hero: true);
+                var resolver = new CombatStatResolver(primary, _balance, modifiers, _multipliers, AttackRateFactor(run, combat), hero: true);
+                if (canCache) cached = resolver;
+                return resolver;
             };
         }
 
@@ -227,7 +234,6 @@ namespace IBM.Application
                 }
                 if (powerId.Value == "N17")
                 {
-                    targetDependent = true;
                     modifiers.Add(new StatModifier(CombatStat.MaxHp,StatModifierKind.Multiplier,GameNumber.One.Subtract(_balance.Require(new ContentId("power.tune.N17.hp_loss"),BalanceValueKind.Number).Number.Multiply(GameNumber.FromInt64(combat.Molts)))));
                     Trace(sources,"power",powerId.Value,modifiers,start);
                     start = modifiers.Count;
