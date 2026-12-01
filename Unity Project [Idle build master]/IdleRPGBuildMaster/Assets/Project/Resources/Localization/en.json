@@ -2085,7 +2085,7 @@
     {"key":"pets.species.pet_treasure_mimic","text":"Treasure Mimic"},
     {"key":"pets.species.pet_celestial_dragon","text":"Celestial Dragon"},
     {"key":"pets.species.pet_ancient_world_turtle","text":"Ancient World Turtle"},
-    {"key":"pets.species.pet_eternal_phoenix","text":"Eternal Phoenix"},
+    {"key":"pets.species.pet_celestial_kirin","text":"Celestial Kirin"},
     {"key":"pets.species.pet_astral_djinn","text":"Astral Djinn"},
     {"key":"pets.ability.fire_breath","text":"Fire Breath"},
     {"key":"pets.ability.fire_breath.description","text":"Deals {damageBp} of average attack damage to all living enemies."},

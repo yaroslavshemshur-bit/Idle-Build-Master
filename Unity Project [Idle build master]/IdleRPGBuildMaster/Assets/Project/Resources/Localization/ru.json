@@ -2085,7 +2085,7 @@
     {"key":"pets.species.pet_treasure_mimic","text":"Мимик-сокровищница"},
     {"key":"pets.species.pet_celestial_dragon","text":"Небесный дракон"},
     {"key":"pets.species.pet_ancient_world_turtle","text":"Древняя мировая черепаха"},
-    {"key":"pets.species.pet_eternal_phoenix","text":"Вечный феникс"},
+    {"key":"pets.species.pet_celestial_kirin","text":"Небесный кирин"},
     {"key":"pets.species.pet_astral_djinn","text":"Астральный джинн"},
     {"key":"pets.ability.fire_breath","text":"Огненное дыхание"},
     {"key":"pets.ability.fire_breath.description","text":"Наносит всем живым противникам {damageBp} среднего урона атаки."},

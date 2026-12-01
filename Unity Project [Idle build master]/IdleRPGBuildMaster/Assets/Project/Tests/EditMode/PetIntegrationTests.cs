@@ -69,6 +69,31 @@ namespace IBM.Tests.EditMode
             Assert.That(session.ReadPets().EggCount(PetRarity.Common), Is.EqualTo(common));
         }
 
+        [TestCase("111d0bffbac5bbbcf5b815162b26ed84d85a92d4c438855c4618b477323bdc2a")]
+        [TestCase("a23ff4bed73864117282c8fe0205061fc78dc42bbe17b1e837ce5d0cdafc8e0c")]
+        public void LegacyPhoenixRestoresAsKirinWithTheSameInstanceAndCombatState(string oldHash)
+        {
+            var state = WithPet(fixture.State(2), "pet_celestial_kirin", "temporal_surge", true, "swift", "healing");
+            var session = binding.CreateSession(state);
+            Prepare(session, delayOrdinaryAttacks: true);
+            var canonical = session.CaptureAtSafePoint();
+            var dto = GameSnapshotDto.FromState(canonical, binding.Content.MechanicalHash, binding.Pets);
+            dto.pets.catalogHash = oldHash;
+            dto.pets.instances.Single().species = "pet_eternal_phoenix";
+
+            var restored = dto.ToState(binding.Content, binding.Versions, petCatalog: binding.Pets);
+            var pet = restored.Account.Pets.Instances[1];
+            Assert.That(pet.DefinitionId.Value, Is.EqualTo("pet_celestial_kirin"));
+            Assert.That(pet.Traits.Select(trait => trait.Value), Is.EqualTo(new[] { "swift", "healing" }));
+            Assert.That(pet.AbilityId.Value, Is.EqualTo("temporal_surge"));
+            Assert.That(restored.Account.Pets.EquippedAt(0), Is.EqualTo(1));
+            Assert.That(restored.Account.Pets.LifetimeObtained, Is.EqualTo(1));
+            var rewritten = binding.Codec.Encode(restored, binding.Content);
+            Assert.That(rewritten, Is.EqualTo(binding.Codec.Encode(canonical, binding.Content)));
+            Assert.That(binding.Codec.Decode(rewritten, binding.Content, binding.Versions).Account.Pets.Instances[1].DefinitionId,
+                Is.EqualTo(pet.DefinitionId));
+        }
+
         [Test]
         public void NewEncounterRestoresMaxHpWithoutHealingAfterEnemyVitalityDebuff()
         {

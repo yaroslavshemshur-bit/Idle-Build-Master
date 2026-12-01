@@ -59,8 +59,12 @@ namespace IBM.Application
                 // The winter egg rarity update does not change a stored pet, egg, or milestone ID.
                 const string previousWinterEggCatalog = "a23ff4bed73864117282c8fe0205061fc78dc42bbe17b1e837ce5d0cdafc8e0c";
                 const string updatedWinterEggCatalog = "111d0bffbac5bbbcf5b815162b26ed84d85a92d4c438855c4618b477323bdc2a";
-                if (catalogHash != catalog.MechanicalHash &&
-                    (catalogHash != previousWinterEggCatalog || catalog.MechanicalHash != updatedWinterEggCatalog))
+                // Kirin takes the existing Legendary Support slot. Only these issued catalogs contain the renamed species.
+                const string kirinCatalog = "f6ca30ef864d5136bedbfed86be037b53b73e6d532ccdfb46c6e53a313c8f6a2";
+                bool winterEggUpdate = catalogHash == previousWinterEggCatalog && catalog.MechanicalHash == updatedWinterEggCatalog;
+                bool phoenixRename = catalog.MechanicalHash == kirinCatalog &&
+                    (catalogHash == previousWinterEggCatalog || catalogHash == updatedWinterEggCatalog);
+                if (catalogHash != catalog.MechanicalHash && !winterEggUpdate && !phoenixRename)
                     throw new IncompatibleSaveException("Pet catalog changed; saved bytes retained.");
                 if (eggs?.Length != 5 || equipped?.Length != 2 || nests?.Length != 3 || instances == null)
                     throw new IncompatibleSaveException("Missing pets records.");
@@ -89,7 +93,8 @@ namespace IBM.Application
                 {
                     if (row?.traits == null) throw new IncompatibleSaveException("Missing pet instance rolls.");
                     ulong id = U(row.id);
-                    if (!restored.TryAdd(id, new PetInstance(id, new ContentId(row.species), row.optional,
+                    string species = phoenixRename && row.species == "pet_eternal_phoenix" ? "pet_celestial_kirin" : row.species;
+                    if (!restored.TryAdd(id, new PetInstance(id, new ContentId(species), row.optional,
                         row.traits.Select(trait => new ContentId(trait)).ToArray(), Optional(row.ability))))
                         throw new IncompatibleSaveException("Duplicate pet instance ID.");
                 }
