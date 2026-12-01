@@ -2040,6 +2040,7 @@
     {"key":"world.preview","text":"Просмотр не меняет текущий бой"},
     {"key":"world.farm","text":"Фармить здесь"},
     {"key":"world.boss.gate","text":"Победите босса локации {0}"},
+    {"key":"pets.incubator.defeatBoss","text":"Победить босса {0}"},
     {"key":"world.progress","text":"Пройдено этапов:"},
     {"key":"world.here","text":"Сейчас здесь"},
     {"key":"world.boss.defeated","text":"Босс побеждён"},

@@ -3223,6 +3223,10 @@
       "text": "{0} 지역의 보스를 처치하세요."
     },
     {
+      "key": "pets.incubator.defeatBoss",
+      "text": "보스 {0} 처치"
+    },
+    {
       "key": "world.progress",
       "text": "단계 완료:"
     },

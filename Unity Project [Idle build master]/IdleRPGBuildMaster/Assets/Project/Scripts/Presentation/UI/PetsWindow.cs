@@ -339,8 +339,12 @@ namespace IBM.Presentation.UI
 
             bool maxLevel = nest.UpgradeLevel >= catalog.Incubation.LocalPrices.Count;
             bool showUpgrade = nest.Unlocked && !maxLevel;
-            view.upgradeLabel.text = !nest.Unlocked && index > 0 ? T("Босс ", "Boss ") + catalog.NestBosses[index - 1] :
-                maxLevel ? T("Максимум", "Max level") : T("Улучшить", "Upgrade");
+            bool showUnlock = !nest.Unlocked && index > 0;
+            view.upgradeLabel.enableAutoSizing = showUnlock;
+            if (!showUnlock) view.upgradeLabel.fontSize = view.upgradeLabel.fontSizeMax;
+            view.upgradeLabel.text = showUnlock
+                ? string.Format(GameLocalization.Text("pets.incubator.defeatBoss", "Defeat boss {0}"), catalog.NestBosses[index - 1])
+                : maxLevel ? T("Максимум", "Max level") : T("Улучшить", "Upgrade");
             view.upgradeLabel.color = showUpgrade ? Color.white : InactiveInk;
             if (showUpgrade)
                 LowerWindowLayout.Bounds(view.upgradeLabel.rectTransform, .181f, .055f, .975f, .945f);

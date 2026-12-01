@@ -324,6 +324,8 @@ namespace IBM.Editor.UI
             var nestSprite = Sprite(Pets + "Nursery/IncubatorNest.png");
             var hammer = Sprite(Resources + "CrystalStore/upgrades_tab.png");
             var hint = Sprite(Pets + "Icons/Icon_UpgradeAvailable.png");
+            // Scale the nest, egg and front-rim mask about the same artwork center.
+            static float GrowArt(float anchor) => .5f + (anchor - .5f) * 1.1f;
             for (int i = 0; i < view.nests.Length; i++)
             {
                 var row = view.nests[i] = new PetsWindow.NestView();
@@ -341,10 +343,10 @@ namespace IBM.Editor.UI
                 }
                 row.art = Node("Nest artwork", nestRoot);
                 Bounds(row.art, .222f, .612f, .778f, .927f);
-                Picture("Nest base", row.art, nestSprite, 0, 0, 1, 1);
-                row.egg = Picture("Egg", row.art, null, .27f, .30f, .73f, 1.065f);
+                Picture("Nest base", row.art, nestSprite, GrowArt(0), GrowArt(0), GrowArt(1), GrowArt(1));
+                row.egg = Picture("Egg", row.art, null, GrowArt(.27f), GrowArt(.30f), GrowArt(.73f), GrowArt(1.065f));
                 var clip = Node("Near rim clip", row.art);
-                Bounds(clip, 0, 0, 1, .445f);
+                Bounds(clip, GrowArt(0), GrowArt(0), GrowArt(1), GrowArt(.445f));
                 clip.gameObject.AddComponent<RectMask2D>();
                 Picture("Nest foreground", clip, nestSprite, 0, 0, 1, 1 / .445f);
                 var plus = Label("Plus", row.art, view.shared, .29f, .30f, .71f, .88f, 50, Color.white);
@@ -358,7 +360,7 @@ namespace IBM.Editor.UI
                     row.pips[p] = Picture("Level " + (p + 1), nestRoot, neutral, left, .512f, left + .061f, .576f);
                 }
                 var status = Sliced("Status background", nestRoot, inset);
-                Bounds(status.rectTransform, controlLeft, .276f, controlRight, .476f);
+                Bounds(status.rectTransform, controlLeft, .281f, controlRight, .481f);
                 row.statusBackground = status;
                 row.action = Button(status);
                 row.statusIcon = Picture("Status icon", status.rectTransform, null, .055f, .13f, .21f, .87f);
@@ -367,7 +369,7 @@ namespace IBM.Editor.UI
                 row.status.fontSize = 40;
                 row.upgradeBackground = Sliced("Upgrade action", nestRoot, blue);
                 row.upgradeBackground.pixelsPerUnitMultiplier = 2.4f;
-                Bounds(row.upgradeBackground.rectTransform, controlLeft, .04f, controlRight, .24f);
+                Bounds(row.upgradeBackground.rectTransform, controlLeft, .035f, controlRight, .235f);
                 row.upgrade = Button(row.upgradeBackground);
                 row.upgrade.interactable = false;
                 row.hammer = Picture("Hammer", row.upgradeBackground.rectTransform, hammer, .036f, .10f, .175f, .90f).gameObject;
