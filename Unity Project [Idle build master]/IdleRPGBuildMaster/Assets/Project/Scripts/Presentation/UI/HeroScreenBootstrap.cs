@@ -26,6 +26,7 @@ namespace IBM.Presentation.UI
             if (presenter.view.reset && presenter.view.resetFlow)
                 gameObject.AddComponent<SeasonEventPresenter>().Initialize(presenter, port);
             gameObject.AddComponent<SkinWardrobePresenter>().Initialize(presenter, port);
+            gameObject.AddComponent<PetsScreenPresenter>().Initialize(presenter, gameRoot);
             gameObject.AddComponent<GameplayViewPersistence>().Initialize(presenter,gameRoot);
             presenter.BindTutorial(gameRoot);
         }

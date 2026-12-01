@@ -1,0 +1,377 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using IBM.Application;
+using IBM.Domain;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace IBM.Presentation.UI
+{
+    public sealed class PetsWindow : MonoBehaviour
+    {
+        [Serializable] public sealed class NestView
+        {
+            public RectTransform art;
+            public Image egg, mark, statusIcon, statusBackground;
+            public TMP_Text status, upgradeLabel;
+            public Button action, upgrade;
+            public GameObject upgradeHint, plus;
+            public Image[] pips;
+        }
+
+        public RectTransform panel, shade, header, progress, bonuses, meadow, collectionHeader, filters, inventory, incubators;
+        public RectTransform bonusContent, gridContent;
+        public Button close, exchange, information;
+        public TMP_Text title, level, progressText, bonusTitle, collectionTitle, count, exchangeText, empty;
+        public Image progressFill;
+        public ScrollRect bonusScroll, inventoryScroll;
+        public Button[] filterButtons;
+        public Image[] activePets, lawnPets, slotLocks;
+        public NestView[] nests;
+        public GameObject tileTemplate, bonusTemplate;
+        public Sprite[] rarityTiles, eggSprites;
+        public Sprite selectedFilter, idleFilter, portraitFallback, worldFallback, lockIcon, clockIcon, checkIcon,
+            emptyStatus, busyStatus, readyStatus;
+        public HeroScreenCatalog shared;
+
+        private readonly List<(Image Frame, Image Portrait, Image Active)> tiles = new();
+        private readonly List<GameObject> bonusTiles = new();
+        private readonly Dictionary<ContentId, (Sprite Portrait, Sprite World)> art = new();
+        private readonly ulong[] lawn = new ulong[8];
+        private readonly System.Random lawnRandom = new();
+        private List<PetInstance> visible = new();
+        private IReadOnlyDictionary<ulong, PetInstance> instances;
+        private PetCatalog catalog;
+        private PetAccountState data;
+        private PetRarity rarity;
+        private Action<int, ulong> claim;
+        private float rowHeight, columnWidth, gap;
+        private long lastLifetime = -1;
+        private string language;
+        private ulong previousFirst, previousSecond;
+        private float layoutWidth, layoutHeight, layoutAspect;
+        private static readonly Color Green = new(.16f, .65f, .055f);
+        private static readonly Color Gray = new(.53f, .43f, .36f);
+
+        public void Open(PetCatalog content, PetAccountState state, Action<int, ulong> claimReady)
+        {
+            catalog = content;
+            claim = claimReady;
+            data = state;
+            instances = null;
+            lastLifetime = -1;
+            rarity = default;
+            Array.Clear(lawn, 0, lawn.Length);
+            int seen = 0;
+            foreach (var instance in state.Instances.Values)
+            {
+                if (instance.Id == state.EquippedAt(0) || instance.Id == state.EquippedAt(1)) continue;
+                int slot = seen < lawn.Length ? seen : lawnRandom.Next(seen + 1);
+                if (slot < lawn.Length) lawn[slot] = instance.Id;
+                seen++;
+            }
+            gameObject.SetActive(true);
+            RedrawLabels();
+            RebuildInventory();
+            bonusScroll.horizontalNormalizedPosition = 0;
+        }
+
+        private void Awake()
+        {
+            for (int i = 0; i < filterButtons.Length; i++)
+            {
+                var value = (PetRarity)i;
+                filterButtons[i].onClick.AddListener(() => { rarity = value; RebuildInventory(); });
+            }
+            for (int i = 0; i < nests.Length; i++)
+            {
+                int slot = i;
+                nests[i].action.onClick.AddListener(() =>
+                {
+                    var current = data.Nest(slot);
+                    if (current.Occupied) claim?.Invoke(slot, current.IncubationId);
+                });
+            }
+            inventoryScroll.onValueChanged.AddListener(_ => DrawTiles());
+        }
+
+        public void Refresh(PetAccountState state, Func<int, TimeSpan> remaining)
+        {
+            data = state;
+            if (language != GameLocalization.Language) RedrawLabels();
+            if (lastLifetime != state.LifetimeObtained)
+            {
+                lastLifetime = state.LifetimeObtained;
+                SetNursery(state.LifetimeObtained);
+            }
+            bool equipmentChanged = previousFirst != state.EquippedAt(0) || previousSecond != state.EquippedAt(1);
+            if (!ReferenceEquals(instances, state.Instances)) RebuildInventory(resetScroll: false);
+            else if (equipmentChanged) DrawTiles();
+            previousFirst = state.EquippedAt(0);
+            previousSecond = state.EquippedAt(1);
+            DrawMeadow(state);
+            for (int i = 0; i < nests.Length; i++) DrawNest(i, state.Nest(i), remaining(i));
+        }
+
+        private void RedrawLabels()
+        {
+            language = GameLocalization.Language;
+            title.text = T("Питомцы", "Pets");
+            bonusTitle.text = T("Бонусы питомника", "Nursery bonuses");
+            collectionTitle.text = T("Коллекция питомцев", "Pet collection");
+            exchangeText.text = T("Обмен", "Exchange");
+            foreach (var nest in nests) nest.upgradeLabel.text = T("Улучшить", "Upgrade");
+            lastLifetime = -1;
+            UpdateEmpty();
+        }
+
+        private void SetNursery(long lifetime)
+        {
+            int reached = 0;
+            long previous = 0;
+            var values = new Dictionary<PetStat, int>();
+            foreach (var row in catalog.Nursery)
+            {
+                if (row.Lifetime > lifetime) break;
+                reached = row.Level;
+                previous = row.Lifetime;
+                values.TryGetValue(row.Bonus.Stat, out int total);
+                values[row.Bonus.Stat] = total + row.Bonus.BasisPoints;
+            }
+            level.text = T("Питомник ур. ", "Nursery Lv. ") + reached;
+            bool max = reached == catalog.Nursery.Count;
+            long needed = max ? 1 : catalog.Nursery[reached].Lifetime - previous;
+            long current = max ? 1 : lifetime - previous;
+            progressFill.fillAmount = (float)current / needed;
+            progressText.text = max ? T("Макс.", "Max") : current + " / " + needed;
+
+            int index = 0;
+            if (values.Count == 0)
+                Bonus(index++, null, T("Бонусы откроются на 1-м уровне", "Bonuses unlock at level 1"));
+            foreach (var bonus in values)
+            {
+                var style = BonusStyle(bonus.Key);
+                string amount = (bonus.Value / 100m).ToString("0.##", System.Globalization.CultureInfo.CurrentCulture);
+                string suffix = bonus.Key is PetStat.CriticalChance or PetStat.CriticalDamage ? T(" п.п.", " pp") : "%";
+                string sign = bonus.Key == PetStat.CooldownReduction ? "−" : "+";
+                Bonus(index++, shared.Sprite(style.Icon), style.Label + " <color=#167C10>" + sign + amount + suffix + "</color>");
+            }
+            for (int i = index; i < bonusTiles.Count; i++) bonusTiles[i].SetActive(false);
+        }
+
+        private void Bonus(int index, Sprite icon, string label)
+        {
+            if (index == bonusTiles.Count) bonusTiles.Add(Instantiate(bonusTemplate, bonusContent));
+            var tile = bonusTiles[index];
+            tile.SetActive(true);
+            var image = tile.transform.GetChild(0).GetComponent<Image>();
+            image.sprite = icon;
+            image.gameObject.SetActive(icon);
+            image.rectTransform.anchorMin = new Vector2(0, .15f);
+            image.rectTransform.anchorMax = new Vector2(0, .85f);
+            image.rectTransform.offsetMin = new Vector2(12, 0);
+            image.rectTransform.offsetMax = new Vector2(65, 0);
+            var text = tile.transform.GetChild(1).GetComponent<TMP_Text>();
+            text.text = label;
+            text.rectTransform.anchorMin = Vector2.zero;
+            text.rectTransform.anchorMax = Vector2.one;
+            text.rectTransform.offsetMin = new Vector2(icon ? 74 : 15, 4);
+            text.rectTransform.offsetMax = new Vector2(-15, -4);
+            tile.GetComponent<LayoutElement>().preferredWidth = Mathf.Clamp(text.GetPreferredValues(label).x + (icon ? 89 : 30), 155, 475);
+        }
+
+        private void RebuildInventory(bool resetScroll = true)
+        {
+            if (data == null) return;
+            instances = data.Instances;
+            visible = instances.Values.Where(instance => rarity == default || catalog.Pets[instance.DefinitionId].Rarity == rarity)
+                .OrderByDescending(pet => catalog.Pets[pet.DefinitionId].Rarity).ThenByDescending(pet => pet.Id).ToList();
+            count.text = instances.Count.ToString();
+            for (int i = 0; i < filterButtons.Length; i++)
+                filterButtons[i].image.sprite = (int)rarity == i ? selectedFilter : idleFilter;
+            UpdateEmpty();
+            ResizeContent();
+            if (resetScroll) inventoryScroll.verticalNormalizedPosition = 1;
+            DrawTiles();
+        }
+
+        private void UpdateEmpty()
+        {
+            if (data == null) return;
+            empty.gameObject.SetActive(visible.Count == 0);
+            empty.text = rarity == default ? T("Питомцев пока нет", "No pets yet") : T("Нет питомцев этой редкости", "No pets of this rarity");
+        }
+
+        private void ResizeContent()
+        {
+            var size = gridContent.sizeDelta;
+            int rows = (visible.Count + 4) / 5;
+            size.y = Mathf.Max(inventoryScroll.viewport.rect.height, rows * (rowHeight + gap) - gap);
+            gridContent.sizeDelta = size;
+            var position = gridContent.anchoredPosition;
+            position.y = Mathf.Clamp(position.y, 0, Mathf.Max(0, size.y - inventoryScroll.viewport.rect.height));
+            gridContent.anchoredPosition = position;
+        }
+
+        private void DrawTiles()
+        {
+            if (data == null || rowHeight <= 0 || columnWidth <= 0) return;
+            int firstRow = Mathf.Max(0, Mathf.FloorToInt(gridContent.anchoredPosition.y / (rowHeight + gap)));
+            int capacity = (Mathf.CeilToInt(inventoryScroll.viewport.rect.height / (rowHeight + gap)) + 2) * 5;
+            int needed = Mathf.Min(capacity, Mathf.Max(0, visible.Count - firstRow * 5));
+            while (tiles.Count < needed)
+            {
+                var obj = Instantiate(tileTemplate, gridContent);
+                tiles.Add((obj.GetComponent<Image>(), obj.transform.GetChild(0).GetComponent<Image>(),
+                    obj.transform.GetChild(1).GetComponent<Image>()));
+            }
+            for (int i = 0; i < tiles.Count; i++)
+            {
+                var tile = tiles[i];
+                bool show = i < needed;
+                tile.Frame.gameObject.SetActive(show);
+                if (!show) continue;
+                int index = firstRow * 5 + i;
+                var pet = visible[index];
+                Place(tile.Frame.rectTransform, (index % 5) * (columnWidth + gap), (index / 5) * (rowHeight + gap), columnWidth, rowHeight);
+                tile.Frame.name = "Pet " + pet.Id;
+                tile.Frame.sprite = rarityTiles[(int)catalog.Pets[pet.DefinitionId].Rarity - 1];
+                tile.Portrait.sprite = Art(pet.DefinitionId).Portrait;
+                tile.Active.gameObject.SetActive(pet.Id == data.EquippedAt(0) || pet.Id == data.EquippedAt(1));
+            }
+        }
+
+        private void DrawMeadow(PetAccountState state)
+        {
+            for (int i = 0; i < activePets.Length; i++)
+            {
+                SetPet(activePets[i], state.EquippedAt(i));
+                slotLocks[i].gameObject.SetActive(i == 1 && state.LifetimeObtained < catalog.SecondPetLifetime);
+            }
+            for (int i = 0; i < lawn.Length; i++)
+                SetPet(lawnPets[i], lawn[i] == state.EquippedAt(0) || lawn[i] == state.EquippedAt(1) ? 0 : lawn[i]);
+        }
+
+        private void SetPet(Image image, ulong id)
+        {
+            bool present = data.Instances.TryGetValue(id, out var pet);
+            image.gameObject.SetActive(present);
+            if (present) image.sprite = Art(pet.DefinitionId).World;
+        }
+
+        private (Sprite Portrait, Sprite World) Art(ContentId species)
+        {
+            if (!art.TryGetValue(species, out var pair))
+            {
+                string folder = species.Value.StartsWith("pet_", StringComparison.Ordinal) ? species.Value.Substring(4) : species.Value;
+                var sprites = Resources.LoadAll<Sprite>("PetsUI/Species/" + folder);
+                pair = (sprites.FirstOrDefault(sprite => sprite.name.EndsWith("_Portrait", StringComparison.Ordinal)) ?? portraitFallback,
+                    sprites.FirstOrDefault(sprite => sprite.name.EndsWith("_Sprite", StringComparison.Ordinal)) ?? worldFallback);
+                art.Add(species, pair);
+            }
+            return pair;
+        }
+
+        private void DrawNest(int index, PetNest nest, TimeSpan remaining)
+        {
+            var view = nests[index];
+            bool ready = nest.Occupied && remaining <= TimeSpan.Zero;
+            view.egg.gameObject.SetActive(nest.Occupied);
+            if (nest.Occupied) view.egg.sprite = eggSprites[(int)nest.Egg - 1];
+            view.mark.gameObject.SetActive(!nest.Unlocked);
+            view.mark.sprite = lockIcon;
+            view.plus.SetActive(nest.Unlocked && !nest.Occupied);
+            view.status.text = !nest.Unlocked ? T("Закрыто", "Locked") :
+                !nest.Occupied ? T("Пусто", "Empty") : ready ? T("Готово", "Ready") : FormatTime(remaining);
+            view.statusBackground.sprite = ready ? readyStatus : nest.Occupied ? busyStatus : emptyStatus;
+            view.statusBackground.color = Color.white;
+            LowerWindowLayout.Bounds(view.status.rectTransform, nest.Occupied ? .26f : .04f, .03f, .96f, .97f);
+            view.status.color = nest.Occupied ? Color.white : new Color(.33f, .21f, .13f);
+            view.statusIcon.sprite = ready ? checkIcon : clockIcon;
+            view.statusIcon.gameObject.SetActive(nest.Occupied);
+            view.action.interactable = ready;
+
+            bool maxLevel = nest.UpgradeLevel >= catalog.Incubation.LocalPrices.Count;
+            view.upgradeLabel.text = maxLevel ? T("Макс. уровень", "Max level") : T("Улучшить", "Upgrade");
+            view.upgradeHint.SetActive(nest.Unlocked && !maxLevel);
+            for (int i = 0; i < view.pips.Length; i++) view.pips[i].color = i < nest.UpgradeLevel ? Green : Gray;
+        }
+
+        private static string FormatTime(TimeSpan value)
+        {
+            var seconds = Math.Max(0, (long)Math.Ceiling(value.TotalSeconds));
+            return seconds >= 3600 ? seconds / 3600 + T(" ч ", " h ") + (seconds / 60 % 60) + T(" м", " m") :
+                seconds / 60 + T(" м ", " m ") + seconds % 60 + T(" с", " s");
+        }
+
+        public void Fit(float aspect)
+        {
+            float width = panel.rect.width;
+            float height = panel.rect.height;
+            if (width <= 0 || height <= 0) return;
+            if (Mathf.Approximately(width, layoutWidth) && Mathf.Approximately(height, layoutHeight) &&
+                Mathf.Approximately(aspect, layoutAspect)) return;
+            (layoutWidth, layoutHeight, layoutAspect) = (width, height, aspect);
+            float tall = Mathf.InverseLerp(16f / 9, 2622f / 1206, aspect);
+            float L(float compact, float longScreen) => Mathf.Lerp(compact, longScreen, tall) * width;
+            Place(header, L(.029f, .029f), 0, L(.485f, .485f), L(.109f, .121f));
+            Place((RectTransform)close.transform, width - L(.122f, .124f), L(.015f, .021f), L(.099f, .099f), L(.089f, .092f));
+            Place(progress, .03f * width, L(.118f, .134f), .944f * width, L(.115f, .123f));
+            Place(bonuses, .03f * width, L(.244f, .265f), .948f * width, L(.125f, .146f));
+            Place(meadow, .019f * width, L(.389f, .430f), .962f * width, L(.202f, .275f));
+            Place(collectionHeader, .023f * width, L(.608f, .730f), .955f * width, .060f * width);
+            Place(filters, .023f * width, L(.680f, .805f), .955f * width, .070f * width);
+            float nestHeight = L(.292f, .295f);
+            float nestTop = height - nestHeight - L(.032f, .036f);
+            Place(incubators, .025f * width, nestTop, .95f * width, nestHeight);
+            float gridTop = L(.770f, .900f);
+            float gridHeight = Mathf.Max(.12f * width, nestTop - gridTop - .025f * width);
+            Place(inventory, .026f * width, gridTop, .95f * width, gridHeight);
+            gap = .008f * width;
+            columnWidth = (inventoryScroll.viewport.rect.width - gap * 4) / 5;
+            int rows = aspect >= 1.99f ? 3 : 2;
+            rowHeight = (gridHeight - (rows - 1) * gap) / rows;
+            ResizeContent();
+            DrawTiles();
+        }
+
+        private static void Place(RectTransform rect, float x, float y, float w, float h)
+        {
+            rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0, 1);
+            rect.anchoredPosition = new Vector2(x, -y);
+            rect.sizeDelta = new Vector2(w, h);
+        }
+
+        internal static string T(string ru, string en) => GameLocalization.LegacyText(ru, en);
+
+        private static (string Icon, string Label) BonusStyle(PetStat stat) => stat switch
+        {
+            PetStat.Strength => ("str", T("Сила", "Strength")),
+            PetStat.Vitality => ("vit", T("Выносливость", "Vitality")),
+            PetStat.Agility => ("agi", T("Ловкость", "Agility")),
+            PetStat.Dexterity => ("dex", T("Точность рук", "Dexterity")),
+            PetStat.MinDamage => ("derived.icon.Sword", T("Мин. урон", "Min damage")),
+            PetStat.MaxDamage => ("derived.icon.Sword", T("Макс. урон", "Max damage")),
+            PetStat.MaxHp => ("derived.icon.Heart", T("Здоровье", "Max HP")),
+            PetStat.Block => ("derived.icon.Shield", T("Блок", "Block")),
+            PetStat.Accuracy => ("derived.icon.Accuracy", T("Точность", "Accuracy")),
+            PetStat.Evasion => ("derived.icon.Evasion", T("Уклонение", "Evasion")),
+            PetStat.AttackSpeedRating => ("derived.icon.AttackSpeed", T("Рейтинг скорости", "Speed rating")),
+            PetStat.Regeneration => ("derived.icon.Regen", T("Регенерация", "Regeneration")),
+            PetStat.CriticalChance => ("derived.icon.Sword", T("Шанс крита", "Crit chance")),
+            PetStat.CriticalDamage => ("derived.icon.Sword", T("Урон крита", "Crit damage")),
+            PetStat.Experience => ("exp", T("Опыт", "EXP")),
+            PetStat.EquipmentDrop => ("armor", T("Находка предметов", "Gear drop")),
+            PetStat.EquipmentRarity => ("armor", T("Редкость предметов", "Gear rarity")),
+            PetStat.EggDrop => ("collection", T("Находка яиц", "Egg drop")),
+            PetStat.EggRarity => ("collection", T("Редкость яиц", "Egg rarity")),
+            PetStat.BaseAmplification => ("collection", T("Бонусы питомцев", "Pet bonuses")),
+            PetStat.TraitAmplification => ("wardrobe.stat", T("Сила черт", "Trait strength")),
+            PetStat.AbilityAmplification => ("hud.lightning", T("Сила способностей", "Ability strength")),
+            PetStat.CooldownReduction => ("hud.lightning", T("Перезарядка", "Cooldown")),
+            _ => ("wardrobe.stat", stat.ToString())
+        };
+    }
+}
